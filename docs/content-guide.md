@@ -1,0 +1,39 @@
+# Content guide
+
+How either partner changes the site's words without touching code. This guide grows as content collections are built in M1 and M2. Sections marked *(M1)* or *(M2)* are placeholders until then.
+
+## The basic routine
+
+1. On GitHub, open the file you want to change and select the pencil (Edit) icon. Or ask Claude Code to make the change.
+2. Choose **Create a new branch and start a pull request**.
+3. Wait for the checks to pass and the preview link to appear on the pull request.
+4. Open the preview, check the page on a phone, and ask the other partner to review it.
+5. Merge. The change goes live within a minute or two.
+
+## Where content lives *(M1)*
+
+| Content | File |
+| --- | --- |
+| Engagements (services) | `src/content/services/*.md` |
+| Case studies | `src/content/work/*.md` |
+| Sample summary | `src/content/sample-summary.md` |
+| Page copy | The page's `.astro` file in `src/pages/` |
+
+Each content file starts with a block of labeled fields (title, summary and so on). If a required field is missing or misspelled, the checks fail and say which one, so mistakes can't reach the live site.
+
+## Case study template *(M2)*
+
+Every case study follows the same order: where they started, what we kept, what we changed, and what happened next. Before publishing:
+
+- Have **written permission** from the client, stored outside the repository.
+- Make sure every outcome is real and confirmed by the client.
+- Use a quote only if the client actually said it.
+- Mark concept or self-initiated work with `concept: true`.
+
+## Writing checklist
+
+- Follow the voice guide in [brand-and-voice.md](brand-and-voice.md).
+- Keep running text short and plain, and lead with what's working.
+- Don't use superlatives, urgency or AI headlines.
+- Give images alt text that says what the image shows and why it's there.
+- Give each page its own search title (under 60 characters) and description (under 155).

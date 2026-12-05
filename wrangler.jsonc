@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers configuration. Stage 1 M0 serves the built static site
+  // only. The Worker script, D1 database and secrets are added in M3.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "second-edition-website",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}
