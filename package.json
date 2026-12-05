@@ -1,0 +1,30 @@
+{
+  "name": "second-edition-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official website for Second Edition, a digital presence studio in the San Francisco Bay Area.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev",
+    "check": "astro check",
+    "validate:html": "html-validate \"dist/**/*.html\"",
+    "check:links": "linkinator $(cd dist && find . -name '*.html') --server-root dist --skip '^https://'",
+    "verify": "npm run check && npm run build && npm run validate:html && npm run check:links",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "html-validate": "11.21.1",
+    "linkinator": "8.1.0",
+    "typescript": "6.0.3",
+    "wrangler": "4.166.0"
+  }
+}

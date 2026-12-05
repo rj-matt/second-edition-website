@@ -1,0 +1,7 @@
+# Response headers for Cloudflare static assets.
+# Pre-launch: noindex everywhere. Remove the X-Robots-Tag line at launch (M5).
+# The full security header set (CSP, HSTS, Permissions-Policy) is added in M4.
+/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
