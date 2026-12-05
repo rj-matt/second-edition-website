@@ -1,0 +1,73 @@
+/*
+ * Second Edition design tokens, version 1 (Stage 1, light theme only).
+ * Mirrors the design system artifact and docs/design-system.md. Token names
+ * match exactly. Change a value here and in the design system together.
+ * Font families (--font-display, --font-body, --font-mono) are defined by
+ * Astro's font setup in astro.config.mjs.
+ */
+@layer tokens {
+  :root {
+    /* Color */
+    --ivory-100: #f4efe4;
+    --ivory-200: #ebe4d4;
+    --paper-50: #fbf8f1;
+    --navy-900: #1b2a41;
+    --navy-700: #3a4a63;
+    --navy-500: #56657c;
+    --rule: #d9d0bd;
+    --copper-600: #9a5b3a;
+    --copper-400: #d19064;
+    --on-navy: #f4efe4;
+    --error: #a1302a;
+    --success: #2f6b4f;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --space-10: 128px;
+
+    /* Radius */
+    --radius-0: 0;
+    --radius-s: 2px;
+    --radius-pill: 999px;
+
+    /* Stroke */
+    --stroke-hairline: 1px;
+    --stroke-strong: 1.5px;
+    --stroke-focus: 2px;
+
+    /* Layout */
+    --content-max: 1200px;
+    --measure: 68ch;
+    --measure-lede: 60ch;
+    --target-min: 44px;
+
+    /* Type scale. Display sizes are fluid between the phone and desktop
+       values in the design system (for example, display-xl runs 40px to 64px). */
+    --size-display-xl: clamp(2.5rem, 1.6rem + 3.75vw, 4rem);
+    --size-display-l: clamp(2.125rem, 1.75rem + 1.6vw, 2.75rem);
+    --size-heading-1: clamp(1.625rem, 1.4rem + 0.95vw, 2rem);
+    --size-heading-2: 1.5rem;
+    --size-heading-3: 1.1875rem;
+    --size-body-l: 1.1875rem;
+    --size-body: 1.0625rem;
+    --size-body-s: 0.9375rem;
+    --size-button: 0.9375rem;
+    --size-label: 0.75rem;
+
+    /* Motion */
+    --duration-quick: 120ms;
+    --duration-reveal: 900ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Page gutter: 16px on phones up to 32px on desktop */
+    --gutter: clamp(var(--space-4), 4vw, var(--space-6));
+  }
+}

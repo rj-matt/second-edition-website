@@ -1,6 +1,6 @@
 # Design system
 
-The full system lives in the Second Edition Design System artifact: brand book, tokens, component specifications and the working mark. This file mirrors the tokens. In M1 they become `src/styles/tokens.css` custom properties with the same names. If the two disagree, update both in the same pull request.
+The full system lives in the Second Edition Design System artifact: brand book, tokens, component specifications and the working mark. This file mirrors the tokens, which are implemented as custom properties with the same names in [`src/styles/tokens.css`](../src/styles/tokens.css). If they disagree, update all three in the same pull request. The built components can be reviewed at `/gallery` (noindex, not linked).
 
 ## Color (light theme only in Stage 1)
 
@@ -11,7 +11,7 @@ The full system lives in the Second Edition Design System artifact: brand book, 
 | `paper-50` | `#fbf8f1` | Form fields, summary sheet | — |
 | `navy-900` | `#1b2a41` | Primary text, primary button, dark bands | 12.5:1 |
 | `navy-700` | `#3a4a63` | Secondary text | 7.8:1 |
-| `navy-500` | `#5b6b82` | Captions, input borders | 4.7:1 |
+| `navy-500` | `#56657c` | Captions, input borders (also passes on ivory-200: 4.7:1) | 5.2:1 |
 | `rule` | `#d9d0bd` | Decorative hairlines only | — |
 | `copper-600` | `#9a5b3a` | Accent text, focus ring | 4.7:1 |
 | `copper-400` | `#d19064` | Decorative; button on navy (5.4:1 with navy text) | not for text |

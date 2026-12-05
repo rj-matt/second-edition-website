@@ -13,8 +13,12 @@
     "preview": "astro build && wrangler dev",
     "check": "astro check",
     "validate:html": "html-validate \"dist/**/*.html\"",
-    "check:links": "linkinator $(cd dist && find . -name '*.html') --server-root dist --skip '^https://'",
-    "verify": "npm run check && npm run build && npm run validate:html && npm run check:links",
+    "check:links": "linkinator $(cd dist && find . -name '*.html') --server-root dist --config linkinator.config.json",
+    "check:budgets": "node scripts/check-budgets.mjs",
+    "test:e2e": "playwright test",
+    "test:lighthouse": "lhci autorun",
+    "verify": "npm run check && npm run build && npm run validate:html && npm run check:links && npm run check:budgets",
+    "verify:all": "npm run verify && npm run test:e2e && npm run test:lighthouse",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
@@ -22,9 +26,18 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
     "html-validate": "11.21.1",
     "linkinator": "8.1.0",
+    "playwright-core": "1.65.1",
     "typescript": "6.0.3",
     "wrangler": "4.166.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.0"
+    }
   }
 }

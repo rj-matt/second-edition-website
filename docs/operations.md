@@ -6,8 +6,8 @@ Milestones, deployment, rollback, maintenance and the launch checklist. Each mil
 
 | Milestone | Week | Status | Done when |
 | --- | --- | --- | --- |
-| M0 Setup | Dec 7–11 | In progress | A pull request produces a preview link and merging deploys. The domain is owned and hello@ works. The docs are complete. |
-| M1 Foundations | Dec 14–18 | Not started | The component gallery passes all checks at phone and desktop widths, and both partners approve the look. |
+| M0 Setup | Dec 7–11 | Code merged (PR #1); partner tasks open | A pull request produces a preview link and merging deploys. The domain is owned and hello@ works. The docs are complete. |
+| M1 Foundations | Dec 14–18 | In progress (started early, Dec 5) | The component gallery passes all checks at phone and desktop widths, and both partners approve the look. |
 | Content writing | Dec 21 – Jan 1 | Not started | Drafts are edited, permissions are requested, and the SVG mark is redrawn. |
 | M2 Pages | Jan 4–8 | Not started | Every Stage 1 page matches its wireframe, passes the checks and works by keyboard. |
 | M3 Form & data | Jan 11–15 | Not started | A request saves to D1 and both emails land in inboxes. Email failures are flagged. The privacy policy matches the code. |
@@ -41,6 +41,18 @@ Milestones, deployment, rollback, maintenance and the launch checklist. Each mil
 2. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`. The production branch is `main`.
 3. Turn on builds for non-production branches, so each pull request gets a preview link.
 4. Open a test pull request and confirm the preview link appears. If Workers previews fall short, fall back to Cloudflare Pages (same static output).
+
+## M1 checklist
+
+- [x] `tokens.css` from the design system, cascade layers, fluid type
+- [x] Self-hosted fonts with metric-matched fallbacks (D33)
+- [x] Page shell: skip link, header, phone menu, footer
+- [x] Components: Button, TextLink, Eyebrow, ReportList, CTABand, Disclosure
+- [x] Content collections with schemas
+- [x] Component gallery at `/gallery`
+- [x] Playwright, axe, Lighthouse CI and size budgets in CI
+- [ ] Gallery reviewed on a phone and a laptop by both partners *(also covers the open "real phone" check from M0)*
+- [ ] Content briefs written by Claude, then answered by the partners (due Dec 18)
 
 ## Deploy routine
 

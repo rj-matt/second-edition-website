@@ -1,0 +1,17 @@
+---
+// Eyebrow (design system: Content blocks). A short mono label above a heading.
+interface Props {
+  as?: 'p' | 'span';
+}
+const { as: Tag = 'p' } = Astro.props;
+---
+
+<Tag class="label eyebrow"><slot /></Tag>
+
+<style>
+  @layer components {
+    .eyebrow {
+      color: var(--copper-600);
+    }
+  }
+</style>

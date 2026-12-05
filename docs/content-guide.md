@@ -10,16 +10,16 @@ How either partner changes the site's words without touching code. This guide gr
 4. Open the preview, check the page on a phone, and ask the other partner to review it.
 5. Merge. The change goes live within a minute or two.
 
-## Where content lives *(M1)*
+## Where content lives
 
 | Content | File |
 | --- | --- |
 | Engagements (services) | `src/content/services/*.md` |
 | Case studies | `src/content/work/*.md` |
-| Sample summary | `src/content/sample-summary.md` |
+| Sample summary | `src/content/summaries/*.md` (must have `fictional: true`) |
 | Page copy | The page's `.astro` file in `src/pages/` |
 
-Each content file starts with a block of labeled fields (title, summary and so on). If a required field is missing or misspelled, the checks fail and say which one, so mistakes can't reach the live site.
+Each content file starts with a block of labeled fields (title, summary and so on). If a required field is missing or misspelled, the checks fail and say which one, so mistakes can't reach the live site. Entries marked `draft: true` never appear on the live site. A client case study can't be published unless `permissionOnFile: true` is set, which confirms written permission is on file; concept work uses `concept: true`.
 
 ## Case study template *(M2)*
 

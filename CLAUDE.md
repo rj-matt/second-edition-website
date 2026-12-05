@@ -25,12 +25,15 @@ The Stage 1 website for Second Edition, a two-person digital presence studio. It
 
 ## Commands
 
-- `npm run verify` runs check, build, HTML validation and the link check, the same as CI. Run it before asking for review.
+- `npm run verify` runs the type check, build, HTML validation, link check and size budgets.
+- `npm run verify:all` adds the Playwright and axe tests and Lighthouse, which is everything CI runs. Run it before asking for review. The first time, run `npx playwright install chromium`.
 - `npm run dev` starts local development. `npm run preview` previews with Cloudflare's runtime.
 
 ## Layout
 
 - `src/pages`: one file per route. `src/layouts`, `src/components`: Astro components with scoped CSS.
-- `src/content`: Markdown content collections (services, work, the sample summary).
+- `src/content`: Markdown content collections (services, work, summaries). Schemas are in `src/content.config.ts`.
+- `src/site.ts`: site-wide settings (navigation, email, the pre-launch flag).
+- `tests/`: Playwright and axe tests. Add every new route to `tests/pages.ts`, and remove it from `linkinator.config.json`'s skip list.
 - `src/styles`: tokens.css and base layers. `public`: fonts, favicons, robots.txt, `_headers`.
 - `docs`: the source of truth for decisions. Update it when behavior changes.

@@ -1,0 +1,30 @@
+---
+// Text link (design system: Actions). The `forward` variant adds an arrow
+// for links that move the visitor on to the next step.
+interface Props {
+  href: string;
+  forward?: boolean;
+}
+const { href, forward = false } = Astro.props;
+---
+
+<a class:list={['text-link', { 'text-link--forward': forward }]} href={href}>
+  <slot />{forward && <span aria-hidden="true"> →</span>}
+</a>
+
+<style>
+  @layer components {
+    .text-link {
+      font-weight: 600;
+      color: var(--navy-900);
+      text-underline-offset: 3px;
+    }
+    .text-link--forward span {
+      display: inline-block;
+      transition: transform var(--duration-quick) ease-out;
+    }
+    .text-link--forward:hover span {
+      transform: translateX(3px);
+    }
+  }
+</style>
