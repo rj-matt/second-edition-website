@@ -1,0 +1,108 @@
+---
+// Footer (design system: Page shell). Also the no-JavaScript target of the
+// header's Menu link, so it carries the full navigation.
+import { site, type NavItem } from '../site';
+import Mark from './Mark.astro';
+
+interface Props {
+  items?: NavItem[];
+  legal?: NavItem[];
+}
+const { items = site.nav, legal = site.legal } = Astro.props;
+const siteLinks = [site.assessment, ...items];
+---
+
+<footer class="site-footer" id="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__about">
+      <p class="brand">
+        <Mark size={28} />
+        <span>{site.name}</span>
+      </p>
+      <p class="text-s">{site.descriptor}. {site.area}</p>
+    </div>
+    <nav aria-label="Footer" id="footer-nav">
+      <p class="label">Site</p>
+      <ul role="list">
+        {
+          siteLinks.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div>
+      <p class="label">Contact</p>
+      <ul role="list">
+        {
+          site.email ? (
+            <li>
+              <span class="text-s">{site.email}</span>
+            </li>
+          ) : (
+            <li>
+              <span class="text-s">Email address coming soon</span>
+            </li>
+          )
+        }
+        {
+          legal.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @layer components {
+    .site-footer {
+      background: var(--navy-900);
+      color: var(--on-navy);
+      padding-block: var(--space-8);
+    }
+    .site-footer__grid {
+      display: grid;
+      gap: var(--space-6);
+    }
+    @media (min-width: 640px) {
+      .site-footer__grid {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 500;
+      margin-bottom: var(--space-3);
+    }
+    .site-footer__about p.text-s {
+      max-width: 36ch;
+    }
+    .label {
+      margin-bottom: var(--space-3);
+      color: var(--copper-400);
+    }
+    ul {
+      display: grid;
+      gap: var(--space-1);
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      font-size: var(--size-body-s);
+    }
+    .site-footer :focus-visible {
+      outline-color: var(--copper-400);
+    }
+  }
+</style>

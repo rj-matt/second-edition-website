@@ -1,0 +1,241 @@
+---
+// Header and phone menu (design system: Page shell).
+// Without JavaScript, "Menu" is a link to the footer navigation. With
+// JavaScript, it opens a full-screen modal <dialog>, which traps focus,
+// closes on Escape and returns focus to the Menu button.
+import { site, type NavItem } from '../site';
+import Mark from './Mark.astro';
+import Button from './Button.astro';
+
+interface Props {
+  items?: NavItem[];
+  currentPath?: string;
+}
+const { items = site.nav, currentPath = Astro.url.pathname } = Astro.props;
+const isCurrent = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/">
+      <Mark size={28} />
+      <span>{site.name}</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list">
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <Button href={site.assessment.href} class="header-cta">{site.assessment.label}</Button>
+      <a class="menu-toggle" href="#footer-nav" data-menu-open aria-haspopup="dialog">Menu</a>
+    </div>
+  </div>
+</header>
+
+<dialog class="phone-menu" id="phone-menu" aria-label="Menu">
+  <div class="container phone-menu__inner">
+    <div class="phone-menu__top">
+      <a class="brand" href="/">
+        <Mark size={28} />
+        <span>{site.name}</span>
+      </a>
+      <button class="menu-close" type="button" data-menu-close>
+        <span aria-hidden="true">×</span>
+        <span class="visually-hidden">Close menu</span>
+      </button>
+    </div>
+    <nav aria-label="Main menu">
+      <ul role="list" class="phone-menu__list">
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <Button href={site.assessment.href}>Request a free assessment</Button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#phone-menu');
+  const openers = document.querySelectorAll<HTMLAnchorElement>('[data-menu-open]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    openers.forEach((opener) => {
+      opener.setAttribute('role', 'button');
+      opener.setAttribute('aria-expanded', 'false');
+      opener.setAttribute('aria-controls', 'phone-menu');
+      opener.addEventListener('click', (event) => {
+        event.preventDefault();
+        dialog.showModal();
+        opener.setAttribute('aria-expanded', 'true');
+      });
+      dialog.addEventListener('close', () => {
+        opener.setAttribute('aria-expanded', 'false');
+        opener.focus();
+      });
+    });
+    dialog.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
+    dialog.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => dialog.close()));
+    const wide = window.matchMedia('(min-width: 960px)');
+    wide.addEventListener('change', (event) => {
+      if (event.matches && dialog.open) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  @layer components {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--ivory-100);
+      border-bottom: var(--stroke-hairline) solid var(--rule);
+    }
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      min-height: 72px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: var(--target-min);
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--navy-900);
+      text-decoration: none;
+    }
+    .site-nav {
+      display: none;
+      margin-inline-start: auto;
+    }
+    .site-nav ul {
+      display: flex;
+      gap: var(--space-5);
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--target-min);
+      font-size: var(--size-button);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .site-nav a:hover,
+    .site-nav a[aria-current='page'] {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+    .site-header__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-inline-start: auto;
+    }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--target-min);
+      padding-inline: var(--space-2);
+      font-size: var(--size-button);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    @media (max-width: 420px) {
+      .header-cta {
+        padding-inline: var(--space-4);
+      }
+      .brand span {
+        font-size: 1rem;
+      }
+    }
+    @media (min-width: 960px) {
+      .site-nav {
+        display: block;
+      }
+      .site-header__actions {
+        margin-inline-start: var(--space-3);
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .phone-menu {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: var(--ivory-100);
+      color: var(--navy-900);
+    }
+    .phone-menu::backdrop {
+      background: var(--ivory-100);
+    }
+    .phone-menu__inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-7);
+      padding-block: var(--space-3) var(--space-7);
+    }
+    .phone-menu__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+    }
+    .menu-close {
+      display: inline-grid;
+      place-items: center;
+      width: var(--target-min);
+      height: var(--target-min);
+      border: 0;
+      background: transparent;
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .phone-menu__list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--stroke-strong) solid var(--navy-900);
+    }
+    .phone-menu__list li {
+      border-bottom: var(--stroke-hairline) solid var(--rule);
+    }
+    .phone-menu__list a {
+      display: flex;
+      align-items: center;
+      min-height: 64px;
+      font-family: var(--font-display);
+      font-size: var(--size-heading-1);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .phone-menu__list a[aria-current='page'] {
+      text-decoration: underline;
+    }
+  }
+</style>

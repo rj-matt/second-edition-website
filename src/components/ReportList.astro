@@ -1,0 +1,83 @@
+---
+// Report list (design system: Content blocks). Rows under a strong navy rule,
+// divided by hairlines. Pass `ordered` only when the order is real (for
+// example, the five journey stages); that renders an <ol> with mono indexes.
+interface Item {
+  title: string;
+  description: string;
+  href?: string;
+}
+interface Props {
+  items: Item[];
+  ordered?: boolean;
+  headingLevel?: 'h3' | 'h4';
+}
+const { items, ordered = false, headingLevel: Heading = 'h3' } = Astro.props;
+const List = ordered ? 'ol' : 'ul';
+---
+
+<List class:list={['report-list', { 'report-list--ordered': ordered }]} role="list">
+  {
+    items.map((item, i) => (
+      <li class="report-list__row">
+        {ordered && (
+          <span class="report-list__index" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+        )}
+        <Heading class="report-list__title">
+          {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+        </Heading>
+        <p class="report-list__description">{item.description}</p>
+      </li>
+    ))
+  }
+</List>
+
+<style>
+  @layer components {
+    .report-list {
+      border-top: var(--stroke-strong) solid var(--navy-900);
+    }
+    .report-list__row {
+      display: grid;
+      gap: var(--space-1);
+      padding-block: var(--space-4);
+      border-bottom: var(--stroke-hairline) solid var(--rule);
+      max-width: none;
+    }
+    .report-list__index {
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.04em;
+      color: var(--copper-600);
+      padding-top: 0.35em;
+    }
+    .report-list__title {
+      font-family: var(--font-display);
+      font-size: var(--size-heading-3);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+    .report-list__title a {
+      text-decoration: none;
+    }
+    .report-list__title a:hover {
+      text-decoration: underline;
+    }
+    .report-list__description {
+      color: var(--navy-700);
+    }
+    @media (min-width: 640px) {
+      .report-list__row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: var(--space-5);
+        align-items: baseline;
+      }
+      .report-list--ordered .report-list__row {
+        grid-template-columns: 4ch minmax(0, 1fr) minmax(0, 1.6fr);
+      }
+    }
+  }
+</style>

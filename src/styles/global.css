@@ -1,0 +1,208 @@
+/*
+ * Global styles. Layer order is fixed here so later layers always win,
+ * whatever order files load in. Component styles live in each component
+ * (scoped by Astro) and sit inside the `components` layer.
+ */
+@layer reset, tokens, base, layout, components, utilities;
+
+@import './tokens.css';
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  ul,
+  ol {
+    margin: 0;
+  }
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+    padding: 0;
+  }
+  img,
+  svg,
+  picture {
+    display: block;
+    max-width: 100%;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--ivory-100);
+    color: var(--navy-900);
+    font-family: var(--font-body);
+    font-size: 100%;
+    line-height: 1.6;
+    scroll-padding-top: var(--space-9);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    font-size: var(--size-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    flex: 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--navy-900);
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: var(--size-display-l);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: var(--size-heading-1);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    font-size: var(--size-heading-2);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  h4 {
+    font-size: var(--size-heading-3);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  p,
+  li {
+    max-width: var(--measure);
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: var(--stroke-focus) solid var(--copper-600);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--copper-400);
+    color: var(--navy-900);
+  }
+  strong {
+    font-weight: 600;
+  }
+  hr {
+    border: 0;
+    border-top: var(--stroke-hairline) solid var(--rule);
+  }
+}
+
+@layer layout {
+  .container {
+    width: 100%;
+    max-width: calc(var(--content-max) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section {
+    padding-block: var(--space-8);
+  }
+  @media (min-width: 960px) {
+    .section {
+      padding-block: var(--space-9);
+    }
+  }
+  .section--alt {
+    background: var(--ivory-200);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--space-5));
+  }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .lede {
+    font-size: var(--size-body-l);
+    line-height: 1.6;
+    color: var(--navy-700);
+    max-width: var(--measure-lede);
+  }
+  .text-s {
+    font-size: var(--size-body-s);
+    line-height: 1.5;
+  }
+  .muted {
+    color: var(--navy-500);
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

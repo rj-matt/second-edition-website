@@ -161,3 +161,8 @@ vite.config.ts.timestamp-*
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
+
+# Test and Lighthouse output
+test-results/
+playwright-report/
+.lighthouseci/

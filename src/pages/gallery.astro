@@ -1,0 +1,228 @@
+---
+// Component gallery for reviewing the design system in the browser. Not
+// linked from the site and always noindex. Decide in M5 whether to keep it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import ReportList from '../components/ReportList.astro';
+import CTABand from '../components/CTABand.astro';
+import Disclosure from '../components/Disclosure.astro';
+import Mark from '../components/Mark.astro';
+
+const stages = [
+  { title: 'Discover', description: 'Search results, maps, directories and social profiles.' },
+  { title: 'Understand', description: "Whether it's clear what you do, who it's for, and where." },
+  { title: 'Trust', description: 'Reviews, photos, consistency and credentials.' },
+  { title: 'Engage', description: 'Ways to ask, call, book or visit.' },
+  { title: 'Act', description: 'What happens after someone gets in touch.' },
+];
+const engagements = [
+  { title: 'Assessment', description: 'Know where you stand.' },
+  { title: 'Refresh', description: 'Improve what you already have.' },
+  { title: 'Transformation', description: 'Bring a scattered presence together.' },
+  { title: 'Launch', description: 'Start well as a new organization.' },
+  { title: 'Care', description: 'Keep it current and working.' },
+];
+const colors = [
+  ['ivory-100', 'Page background'],
+  ['ivory-200', 'Alternate bands'],
+  ['paper-50', 'Form fields, summary sheet'],
+  ['navy-900', 'Primary text, primary button'],
+  ['navy-700', 'Secondary text'],
+  ['navy-500', 'Captions, input borders'],
+  ['rule', 'Decorative hairlines'],
+  ['copper-600', 'Accent text, focus ring'],
+  ['copper-400', 'Decorative; button on navy'],
+  ['error', 'Form errors'],
+  ['success', 'Confirmations'],
+];
+---
+
+<BaseLayout
+  title="Component gallery"
+  description="Second Edition design system components, for internal review."
+  noindex>
+  <section class="section">
+    <div class="container stack">
+      <Eyebrow>Internal · M1 review</Eyebrow>
+      <h1>Component gallery</h1>
+      <p class="lede">
+        Every Milestone 1 component in its states, built from the design system tokens. Resize the
+        window or open this page on a phone to check the layouts.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="type-h">
+    <div class="container stack">
+      <h2 id="type-h">Typography</h2>
+      <div class="type-specimen stack" style="--stack-gap: var(--space-4)">
+        <p class="spec spec--xl">Bring the quality of your work into view.</p>
+        <p class="spec spec--l">See where your presence stands.</p>
+        <p class="spec spec--h1">What we look at</p>
+        <p class="spec spec--h2">Start with a test window.</p>
+        <p class="spec spec--h3">Refresh</p>
+        <p class="lede">We look at how people find, understand and contact your organization.</p>
+        <p>Then we improve what matters and keep what already works.</p>
+        <p class="text-s muted">Optional, if you have one.</p>
+        <p class="label">Digital presence studio · SF Bay Area</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="color-h">
+    <div class="container stack">
+      <h2 id="color-h">Color</h2>
+      <ul class="swatches" role="list">
+        {
+          colors.map(([name, use]) => (
+            <li class="swatch">
+              <span class="swatch__chip" style={`background: var(--${name})`} />
+              <span class="swatch__name">{name}</span>
+              <span class="text-s muted">{use}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="actions-h">
+    <div class="container stack">
+      <h2 id="actions-h">Actions</h2>
+      <div class="row">
+        <Button href="#actions-h">Request a free assessment</Button>
+        <Button variant="secondary" href="#actions-h">See a sample summary</Button>
+        <Button type="button">Button element</Button>
+      </div>
+      <div class="navy-sample row">
+        <Button variant="on-navy" href="#actions-h">On navy</Button>
+      </div>
+      <p>
+        An inline <a href="#actions-h">text link</a> in running text, and a forward link:
+        <TextLink href="#actions-h" forward>All services</TextLink>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lists-h">
+    <div class="container stack" style="--stack-gap: var(--space-7)">
+      <h2 id="lists-h">Report lists</h2>
+      <div class="stack">
+        <Eyebrow>Ordered · what we look at</Eyebrow>
+        <ReportList items={stages} ordered />
+      </div>
+      <div class="stack">
+        <Eyebrow>Unordered · ways to work with us</Eyebrow>
+        <ReportList items={engagements} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="faq-h">
+    <div class="container stack">
+      <h2 id="faq-h">Disclosure</h2>
+      <div>
+        <Disclosure summary="Why is the assessment free?">
+          <p>Example answer text for review. Final wording comes from the content drafts.</p>
+        </Disclosure>
+        <Disclosure summary="Do I have to buy anything?" open>
+          <p>This one starts open, to show the expanded state.</p>
+        </Disclosure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="mark-h">
+    <div class="container stack">
+      <h2 id="mark-h">Working mark</h2>
+      <div class="row mark-row">
+        <Mark size={16} label="Second Edition mark, 16 pixels" />
+        <Mark size={32} label="Second Edition mark, 32 pixels" />
+        <Mark size={64} label="Second Edition mark, 64 pixels" />
+        <span class="mark-on-navy"><Mark size={64} label="Second Edition mark on navy" /></span>
+      </div>
+      <p class="text-s muted">Provisional raster mark. Replaced by the SVG redraw before launch.</p>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Start with a test window."
+    text="A free preliminary assessment: a short written summary and an optional call. No obligation."
+    actionLabel="Request a free assessment"
+    actionHref="#main"
+  />
+</BaseLayout>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .navy-sample {
+    background: var(--navy-900);
+    padding: var(--space-5);
+  }
+  .spec {
+    font-family: var(--font-display);
+    color: var(--navy-900);
+    max-width: none;
+  }
+  .spec--xl {
+    font-size: var(--size-display-xl);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .spec--l {
+    font-size: var(--size-display-l);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .spec--h1 {
+    font-size: var(--size-heading-1);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .spec--h2 {
+    font-size: var(--size-heading-2);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .spec--h3 {
+    font-size: var(--size-heading-3);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+    gap: var(--space-4);
+  }
+  .swatch {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .swatch__chip {
+    height: 64px;
+    border: var(--stroke-hairline) solid var(--rule);
+  }
+  .swatch__name {
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+  }
+  .mark-row {
+    color: var(--navy-900);
+  }
+  .mark-on-navy {
+    display: inline-grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: var(--navy-900);
+    color: var(--on-navy);
+  }
+</style>

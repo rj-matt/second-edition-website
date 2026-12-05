@@ -53,9 +53,27 @@ Approved December 5, 2026. Provider terms were checked against official pages on
 - **Lighthouse:** 95 or higher in every category.
 - **Correctness:** zero axe violations and zero broken internal links.
 
-## Current state (M0)
+## Current state (M1)
 
-- The site is a static build of a placeholder and a 404 page, with no Cloudflare adapter yet (D27).
-- `wrangler.jsonc` serves `dist/` as static assets, with Cloudflare's 404 page handling.
-- CI (`.github/workflows/ci.yml`) runs check, build, HTML validation and the internal link check on every pull request and push to `main`. Actions are pinned to commit SHAs.
-- Not added yet: Playwright, axe and Lighthouse CI (M1), the Cloudflare adapter, D1 and Resend (M3), and the `site` URL and sitemap (once the domain is bought).
+- **Pages:** a static build of the placeholder, the 404 page and the component gallery (`/gallery`). There's no Cloudflare adapter yet (D27). `wrangler.jsonc` serves `dist/` as static assets.
+- **Styles:** `src/styles/global.css` sets the cascade layer order (`reset, tokens, base, layout, components, utilities`) and imports `tokens.css`. Component styles wrap themselves in `@layer components`.
+- **Fonts:** Astro's Fonts API (D33) downloads Familjen Grotesk, Figtree and DM Mono at build time, serves them from `/_astro/fonts/`, and generates metric-matched fallbacks. Display 500 and body 400 are preloaded.
+- **Shell:** `BaseLayout` (metadata, fonts, skip link, header, footer), `Header` (with the phone-menu dialog), `Footer` and `Mark`. Site-wide values live in `src/site.ts`.
+- **Components:** Button, TextLink, Eyebrow, ReportList, CTABand and Disclosure.
+- **Content collections:** in `src/content.config.ts`. `services` has five draft entries; `work` and `summaries` are empty until content arrives. Work entries can't be published without `permissionOnFile: true` or `concept: true`.
+- **CI** runs these steps in order:
+  1. type check
+  2. build
+  3. HTML validation
+  4. internal links
+  5. size budgets (`scripts/check-budgets.mjs`)
+  6. Playwright tests with axe at phone and desktop sizes (`tests/`)
+  7. Lighthouse CI with assertions (`lighthouserc.json`)
+- **Lighthouse:** SEO isn't asserted until launch, because pre-launch `noindex` fails the crawlability audit.
+- **First measurements:**
+  - Lighthouse: performance 100, accessibility 100, best practices 100. LCP 0.75–0.9s, CLS 0, TBT 0 (simulated mobile).
+  - Page weight about 91–95 KB, mostly fonts. JavaScript 0.3 KB.
+- **Not added yet:**
+  - the Cloudflare adapter, D1 and Resend (M3)
+  - the `site` URL, sitemap and canonical URLs (once the domain is bought)
+  - the full security headers and icon set (M4)
