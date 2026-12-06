@@ -76,10 +76,12 @@
     --size-button: 0.9375rem;
     --size-label: 0.75rem;
 
-    /* Motion */
+    /* Motion (Stillwater: slow, smooth, purposeful) */
     --duration-quick: 120ms;
     --duration-reveal: 900ms;
+    --duration-slow: 1400ms;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-settle: cubic-bezier(0.65, 0, 0.25, 1);
 
     /* Page gutter: 16px on phones up to 32px on desktop */
     --gutter: clamp(var(--space-4), 4vw, var(--space-6));

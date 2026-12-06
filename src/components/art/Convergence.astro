@@ -1,0 +1,141 @@
+---
+// Convergence (Stillwater device): six capabilities placed on one organic
+// ring, each joined to a shared centre, "one coherent presence". Every
+// capability also touches its neighbours, showing they depend on each other.
+// The labels are drawn, but the list beside it in the page carries the words
+// for assistive technology, so the drawing is decorative. Phase 4 adds the
+// highlight-on-select interaction.
+interface Props {
+  id: string;
+  labels?: string[];
+  centre?: string;
+}
+const {
+  id,
+  labels = ['Identity', 'Experience', 'Media', 'Visibility', 'Infrastructure', 'Systems'],
+  centre = 'One presence',
+} = Astro.props;
+const g = (name: string) => `${id}-${name}`;
+
+// Points on a slightly irregular ring, clockwise from the top.
+const cx = 360;
+const cy = 290;
+const radii = [196, 208, 190, 204, 194, 210];
+const points = labels.map((label, i) => {
+  const angle = -Math.PI / 2 + (i * 2 * Math.PI) / labels.length;
+  const r = radii[i % radii.length];
+  return { label, x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), angle };
+});
+const ring = points
+  .map((p, i) => {
+    const next = points[(i + 1) % points.length];
+    const mx = (p.x + next.x) / 2;
+    const my = (p.y + next.y) / 2;
+    const pull = 1.16;
+    const qx = cx + (mx - cx) * pull;
+    const qy = cy + (my - cy) * pull;
+    return `${i === 0 ? `M${p.x.toFixed(1)} ${p.y.toFixed(1)}` : ''} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${next.x.toFixed(1)} ${next.y.toFixed(1)}`;
+  })
+  .join(' ');
+const anchor = (angle: number) => {
+  const c = Math.cos(angle);
+  return Math.abs(c) < 0.2 ? 'middle' : c > 0 ? 'start' : 'end';
+};
+---
+
+<div class="convergence" aria-hidden="true">
+  <svg viewBox="0 0 720 580" focusable="false">
+    <defs>
+      <radialGradient id={g('core')} cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" class="stop-mist" stop-opacity="0.35"></stop>
+        <stop offset="1" class="stop-mist" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <circle cx={cx} cy={cy} r="150" fill={`url(#${g('core')})`}></circle>
+    <path class="ring" d={`${ring} Z`}></path>
+    {
+      points.map((p) => (
+        <path
+          class="spoke"
+          d={`M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${((p.x + cx) / 2 + (p.y - cy) * 0.12).toFixed(1)} ${((p.y + cy) / 2 - (p.x - cx) * 0.12).toFixed(1)} ${cx} ${cy}`}
+        />
+      ))
+    }
+    <circle class="core-ring" cx={cx} cy={cy} r="46"></circle>
+    <circle class="core-dot" cx={cx} cy={cy} r="5"></circle>
+    <text class="core-label" x={cx} y={cy + 72} text-anchor="middle">{centre}</text>
+    {
+      points.map((p) => (
+        <g>
+          <circle class="node-halo" cx={p.x} cy={p.y} r="13" />
+          <circle class="node" cx={p.x} cy={p.y} r="6" />
+          <text
+            class="cap-label"
+            x={p.x + Math.cos(p.angle) * 22}
+            y={p.y + Math.sin(p.angle) * 22 + 5}
+            text-anchor={anchor(p.angle)}>
+            {p.label}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  @layer components {
+    .convergence svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .stop-mist {
+      stop-color: var(--stillwater-mist);
+    }
+    .ring {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1;
+      opacity: 0.7;
+      vector-effect: non-scaling-stroke;
+    }
+    .spoke {
+      fill: none;
+      stroke: var(--sand);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    .core-ring {
+      fill: var(--surface);
+      stroke: var(--ink);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    .core-dot,
+    .node {
+      fill: var(--ink);
+    }
+    .node-halo {
+      fill: var(--surface);
+      stroke: var(--rule);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    .cap-label {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 500;
+      fill: var(--ink);
+      paint-order: stroke;
+      stroke: var(--surface);
+      stroke-width: 6px;
+    }
+    .core-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      fill: var(--accent-text);
+    }
+  }
+</style>

@@ -52,6 +52,19 @@ Components use the semantic tokens, never the five palette colors directly. `npm
 
 - Structure comes from rules (lines), not boxes or shadows. There are no drop shadows.
 - The test-window motif appears once per screen at most, framed in an ink hairline. It belongs to the assessment, and the area outside it is never shown as dirty or broken (D50).
-- There's one signature motion: the haze clears inside a window when it first comes into view (about 900ms, ease-out). With reduced motion, it renders already clear.
+- Motion is slow and purposeful (`--duration-slow` 1400ms, `--ease-settle`). The test window's aperture opens once when it first comes into view. Elements are finished at rest, and the script only rewinds ones that start off screen, so content never waits on JavaScript. With reduced motion, nothing moves (D60).
+
+## Graphic devices (Stillwater Phase 3, D59)
+
+All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative (`aria-hidden`), and shown at `/gallery`.
+
+| Component | Device | Use |
+| --- | --- | --- |
+| `HeroPlanes` | Layered perspectives | Hero artwork: translucent sea-glass planes, a Sandstone edge, a website composition etched in the back plane |
+| `OrganicBoundary` | Organic boundaries | Sweeping curve between two bands, with an optional Sandstone line |
+| `StageLine` | Alignment | Stages on one shared axis: horizontal from 760px, vertical below; an ordered list underneath |
+| `TestWindow` | Test window | The assessment: a clear aperture over an atmospheric field, with a tidy listing inside |
+| `Convergence` | Convergence | Six capabilities on one organic ring joined to a shared centre; pair it with a text list |
+| `Hallmark` | Hallmark | The monogram in Sandstone inside a fine ring, beside the commitments |
 - No icon library. Use the glyphs → ↗ ↓ × beside text labels; ↗ marks the assessment call to action (D57).
 - The component specifications (shell, actions, content blocks, forms) are in the design system artifact's Components section.

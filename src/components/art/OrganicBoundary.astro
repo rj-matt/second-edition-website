@@ -1,0 +1,67 @@
+---
+// Organic boundary (Stillwater device): a sweeping curve where one band meets
+// the next, with an optional fine Sandstone line along it. Place it between
+// two sections; `from` is the color above, `to` the color below.
+// Decorative: hidden from assistive technology.
+type Ground = 'surface' | 'surface-alt' | 'surface-deep';
+interface Props {
+  from: Ground;
+  to: Ground;
+  line?: boolean;
+  flip?: boolean;
+}
+const { from, to, line = true, flip = false } = Astro.props;
+---
+
+<div class:list={['boundary', `from-${from}`, `to-${to}`, { 'boundary--flip': flip }]} aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+    <path class="boundary__below" d="M0 124 L0 92 C 360 110, 820 70, 1440 6 L1440 124 Z"></path>
+    {line && <path class="boundary__line" d="M0 92 C 360 110, 820 70, 1440 6"></path>}
+  </svg>
+</div>
+
+<style>
+  @layer components {
+    .boundary {
+      position: relative;
+      z-index: 1;
+      display: block;
+      height: clamp(48px, 8vw, 120px);
+      margin-block: -1px;
+    }
+    .boundary svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .boundary--flip svg {
+      transform: scaleX(-1);
+    }
+    .from-surface {
+      background: var(--surface);
+    }
+    .from-surface-alt {
+      background: var(--surface-alt);
+    }
+    .from-surface-deep {
+      background: var(--surface-deep);
+    }
+    .to-surface .boundary__below {
+      fill: var(--surface);
+    }
+    .to-surface-alt .boundary__below {
+      fill: var(--surface-alt);
+    }
+    .to-surface-deep .boundary__below {
+      fill: var(--surface-deep);
+    }
+    .boundary__line {
+      fill: none;
+      stroke: var(--sand);
+      stroke-width: 1;
+      opacity: 0.8;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+</style>
