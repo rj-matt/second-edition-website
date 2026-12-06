@@ -9,6 +9,12 @@ import ReportList from '../components/ReportList.astro';
 import CTABand from '../components/CTABand.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Mark from '../components/Mark.astro';
+import HeroPlanes from '../components/art/HeroPlanes.astro';
+import OrganicBoundary from '../components/art/OrganicBoundary.astro';
+import StageLine from '../components/art/StageLine.astro';
+import TestWindow from '../components/art/TestWindow.astro';
+import Convergence from '../components/art/Convergence.astro';
+import Hallmark from '../components/art/Hallmark.astro';
 
 const stages = [
   { title: 'Discover', description: 'Search results, maps, directories and social profiles.' },
@@ -150,6 +156,70 @@ const colors = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="devices-h">
+    <div class="container stack">
+      <Eyebrow>Stillwater · Phase 3</Eyebrow>
+      <h2 id="devices-h">Graphic devices and artwork</h2>
+      <p class="lede">The five Stillwater devices and the first set of artwork, drawn in SVG from the tokens. Phase 4 places them on the homepage.</p>
+    </div>
+  </section>
+
+  <section class="device-hero" aria-labelledby="planes-h">
+    <div class="device-hero__art"><HeroPlanes id="gallery-hero" /></div>
+    <div class="container device-hero__copy">
+      <p class="label device-hero__eyebrow">Hero artwork · layered perspectives</p>
+      <h3 id="planes-h" class="device-hero__title">Your business, in its finest <em>edition.</em></h3>
+      <p class="lede">Translucent sea-glass planes with a Sandstone edge and a website composition etched into the back plane.</p>
+    </div>
+  </section>
+
+  <OrganicBoundary from="surface" to="surface-deep" />
+  <section class="device-deep" aria-labelledby="stages-h">
+    <div class="container stack" style="--stack-gap: var(--space-6)">
+      <p class="label device-deep__eyebrow" id="stages-h">Alignment · the five stages</p>
+      <StageLine stages={stages.map(({ title }) => ({ title }))} label="Discover, understand, trust, engage, act" />
+    </div>
+  </section>
+  <OrganicBoundary from="surface-deep" to="surface" flip />
+
+  <section class="section" aria-labelledby="window-h">
+    <div class="container device-split">
+      <TestWindow id="gallery-window" />
+      <div class="stack" style="--stack-gap: var(--space-3)">
+        <p class="label">Test window · the assessment</p>
+        <h3 id="window-h" class="device-title">See what's possible.</h3>
+        <p>A clear view through one aperture. The motion opens it once when it first comes into view; with reduced motion it starts open.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="converge-h">
+    <div class="container device-split device-split--wide">
+      <div class="stack" style="--stack-gap: var(--space-3)">
+        <p class="label">Convergence · capabilities</p>
+        <h3 id="converge-h" class="device-title">Not six separate services. One coherent presence.</h3>
+        <ul class="plain-list">
+          <li>Identity</li><li>Experience</li><li>Media</li><li>Visibility</li><li>Infrastructure</li><li>Systems</li>
+        </ul>
+      </div>
+      <Convergence id="gallery-converge" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="hallmark-h">
+    <div class="container device-split">
+      <Hallmark size={120} />
+      <div class="stack" style="--stack-gap: var(--space-3)">
+        <p class="label">Hallmark · commitments</p>
+        <h3 id="hallmark-h" class="device-title">Our mark on the work.</h3>
+        <ul class="plain-list">
+          <li>You own it.</li><li>You can edit it.</li><li>You'll know the costs.</li><li>It's written down.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <OrganicBoundary from="surface" to="surface-deep" />
   <CTABand
     heading="Start with a test window."
     text="A free preliminary assessment: a short written summary and an optional call. No obligation."
@@ -159,6 +229,88 @@ const colors = [
 </BaseLayout>
 
 <style>
+  .device-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(480px, 62vw, 680px);
+    display: grid;
+    align-items: center;
+  }
+  .device-hero__art {
+    position: absolute;
+    inset: 0 0 0 30%;
+  }
+  .device-hero__copy {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-8);
+  }
+  .device-hero__copy > * {
+    max-width: 30rem;
+  }
+  .device-hero__eyebrow {
+    color: var(--accent-text);
+  }
+  .device-hero__title {
+    font-size: var(--size-display-xl);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .device-hero__title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  @media (max-width: 759px) {
+    .device-hero {
+      align-items: start;
+      min-height: 0;
+    }
+    .device-hero__art {
+      position: relative;
+      inset: auto;
+      order: 2;
+      height: 320px;
+      margin-top: calc(-1 * var(--space-7));
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 28%);
+    }
+  }
+  .device-deep {
+    background: var(--surface-deep);
+    color: var(--on-deep);
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .device-deep__eyebrow {
+    color: var(--sand);
+  }
+  .device-split {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .device-split {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+    .device-split--wide {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+  .device-title {
+    font-size: var(--size-heading-1);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .plain-list {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-soft);
+  }
   .row {
     display: flex;
     flex-wrap: wrap;

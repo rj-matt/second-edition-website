@@ -1,0 +1,134 @@
+---
+// Hero artwork (Stillwater, D52): a deep curved field with two translucent
+// sea-glass planes sweeping up to the right, a fine Sandstone edge, a soft
+// shadow at their base, and a faint website composition etched into the
+// front plane (the "30% digital" in the brief). Drawn in SVG from tokens, so
+// it stays sharp, light (a few KB) and recolors with the palette.
+// Decorative: hidden from assistive technology.
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+const g = (name: string) => `${id}-${name}`;
+---
+
+<svg
+  class:list={['hero-planes', className]}
+  viewBox="0 0 800 720"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false">
+  <defs>
+    <linearGradient id={g('field')} x1="0.15" y1="0.55" x2="0.95" y2="0.05">
+      <stop offset="0" class="stop-mist" stop-opacity="0.55"></stop>
+      <stop offset="0.45" class="stop-teal" stop-opacity="0.9"></stop>
+      <stop offset="1" class="stop-deep"></stop>
+    </linearGradient>
+    <linearGradient id={g('sheet')} x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" class="stop-porcelain" stop-opacity="0.85"></stop>
+      <stop offset="0.35" class="stop-mist" stop-opacity="0.9"></stop>
+      <stop offset="1" class="stop-teal" stop-opacity="0.95"></stop>
+    </linearGradient>
+    <linearGradient id={g('fold')} x1="0" y1="1" x2="1" y2="0.2">
+      <stop offset="0" class="stop-teal" stop-opacity="0.85"></stop>
+      <stop offset="1" class="stop-deep"></stop>
+    </linearGradient>
+    <linearGradient id={g('sheen')} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" class="stop-porcelain" stop-opacity="0"></stop>
+      <stop offset="0.55" class="stop-porcelain" stop-opacity="0.35"></stop>
+      <stop offset="1" class="stop-porcelain" stop-opacity="0"></stop>
+    </linearGradient>
+    <radialGradient id={g('light')} cx="0.82" cy="0.12" r="0.6">
+      <stop offset="0" class="stop-porcelain" stop-opacity="0.28"></stop>
+      <stop offset="1" class="stop-porcelain" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id={g('soft')} x="-20%" y="-200%" width="140%" height="500%">
+      <feGaussianBlur stdDeviation="14"></feGaussianBlur>
+    </filter>
+    <clipPath id={g('sheet-clip')}>
+      <path d="M150 660 C 300 540, 500 290, 800 150 L 800 300 C 610 370, 450 520, 330 660 Z"></path>
+    </clipPath>
+  </defs>
+
+  <!-- Deep curved field, bleeding off the top and right -->
+  <path class="field" d="M430 0 C 470 210, 560 360, 800 470 L 800 0 Z" fill={`url(#${g('field')})`}></path>
+  <path class="field" d="M430 0 C 470 210, 560 360, 800 470 L 800 0 Z" fill={`url(#${g('light')})`}></path>
+
+  <!-- Shadow where the planes meet the ground -->
+  <ellipse cx="470" cy="668" rx="330" ry="16" class="shadow" filter={`url(#${g('soft')})`}></ellipse>
+
+  <!-- Back plane -->
+  <path d="M150 660 C 300 540, 500 290, 800 150 L 800 300 C 610 370, 450 520, 330 660 Z" fill={`url(#${g('sheet')})`}></path>
+
+  <!-- Website composition etched into the back plane -->
+  <g clip-path={`url(#${g('sheet-clip')})`} class="etch">
+    <g transform="translate(520 300) rotate(-26)">
+      <rect x="0" y="0" width="210" height="130" rx="2"></rect>
+      <line x1="16" y1="22" x2="80" y2="22"></line>
+      <line x1="140" y1="22" x2="194" y2="22"></line>
+      <line x1="16" y1="54" x2="140" y2="54" class="etch-strong"></line>
+      <line x1="16" y1="70" x2="120" y2="70" class="etch-strong"></line>
+      <line x1="16" y1="96" x2="96" y2="96"></line>
+      <rect x="150" y="48" width="44" height="58" rx="1"></rect>
+    </g>
+  </g>
+
+  <!-- Light running along the back plane -->
+  <path d="M190 640 C 330 530, 520 300, 800 170 L 800 196 C 540 310, 360 520, 230 640 Z" fill={`url(#${g('sheen')})`}></path>
+
+  <!-- Front fold -->
+  <path d="M300 660 C 420 590, 610 500, 800 470 L 800 560 C 640 570, 480 620, 420 660 Z" fill={`url(#${g('fold')})`}></path>
+
+  <!-- Fine Sandstone edges -->
+  <path class="edge" d="M150 660 C 300 540, 500 290, 800 150"></path>
+  <path class="edge edge--faint" d="M300 660 C 420 590, 610 500, 800 470"></path>
+</svg>
+
+<style>
+  @layer components {
+    .hero-planes {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .stop-deep {
+      stop-color: var(--stillwater-deep);
+    }
+    .stop-teal {
+      stop-color: var(--stillwater-teal);
+    }
+    .stop-mist {
+      stop-color: var(--stillwater-mist);
+    }
+    .stop-porcelain {
+      stop-color: var(--stillwater-porcelain);
+    }
+    .shadow {
+      fill: var(--stillwater-deep);
+      opacity: 0.22;
+    }
+    .etch rect,
+    .etch line {
+      fill: none;
+      stroke: var(--stillwater-porcelain);
+      stroke-width: 1;
+      opacity: 0.32;
+      vector-effect: non-scaling-stroke;
+    }
+    .etch .etch-strong {
+      stroke-width: 2;
+      opacity: 0.45;
+    }
+    .edge {
+      fill: none;
+      stroke: var(--stillwater-sand);
+      stroke-width: 1.5;
+      opacity: 0.9;
+      vector-effect: non-scaling-stroke;
+    }
+    .edge--faint {
+      opacity: 0.55;
+    }
+  }
+</style>
