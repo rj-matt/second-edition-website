@@ -1,35 +1,134 @@
 ---
-// Pre-launch placeholder. Replaced by the real homepage in M2.
+// Home. Copy from the partners' edited Page Drafts doc (Dec 5). The sample
+// assessment section waits for the church's written permission (D41).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Eyebrow from '../components/Eyebrow.astro';
-import Mark from '../components/Mark.astro';
-import { site } from '../site';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import ReportList from '../components/ReportList.astro';
+import CTABand from '../components/CTABand.astro';
+import { href } from '../site';
+
+const approach = [
+  {
+    title: 'Understand',
+    description: 'We begin by getting to know your organization, your audience and your existing digital presence.',
+  },
+  {
+    title: 'Refine',
+    description:
+      'Together, we establish a direction and prioritize the improvements that will make the most meaningful difference.',
+  },
+  {
+    title: 'Create',
+    description:
+      'We bring that direction to life through thoughtful design, creative content and the technology behind it.',
+  },
+  {
+    title: 'Sustain',
+    description: 'We equip you with the tools to maintain your presence and offer continued support where needed.',
+  },
+];
+
+const picture = [
+  { title: 'Identity', description: "How you're recognized. Branding, visual identity and messaging." },
+  { title: 'Experience', description: 'How people interact with you. Websites, digital experiences and customer journeys.' },
+  { title: 'Media', description: 'How you communicate. Photography, video, content and social media design.' },
+  { title: 'Visibility', description: 'How people discover you. Search, business profiles and social media.' },
+  { title: 'Infrastructure', description: 'What keeps everything working. Hosting, domains and digital foundations.' },
+  { title: 'Systems', description: 'What connects everything together. Inquiry forms, booking and simple follow-up.' },
+];
+
+const engagements = [
+  { title: 'Assessment', description: 'Understand where you stand and discover opportunities you may have overlooked.' },
+  { title: 'Refresh', description: 'Refine your existing presence without starting from scratch.' },
+  {
+    title: 'Transformation',
+    description: 'Reimagine your digital presence through a coordinated creative and strategic approach.',
+  },
+  { title: 'Launch', description: 'Establish a strong foundation for a new business, organization or idea.' },
+  { title: 'Care', description: 'Keep your digital presence current, consistent and supported.' },
+];
+
+const commitments = [
+  { title: 'Your assets.', description: 'Your accounts, domains and agreed deliverables remain yours.' },
+  {
+    title: 'Your independence.',
+    description: 'We create editable assets and provide the knowledge to use them confidently.',
+  },
+  { title: 'Your investment.', description: 'Clear proposals, defined deliverables and transparent costs.' },
+  { title: 'Your next steps.', description: 'Documentation, guidance and continued support when you need it.' },
+];
 ---
 
 <BaseLayout
-  title={site.name}
-  description="Second Edition is a digital presence studio in the San Francisco Bay Area. Our website is on its way."
-  chrome={false}>
-  <div class="container placeholder">
-    <Mark size={56} />
-    <Eyebrow>Digital presence studio · San Francisco Bay Area</Eyebrow>
-    <h1>Second Edition</h1>
-    <p class="lede">Our website is on its way.</p>
-  </div>
+  title="Second Edition · Creative strategy partners, SF Bay Area"
+  description="We bring strategy, design and technology together so your digital presence reflects the quality of your work. Start with a free assessment.">
+  <Hero
+    eyebrow="Creative strategy partners · San Francisco Bay Area"
+    title="Make your best impression online."
+    lede="We bring strategy, design and technology together to build a digital presence that reflects the quality of your work."
+    primary={{ label: 'Request a free assessment', href: href('/assessment') }}
+    secondary={{ label: 'Explore our approach', href: '#approach' }}
+    large
+  />
+
+  <Section id="presence" heading="Your reputation deserves a presence to match." alt>
+    <div class="prose">
+      <p>The way people experience your organization often begins long before they walk through your doors.</p>
+      <p>
+        Your website, social media, search results and the details in between all contribute to that impression. When
+        they work together, people have a clearer understanding of who you are, what you offer and why it matters.
+      </p>
+      <p>We help bring those pieces together.</p>
+    </div>
+  </Section>
+
+  <Section id="approach" heading="A more considered approach.">
+    <ReportList items={approach} ordered />
+  </Section>
+
+  <Section
+    id="picture"
+    heading="The complete picture."
+    intro="An effective digital presence is more than a well-designed website. It's the relationship between every place your audience encounters you."
+    alt>
+    <ReportList items={picture} />
+  </Section>
+
+  <Section id="engagements" heading="Wherever you are, we can help you move forward.">
+    <ReportList items={engagements} />
+  </Section>
+
+  <Section id="ownership" heading="Built for you. Owned by you." alt>
+    <ReportList items={commitments} />
+  </Section>
+
+  <Section id="audiences" heading="Good work deserves to be seen.">
+    <div class="prose">
+      <p>
+        We work with established businesses, independent professionals, churches and nonprofits that want their online
+        presence to better reflect who they are.
+      </p>
+      <p>
+        Whether you're growing, starting something new or simply ready for a change, we'll help you find the right
+        direction.
+      </p>
+    </div>
+  </Section>
+
+  <CTABand
+    heading="Start with a conversation."
+    text="Request a complimentary preliminary assessment of your digital presence. We'll share our observations, identify opportunities and recommend where to begin. No commitment. Just a clearer picture."
+    actionLabel="Request a free assessment"
+    actionHref={href('/assessment')}
+  />
 </BaseLayout>
 
 <style>
-  .placeholder {
-    min-height: 100svh;
+  .prose {
     display: grid;
-    align-content: center;
-    justify-items: start;
     gap: var(--space-4);
-    padding-block: var(--space-8);
-  }
-  h1 {
-    font-size: var(--size-display-xl);
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-size: var(--size-body-l);
+    color: var(--navy-700);
   }
 </style>

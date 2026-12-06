@@ -1,0 +1,174 @@
+---
+// Free preliminary assessment. Copy from the Page Drafts doc (Dec 5). The
+// five areas are the assessment method (D14). The sample link waits for the
+// church's written permission (D41).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import ReportList from '../components/ReportList.astro';
+import Disclosure from '../components/Disclosure.astro';
+import DemoForm from '../components/form/DemoForm.astro';
+import Field from '../components/form/Field.astro';
+import Checkbox from '../components/form/Checkbox.astro';
+
+const areas = [
+  { title: 'Discover', description: 'How people find you: search, maps, listings and social profiles.' },
+  { title: 'Understand', description: "Whether it's clear what you do, who it's for and where." },
+  { title: 'Trust', description: 'What reviews, imagery and consistency say about you.' },
+  { title: 'Engage', description: 'How easily people can ask, call, book or visit.' },
+  { title: 'Act', description: 'What happens once someone reaches out.' },
+];
+
+const organizationTypes = [
+  'Local service business',
+  'Retail or hospitality',
+  'Professional services',
+  'Church or faith community',
+  'Nonprofit',
+  'Independent professional',
+  'Other',
+];
+---
+
+<BaseLayout
+  title="Free preliminary assessment"
+  description="A complimentary review of how people find, understand and reach your organization online, with clear observations and where to begin.">
+  <Hero
+    eyebrow="Free preliminary assessment"
+    title="See your presence the way others do."
+    lede="A complimentary review of how people find, understand and reach your organization online, with clear observations and a recommended place to begin."
+    primary={{ label: 'Request an assessment', href: '#request' }}
+  />
+
+  <Section id="areas" heading="What we look at." alt>
+    <ReportList items={areas} ordered />
+  </Section>
+
+  <Section id="receive" heading="What you'll receive.">
+    <div class="two-col">
+      <div class="stack" style="--stack-gap: var(--space-4)">
+        <p>A concise written summary, usually one to two pages:</p>
+        <ul class="ticks">
+          <li>What's already working</li>
+          <li>Three to five prioritized observations</li>
+          <li>One improvement you can make yourself</li>
+          <li>A recommended next step</li>
+        </ul>
+        <p class="muted">Delivered within 5 business days, with the option of a short follow-up conversation.</p>
+      </div>
+      <div class="stack" style="--stack-gap: var(--space-4)">
+        <h3>What it isn't.</h3>
+        <ul class="ticks">
+          <li>No scores or rankings</li>
+          <li>No full technical audit</li>
+          <li>No obligation. If we're not the right fit, we'll say so.</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    id="deeper"
+    heading="Going deeper."
+    intro="Our comprehensive assessment adds depth across your entire presence, a prioritized roadmap and a presentation of the findings. We'll quote it after your preliminary summary."
+    alt
+  />
+
+  <Section id="questions" heading="Questions.">
+    <div>
+      <Disclosure summary="Why is it complimentary?">
+        <p>It's how we find the right projects, and it should be useful whether or not we work together.</p>
+      </Disclosure>
+      <Disclosure summary="What happens to my information?">
+        <p>
+          We use it only to prepare your assessment. We keep it for 12 months, never share or sell it, and delete it
+          whenever you ask.
+        </p>
+      </Disclosure>
+      <Disclosure summary="What if I don't have a website?">
+        <p>We'll look at wherever people can find you today.</p>
+      </Disclosure>
+      <Disclosure summary="Do you only work in the Bay Area?">
+        <p>Most of our work is remote. On-site work, such as photography, is available across the Bay Area.</p>
+      </Disclosure>
+    </div>
+  </Section>
+
+  <Section
+    id="request"
+    heading="Request your free assessment."
+    intro="Tell us about your organization. This should take about five minutes."
+    alt>
+    <DemoForm id="assessment-form" submitLabel="Submit request" next="/request-received">
+      <Field id="name" label="Your name" required autocomplete="name" />
+      <Field
+        id="email"
+        label="Email address"
+        type="email"
+        required
+        autocomplete="email"
+        help="We'll send your assessment here."
+      />
+      <Field id="organization" label="Organization name" required autocomplete="organization" />
+      <Field id="organization-type" label="Type of organization" type="select" required options={organizationTypes} />
+      <Field id="location" label="Location" required help="City or primary service area." />
+      <Field id="website" label="Website" type="url" autocomplete="url" help="For example, https://example.com" />
+      <Field
+        id="profiles"
+        label="Other online profiles"
+        type="textarea"
+        help="Share any social media accounts, business listings or directories you'd like us to consider."
+      />
+      <Field
+        id="goal"
+        label="What would you like your digital presence to help you achieve?"
+        type="textarea"
+        required
+        help="For example, attract new customers, build credibility, increase inquiries or connect with your community."
+      />
+      <Field
+        id="focus"
+        label="Is there anything you'd particularly like us to look at?"
+        type="textarea"
+        help="Tell us about any concerns, goals or areas you're interested in improving."
+      />
+      <Field
+        id="timing"
+        label="When are you hoping to make changes?"
+        type="select"
+        required
+        options={["I'm exploring my options", 'Within the next few months', 'As soon as possible']}
+      />
+      <Checkbox id="consent" required>
+        I agree to the use of my information to prepare my assessment, as described in the privacy policy.
+      </Checkbox>
+    </DemoForm>
+    <p class="muted text-s">We'll acknowledge your request within one business day.</p>
+  </Section>
+</BaseLayout>
+
+<style>
+  .two-col {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 960px) {
+    .two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .two-col h3 {
+    font-size: var(--size-heading-3);
+  }
+  .ticks {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+    border-top: var(--stroke-strong) solid var(--navy-900);
+  }
+  .ticks li {
+    padding-block: var(--space-2);
+    border-bottom: var(--stroke-hairline) solid var(--rule);
+  }
+</style>

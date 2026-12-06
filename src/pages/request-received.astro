@@ -1,0 +1,62 @@
+---
+// Request received. Copy from the Page Drafts doc (Dec 5). On the demo no
+// request was actually sent (D43), so a note says so.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import ReportList from '../components/ReportList.astro';
+import Button from '../components/Button.astro';
+import { site, href } from '../site';
+
+const steps = [
+  { title: 'Confirmation', description: "We'll be in touch within one business day." },
+  {
+    title: 'Assessment',
+    description: "We'll review your digital presence and deliver your written summary within 5 business days.",
+  },
+  {
+    title: 'Conversation',
+    description:
+      "If you'd like to explore our findings together, you'll have the option to arrange a follow-up conversation.",
+  },
+];
+---
+
+<BaseLayout
+  title="Request received"
+  description="Your request for a free preliminary assessment has been received."
+  noindex>
+  <section class="section">
+    <div class="container stack" style="--stack-gap: var(--space-6)">
+      <div class="stack" style="--stack-gap: var(--space-3)">
+        <Eyebrow>Request received</Eyebrow>
+        <h1>Thank you for reaching out.</h1>
+        <p class="lede">We're looking forward to learning more about your organization.</p>
+      </div>
+      {
+        !site.formsLive && (
+          <p class="notice">
+            <strong>Preview.</strong> This is what people see after sending a request. On this preview nothing was
+            sent.
+          </p>
+        )
+      }
+      <div class="stack" style="--stack-gap: var(--space-4)">
+        <h2>What happens next</h2>
+        <ReportList items={steps} ordered />
+      </div>
+      <p class="muted">We've also sent a copy of your request to your email address for your records.</p>
+      <div>
+        <Button variant="secondary" href={href('/')}>Return to home</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notice {
+    padding: var(--space-3) var(--space-4);
+    background: var(--ivory-200);
+    border-left: var(--stroke-focus) solid var(--copper-600);
+    font-size: var(--size-body-s);
+  }
+</style>

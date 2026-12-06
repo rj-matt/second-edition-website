@@ -1,0 +1,36 @@
+---
+// Checkbox (design system: Forms). The whole row is the click target, at
+// least 44px tall.
+interface Props {
+  id: string;
+  required?: boolean;
+}
+const { id, required = false } = Astro.props;
+---
+
+<div class="checkbox">
+  <input type="checkbox" id={id} name={id} required={required} />
+  <label for={id}><slot /></label>
+</div>
+
+<style>
+  @layer components {
+    .checkbox {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: var(--space-3);
+      min-height: var(--target-min);
+    }
+    input {
+      width: 20px;
+      height: 20px;
+      margin: 3px 0 0;
+      accent-color: var(--navy-900);
+    }
+    label {
+      font-size: var(--size-body-s);
+      color: var(--navy-700);
+    }
+  }
+</style>

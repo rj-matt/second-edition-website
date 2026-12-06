@@ -2,7 +2,9 @@
 
 The official website for Second Edition, a digital presence studio in the San Francisco Bay Area. Built with [Astro](https://astro.build) and hosted on Cloudflare Workers.
 
-**Status:** Stage 1, Milestone 0 (setup). The site currently serves a pre-launch placeholder. See [docs/operations.md](docs/operations.md) for the milestone plan.
+**Status:** Stage 1. Home, Free assessment, About, Contact and the request confirmation page are built. Forms are previews that send nothing yet. See [docs/operations.md](docs/operations.md) for the milestone plan.
+
+**Temporary demo:** while branding work happens, `main` also publishes to GitHub Pages at https://rj-matt.github.io/second-edition-website/ (D43). It uses the `.github/workflows/pages.yml` workflow and builds with `SITE_BASE=/second-edition-website`. Production will be on Cloudflare.
 
 ## Requirements
 

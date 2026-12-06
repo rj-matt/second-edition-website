@@ -1,0 +1,99 @@
+---
+// Form field (design system: Forms). One component for text inputs, email,
+// URL, textareas and selects, each with a visible label and optional help
+// text linked through aria-describedby. Native validation runs before submit.
+interface Props {
+  id: string;
+  label: string;
+  type?: 'text' | 'email' | 'url' | 'textarea' | 'select';
+  required?: boolean;
+  help?: string;
+  options?: string[];
+  autocomplete?: string;
+  maxlength?: number;
+}
+const {
+  id,
+  label,
+  type = 'text',
+  required = false,
+  help,
+  options = [],
+  autocomplete,
+  maxlength,
+} = Astro.props;
+const helpId = help ? `${id}-help` : undefined;
+---
+
+<div class="field">
+  <label for={id}>
+    {label}
+    {!required && <span class="field__optional"> (optional)</span>}
+  </label>
+  {help && <p class="field__help" id={helpId}>{help}</p>}
+  {
+    type === 'textarea' ? (
+      <textarea id={id} name={id} rows="4" required={required} aria-describedby={helpId} maxlength={maxlength ?? 2000} />
+    ) : type === 'select' ? (
+      <select id={id} name={id} required={required} aria-describedby={helpId}>
+        <option value="">Choose one</option>
+        {options.map((option) => (
+          <option value={option}>{option}</option>
+        ))}
+      </select>
+    ) : (
+      <input
+        id={id}
+        name={id}
+        type={type}
+        required={required}
+        aria-describedby={helpId}
+        autocomplete={autocomplete}
+        maxlength={maxlength ?? 200}
+      />
+    )
+  }
+</div>
+
+<style>
+  @layer components {
+    .field {
+      display: grid;
+      gap: var(--space-1);
+    }
+    label {
+      font-size: var(--size-body-s);
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+    .field__optional {
+      font-weight: 400;
+      color: var(--navy-500);
+    }
+    .field__help {
+      font-size: var(--size-body-s);
+      color: var(--navy-500);
+      margin-top: calc(-1 * var(--space-1));
+    }
+    input,
+    textarea,
+    select {
+      width: 100%;
+      min-height: var(--target-min);
+      padding: var(--space-2) var(--space-3);
+      background: var(--paper-50);
+      border: var(--stroke-hairline) solid var(--navy-500);
+      border-radius: var(--radius-s);
+      color: var(--navy-900);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    input:user-invalid,
+    textarea:user-invalid,
+    select:user-invalid {
+      border: var(--stroke-strong) solid var(--error);
+    }
+  }
+</style>

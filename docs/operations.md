@@ -54,6 +54,13 @@ Milestones, deployment, rollback, maintenance and the launch checklist. Each mil
 - [ ] Gallery reviewed on a phone and a laptop by both partners *(also covers the open "real phone" check from M0)*
 - [ ] Content briefs written by Claude, then answered by the partners (due Dec 18)
 
+## Temporary GitHub Pages demo (D43)
+
+1. **Partners:** make the repository public (Settings → General → Danger Zone → Change visibility).
+2. **Partners:** under Settings → Pages, set Source to **GitHub Actions**.
+3. Merge to `main`. The "Demo site (GitHub Pages)" workflow builds with `SITE_BASE=/second-edition-website` and publishes to https://rj-matt.github.io/second-edition-website/.
+4. **When Cloudflare is live:** delete `.github/workflows/pages.yml`, turn Pages off, and decide whether the repository stays public.
+
 ## Deploy routine
 
 1. Branch from `main`, make the change, run `npm run verify`.

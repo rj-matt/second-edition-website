@@ -7,7 +7,7 @@ Statuses: **Approved** · **Proposed** · **Open** · **Deferred** · **Rejected
 | # | Decision | Status | Date |
 | --- | --- | --- | --- |
 | D1 | Work happens in the `second-edition-website` repository, branching from `main` | Approved | 2026-12-05 |
-| D2 | Public category label: "digital presence studio" | Approved (default) | 2026-12-05 |
+| D2 | Public category label: "digital presence studio" | Superseded by D45 | 2026-12-05 |
 | D3 | Primary action: request a free preliminary assessment | Approved | 2026-12-05 |
 | D4 | Staged launch, with Stage 1 in about six working weeks | Approved | 2026-12-05 |
 | D5 | Brand identity and website direction developed together | Approved | 2026-12-05 |
@@ -20,7 +20,7 @@ Statuses: **Approved** · **Proposed** · **Open** · **Deferred** · **Rejected
 | D14 | Public journey framework: discover → understand → trust → engage → act | Approved | 2026-12-05 |
 | D15 | Name-collision and trademark risk for "Second Edition" (bookstores, consignment shops) | Open: check before buying the domain | — |
 | D16 | Launch with 2–3 case studies, each with written client permission | Approved (permissions Open) | 2026-12-05 |
-| D19 | Working headline "Bring the quality of your work into view." The tagline moves to About. | Approved (default) | 2026-12-05 |
+| D19 | Working headline "Bring the quality of your work into view." The tagline moves to About. | Superseded by D46 | 2026-12-05 |
 | D20 | Four commitments: you own it, you can edit it, you'll know the costs, it's written down | Proposed: partners to confirm each is true | — |
 | D30 | Turnaround for the free summary (proposed: 5 business days) | Open | — |
 
@@ -72,3 +72,11 @@ Statuses: **Approved** · **Proposed** · **Open** · **Deferred** · **Rejected
 | D39 | The phone menu is a native modal `<dialog>`. Without JavaScript, the Menu link jumps to the footer navigation, which lists every page. | Approved (M1) | 2026-12-05 |
 | D40 | The link check skips the not-yet-built Stage 1 routes in `linkinator.config.json`. Remove each route from the list as its page lands in M2. | Approved (M1) | 2026-12-05 |
 | D41 | The sample summary is a real preliminary assessment (a church in Pleasant Hill, CA), anonymized and published only with the church's written permission. The real name never appears in the repository or on the site. Ask once to cover both the sample and the church's case study. | Approved | 2026-12-05 |
+| D42 | Understand → Refine → Create → Sustain is the client delivery process (Home). It sits alongside the assessment method (D14), which stays discover → understand → trust → engage → act. | Approved | 2026-12-05 |
+| D43 | Temporary demo on GitHub Pages at `rj-matt.github.io/second-edition-website` so the partners can show the site before branding work. The repository is made public for it, by the partners' choice (GitHub Free only publishes Pages from public repositories). Forms are previews that send nothing (`site.formsLive: false`). Production stays on Cloudflare (D26); remove `.github/workflows/pages.yml` when Cloudflare is live. | Approved | 2026-12-05 |
+| D44 | `copper-600` darkened from #9a5b3a to #8f5337. The axe tests found 4.2:1 on `ivory-200` bands. It's now 4.8:1 on ivory-200 and 5.3:1 on ivory-100. | Approved | 2026-12-05 |
+| D45 | Public category label: "Creative strategy partners" ("a creative strategy partnership"). The assessment is the entry point, not the brand: "a creative strategy partnership, not an auditing company." | Approved | 2026-12-05 |
+| D46 | Tagline "Your business, in its finest edition." retired. Home headline: "Make your best impression online." | Approved | 2026-12-05 |
+| D47 | The partners' rewrite in the Page Drafts doc sets the site voice: polished, with short headings ending in periods. Capabilities are trimmed to launch scope (no "digital marketing" or "automation"). | Approved | 2026-12-05 |
+| D48 | The confirmation page moves from `/assessment/received` to `/request-received`. A page file and a folder both named `assessment` would break `/assessment` on static hosts. | Approved | 2026-12-05 |
+| D49 | Until Services, Work, Privacy and Accessibility pages exist, the navigation shows About and Contact only, and the footer has no legal links. | Approved (temporary) | 2026-12-05 |

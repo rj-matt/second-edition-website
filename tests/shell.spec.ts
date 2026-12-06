@@ -19,7 +19,7 @@ test('desktop shows the main navigation and hides the Menu button', async ({ pag
   await page.goto(path);
   const nav = page.getByRole('navigation', { name: 'Main', exact: true });
   await expect(nav).toBeVisible();
-  await expect(nav.getByRole('link', { name: 'Services' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'About' })).toBeVisible();
   await expect(page.locator('[data-menu-open]')).toBeHidden();
 });
 
@@ -33,7 +33,7 @@ test.describe('phone menu', () => {
     const dialog = page.getByRole('dialog', { name: 'Menu' });
     await expect(dialog).toBeVisible();
     await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
-    await expect(dialog.getByRole('link', { name: 'Services' })).toBeVisible();
+    await expect(dialog.getByRole('link', { name: 'About' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(menuButton).toBeFocused();

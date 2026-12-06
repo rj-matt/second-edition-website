@@ -1,0 +1,73 @@
+---
+// Form wrapper. While site.formsLive is false (the GitHub Pages demo, D43),
+// nothing is sent anywhere: the browser checks required fields, then the
+// visitor goes to `next` (or sees `doneMessage`), and no answers leave the
+// page. method="post" keeps answers out of the URL if JavaScript is off.
+import { site, href } from '../../site';
+import Button from '../Button.astro';
+
+interface Props {
+  id: string;
+  submitLabel: string;
+  next?: string;
+  doneMessage?: string;
+}
+const { id, submitLabel, next, doneMessage } = Astro.props;
+---
+
+<form id={id} class="demo-form" method="post" data-next={next ? href(next) : undefined}>
+  {
+    !site.formsLive && (
+      <p class="demo-form__notice" role="note">
+        <strong>Preview.</strong> This form isn't connected yet, so nothing you enter is sent or saved.
+      </p>
+    )
+  }
+  <slot />
+  <div class="demo-form__actions">
+    <Button type="submit">{submitLabel}</Button>
+  </div>
+  {doneMessage && (
+    <p class="demo-form__done" role="status" hidden>
+      {doneMessage}
+    </p>
+  )}
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.demo-form').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const next = form.dataset.next;
+      if (next) {
+        window.location.assign(next);
+        return;
+      }
+      const done = form.querySelector<HTMLElement>('.demo-form__done');
+      if (done) {
+        done.hidden = false;
+        form.reset();
+      }
+    });
+  });
+</script>
+
+<style>
+  @layer components {
+    .demo-form {
+      display: grid;
+      gap: var(--space-5);
+      max-width: 640px;
+    }
+    .demo-form__notice {
+      padding: var(--space-3) var(--space-4);
+      background: var(--ivory-200);
+      border-left: var(--stroke-focus) solid var(--copper-600);
+      font-size: var(--size-body-s);
+    }
+    .demo-form__done {
+      font-weight: 600;
+      color: var(--success);
+    }
+  }
+</style>

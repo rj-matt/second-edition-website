@@ -1,7 +1,7 @@
 ---
 // Footer (design system: Page shell). Also the no-JavaScript target of the
 // header's Menu link, so it carries the full navigation.
-import { site, type NavItem } from '../site';
+import { site, href, type NavItem } from '../site';
 import Mark from './Mark.astro';
 
 interface Props {
@@ -27,7 +27,7 @@ const siteLinks = [site.assessment, ...items];
         {
           siteLinks.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a href={href(item.href)}>{item.label}</a>
             </li>
           ))
         }
@@ -50,7 +50,7 @@ const siteLinks = [site.assessment, ...items];
         {
           legal.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a href={href(item.href)}>{item.label}</a>
             </li>
           ))
         }

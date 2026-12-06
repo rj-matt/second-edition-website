@@ -9,7 +9,7 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 | `/` | Home | 1 |
 | `/assessment` | Free assessment (with the request form) | 1 |
 | `/assessment/sample` | Sample summary (a real assessment, anonymized, shared with permission) | 1 |
-| `/assessment/received` | Request received | 1 |
+| `/request-received` | Request received (D48) | 1 |
 | `/services` | Five engagements plus "What we work on" | 1 |
 | `/work` | Work index | 1 |
 | `/work/[client]` | Case studies (2–3) | 1 |
@@ -90,7 +90,7 @@ The form doesn't ask for a budget, phone number or text-message consent. There's
 
 ## Request flow
 
-1. **Submit:** the request is saved to D1, then two emails go out (the notification to the studio and a copy to the visitor). The visitor is redirected to `/assessment/received`.
+1. **Submit:** the request is saved to D1, then two emails go out (the notification to the studio and a copy to the visitor). The visitor is redirected to `/request-received`.
 2. **Triage within 1 business day:** check fit, then send a personal note, a referral or a decline.
 3. **Review and summary within 5 business days (proposed):** a 60–90 minute review using the sample template. The second partner checks it before it's sent.
 4. **Optional call:** offered through a booking link.

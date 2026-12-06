@@ -1,0 +1,36 @@
+---
+// Page section with a heading and optional intro, wrapping its content in the
+// container. `alt` uses the ivory-200 band.
+interface Props {
+  id?: string;
+  heading: string;
+  intro?: string;
+  alt?: boolean;
+}
+const { id, heading, intro, alt = false } = Astro.props;
+const headingId = id ? `${id}-heading` : undefined;
+---
+
+<section id={id} class:list={['section', { 'section--alt': alt }]} aria-labelledby={headingId}>
+  <div class="container section__inner">
+    <div class="section__head">
+      <h2 id={headingId}>{heading}</h2>
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .section__inner {
+      display: grid;
+      gap: var(--space-6);
+    }
+    .section__head {
+      display: grid;
+      gap: var(--space-3);
+      max-width: 48rem;
+    }
+  }
+</style>
