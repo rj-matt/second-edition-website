@@ -14,7 +14,7 @@ The Stage 1 website for Second Edition, a two-person digital presence studio. It
 
 ## Hard rules
 
-1. **No invented proof.** Never write testimonials, client names, logos, metrics, awards or results that aren't real and approved. Label examples as fictional or concept work.
+1. **No invented proof.** Never write testimonials, client names, logos, metrics, awards or results that aren't real and approved. Label examples as concept work, invented examples, or real work shared anonymously with permission (never a real organization's name without permission).
 2. **Tokens only.** Colors, type, spacing, radii and strokes come from the design system tokens (`docs/design-system.md`). No raw values in components.
 3. **Accessibility is WCAG 2.2 AA, at minimum.** That means visible focus, labeled fields, `aria-describedby` errors, 44px targets, reduced-motion support, and nothing that appears only through color or animation.
 4. **Budgets are limits, not goals.** No more than 15 KB of JavaScript per page and 500 KB for the homepage. LCP under 2.0s, CLS under 0.05, INP under 200ms, Lighthouse 95 or higher.

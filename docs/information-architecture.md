@@ -8,7 +8,7 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 | --- | --- | --- |
 | `/` | Home | 1 |
 | `/assessment` | Free assessment (with the request form) | 1 |
-| `/assessment/sample` | Sample summary (fictional organization, labeled) | 1 |
+| `/assessment/sample` | Sample summary (a real assessment, anonymized, shared with permission) | 1 |
 | `/assessment/received` | Request received | 1 |
 | `/services` | Five engagements plus "What we work on" | 1 |
 | `/work` | Work index | 1 |

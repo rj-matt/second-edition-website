@@ -58,15 +58,28 @@ const work = defineCollection({
     }),
 });
 
+// Sample preliminary summaries (D41). The Stage 1 sample is a real assessment,
+// anonymized and shared with the organization's written permission. The real
+// name never appears in this repository or on the page; `publicLabel`
+// describes the organization instead ("A church in Pleasant Hill, CA").
 const summaries = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/summaries' }),
-  schema: z.object({
-    organization: z.string(),
-    organizationType: z.enum(organizationTypes),
-    // The sample must always be labeled as fictional on the page.
-    fictional: z.literal(true),
-    draft: z.boolean().default(true),
-  }),
+  schema: z
+    .object({
+      publicLabel: z.string().max(80),
+      organizationType: z.enum(organizationTypes),
+      // `real-anonymized` is shown as "A real assessment, shared with
+      // permission"; `fictional` as "An invented example".
+      source: z.enum(['real-anonymized', 'fictional']),
+      // Written permission is on file (stored outside the repository).
+      permissionOnFile: z.boolean().default(false),
+      draft: z.boolean().default(true),
+    })
+    .refine((entry) => entry.draft || entry.source === 'fictional' || entry.permissionOnFile, {
+      message:
+        'A published real summary needs permissionOnFile: true. Invented examples use source: fictional.',
+      path: ['permissionOnFile'],
+    }),
 });
 
 export const collections = { services, work, summaries };
