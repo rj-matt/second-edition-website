@@ -23,9 +23,9 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 
 ## Navigation
 
-- **Desktop:** the mark and wordmark, then Services · Work · About · Contact, then a **Free assessment** button. The header becomes sticky after the hero.
-- **Under 960px:** the mark, the **Free assessment** button and a **Menu** button. The menu opens a full-screen list. The assessment button is never hidden inside the menu.
-- **Footer:** service area ("Based in the San Francisco Bay Area, working remotely"), the email address as text, social links, and the Privacy and Accessibility pages.
+- **Desktop:** the monogram with the lowercase wordmark "second edition", then Approach · Services · About, then an outlined **Request an assessment ↗** button (D54, D57). Approach and Services link to sections on the homepage, and Work stays hidden. The header sits at the top of the page and scrolls away with it; on the homepage it will lie over the hero artwork (Phase 4).
+- **Under 960px:** the lockup, the assessment button (shortened to "assessment ↗" under 520px, keeping "Request an assessment" as its accessible name) and a **Menu** button. The menu opens a full-screen list. The assessment button is never hidden inside the menu.
+- **Footer:** a dark Stillwater band containing the lockup, descriptor and service area, an Explore list (Approach, Services, About, Contact, Free assessment), and a Contact column (email once it exists, a link to the contact form, and the legal pages once they exist). It's also where the Menu link goes when JavaScript is off.
 - **Every page:** a skip link comes first.
 
 ## Page structures

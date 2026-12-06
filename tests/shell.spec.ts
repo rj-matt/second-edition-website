@@ -52,7 +52,7 @@ test.describe('phone menu', () => {
     test.skip(!isMobile, 'Phone layout only.');
     await page.goto(path);
     const header = page.locator('.site-header');
-    await expect(header.getByRole('link', { name: 'Free assessment' })).toBeVisible();
+    await expect(header.getByRole('link', { name: 'Request an assessment' })).toBeVisible();
   });
 });
 
@@ -66,6 +66,33 @@ test.describe('without JavaScript', () => {
     await menuLink.click();
     await expect(page.locator('#footer-nav')).toBeInViewport();
   });
+});
+
+test('brand links home with a clear name, and the main navigation reaches its sections', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Desktop layout only.');
+  await page.goto('/about');
+  const header = page.locator('.site-header');
+  await expect(header.getByRole('link', { name: 'Second Edition, home' })).toBeVisible();
+  const nav = page.getByRole('navigation', { name: 'Main', exact: true });
+  await expect(nav.getByRole('link')).toHaveText(['Approach', 'Services', 'About']);
+  await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+  await nav.getByRole('link', { name: 'Approach' }).click();
+  await expect(page).toHaveURL(/\/#approach$/);
+  await expect(page.locator('#approach')).toBeInViewport();
+});
+
+test('footer lists every page, including Contact', async ({ page }) => {
+  await page.goto(path);
+  const footerNav = page.getByRole('navigation', { name: 'Footer' });
+  await expect(footerNav.getByRole('link')).toHaveText(['Approach', 'Services', 'About', 'Contact', 'Free assessment']);
+});
+
+test('header and menu controls meet the 44px minimum target height', async ({ page }) => {
+  await page.goto(path);
+  for (const locator of [page.locator('.header-cta'), page.locator('.wordmark').first()]) {
+    const box = await locator.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
 });
 
 test('buttons meet the 44px minimum target height', async ({ page }) => {
