@@ -1,9 +1,9 @@
 ---
 // Button (design system: Actions). Renders a link when `href` is set,
-// otherwise a <button>. Variants: primary (default), on-navy, secondary.
+// otherwise a <button>. Variants: primary (default), on-deep (on dark bands), secondary.
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'primary' | 'on-navy' | 'secondary';
+type Variant = 'primary' | 'on-deep' | 'secondary';
 type Props = {
   variant?: Variant;
   href?: string;
@@ -50,29 +50,29 @@ const classes = ['btn', `btn--${variant}`, className];
         color var(--duration-quick) ease-out;
     }
     .btn--primary {
-      background: var(--navy-900);
-      color: var(--on-navy);
+      background: var(--surface-deep);
+      color: var(--on-deep);
     }
     .btn--primary:hover {
-      background: color-mix(in oklab, var(--navy-900) 88%, var(--on-navy));
+      background: color-mix(in oklab, var(--ink) 88%, var(--on-deep));
     }
-    .btn--on-navy {
-      background: var(--copper-400);
-      color: var(--navy-900);
+    .btn--on-deep {
+      background: var(--sand);
+      color: var(--ink);
     }
-    .btn--on-navy:hover {
-      background: color-mix(in oklab, var(--copper-400) 85%, var(--on-navy));
+    .btn--on-deep:hover {
+      background: color-mix(in oklab, var(--sand) 85%, var(--on-deep));
     }
-    .btn--on-navy:focus-visible {
-      outline-color: var(--copper-400);
+    .btn--on-deep:focus-visible {
+      outline-color: var(--focus-on-deep);
     }
     .btn--secondary {
       background: transparent;
-      color: var(--navy-900);
-      border-color: var(--navy-900);
+      color: var(--ink);
+      border-color: var(--ink);
     }
     .btn--secondary:hover {
-      background: var(--ivory-200);
+      background: var(--surface-alt);
     }
   }
 </style>

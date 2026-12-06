@@ -17,9 +17,10 @@
     "check:budgets": "node scripts/check-budgets.mjs",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",
-    "verify": "npm run check && npm run build && npm run validate:html && npm run check:links && npm run check:budgets",
+    "verify": "npm run check:contrast && npm run check && npm run build && npm run validate:html && npm run check:links && npm run check:budgets",
     "verify:all": "npm run verify && npm run test:e2e && npm run test:lighthouse",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"

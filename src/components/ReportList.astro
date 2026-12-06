@@ -1,5 +1,5 @@
 ---
-// Report list (design system: Content blocks). Rows under a strong navy rule,
+// Report list (design system: Content blocks). Rows under a strong ink rule,
 // divided by hairlines. Pass `ordered` only when the order is real (for
 // example, the five journey stages); that renders an <ol> with mono indexes.
 interface Item {
@@ -37,7 +37,7 @@ const List = ordered ? 'ol' : 'ul';
 <style>
   @layer components {
     .report-list {
-      border-top: var(--stroke-strong) solid var(--navy-900);
+      border-top: var(--stroke-strong) solid var(--ink);
     }
     .report-list__row {
       display: grid;
@@ -50,7 +50,7 @@ const List = ordered ? 'ol' : 'ul';
       font-family: var(--font-mono);
       font-size: var(--size-label);
       letter-spacing: 0.04em;
-      color: var(--copper-600);
+      color: var(--accent-text);
       padding-top: 0.35em;
     }
     .report-list__title {
@@ -67,7 +67,7 @@ const List = ordered ? 'ol' : 'ul';
       text-decoration: underline;
     }
     .report-list__description {
-      color: var(--navy-700);
+      color: var(--ink-soft);
     }
     @media (min-width: 640px) {
       .report-list__row {

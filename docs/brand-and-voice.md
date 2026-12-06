@@ -1,35 +1,34 @@
 # Brand and voice
 
-## Creative direction: the Test Window hybrid (approved)
+## Creative direction: Stillwater, Pacific Modernism (approved, D50)
 
-Before treating a painting, a conservator cleans one small square to show what lies beneath. Second Edition's free assessment works the same way: a small, honest sample of what clearer presentation would reveal.
+Guiding principle: clarity through refinement. It's architectural modernism with sculptural abstraction, atmospheric color, organic geometry, precise sans-serif type and generous negative space. It should feel composed and quietly confident, not like a marketing agency, a software startup or an AI-generated landing page.
 
-The direction combines:
-
-- **From Test Window:** the ivory layout, report-style lists, and the window device (a sharp rectangle against a hazy field).
-- **From Hallmark:** warmer type, pill-shaped buttons, a copper accent, and the four commitments as content.
-
-Directions considered and not chosen: Hallmark on its own (risked looking like a luxury brand), and Alignment (too corporate, and incompatible with the mark).
+- **References:** Reference 01 (porcelain hero, sweeping sea-glass planes, a dark process band, a test-window section) is the primary authority. Reference 02 only shows how digital artifacts can sit inside the abstract language. Its density, floating cards and "+42%" metric are not used.
+- **Graphic devices:** organic boundaries, layered perspectives, the test window (for the assessment), alignment (rules and shared axes), and the hallmark (the monogram in Sandstone beside the commitments).
+- **Balance:** about 70% abstract art and 30% recognizable digital and creative subject matter.
+- **Artwork:** drawn in code as SVG for now. Rendered images may replace pieces later (D52).
+- **Earlier directions:** Test Window, Hallmark and Alignment were explored in planning. The Test Window hybrid (D17) was used until Dec 6. Their best devices live on inside Stillwater.
 
 ## The mark
 
 The working mark is the founders' prototype E-in-S: a fluid, single-color form that also reads as a flame or a fingerprint. It's provisional.
 
 - **Before launch:** a vector redraw with consistent stroke ends, wider and evenly spaced gaps, and a simplified version for 16px.
-- **Lockup:** the wordmark "Second Edition" set in Familjen Grotesk, weight 500.
-- **Colors:** `navy-900` on ivory, or `on-navy` / `copper-400` on navy.
+- **Lockup:** the mark with an understated lowercase wordmark, "second edition", in Instrument Sans (D50).
+- **Colors:** `ink` on light grounds; `on-deep` or `sand` on dark bands. A two-tone version (Deep Stillwater and Weathered Teal) is planned with the vector redraw.
 - **Later:** full brand refinement is Stage 2 work.
 
 ## Palette
 
-Ivory leads (about 66%), navy carries text and structure (about 26%), and copper is the one accent (about 6%). Full token values and contrast notes are in [design-system.md](design-system.md). Two rules matter most:
+Stillwater (D50): Porcelain leads (about 45–50%), Deep Stillwater carries text and dark bands (30–35%), Weathered Teal adds emphasis (10–15%), Sea Mist sits in the artwork (5–10%), and Sandstone appears as fine warm accents (2–5%). Full tokens and contrast are in [design-system.md](design-system.md). Two rules matter most:
 
-- **On ivory:** only `copper-600` is dark enough for text.
-- **On navy:** copper is never used for text. `copper-400` is decorative, or a button fill behind navy text.
+- **On light grounds:** Sea Mist and Sandstone are decorative only. Small text uses `ink`, `ink-soft`, `ink-muted`, `accent-text` or `sand-text`.
+- **On dark bands:** Porcelain, Sea Mist and Sandstone all work as text.
 
 ## Typography
 
-- **Familjen Grotesk:** headings.
+- **Instrument Sans:** headings, medium to semibold, with occasional italic emphasis (D50).
 - **Figtree:** body text, buttons and navigation.
 - **DM Mono:** labels and annotations only.
 
@@ -56,9 +55,8 @@ Clear, confident, thoughtful, approachable, specific and understated. We respect
 ## Working language (approved defaults)
 
 - **Category:** creative strategy partners (D45).
-- **Home headline:** "Make your best impression online." (D46)
-- **Tagline:** "Your business, in its finest edition." is retired (D46).
+- **Home headline:** "Your business, in its finest edition." (D51, replacing D46)
+- **Commitments:** You own it. You can edit it. You'll know the costs. It's written down. (D55)
 - **Assessment method:** discover, understand, trust, engage, act (D14).
 - **Delivery process:** understand, refine, create, sustain (D42).
 - **Voice source:** the partners' own rewrite in the Page Drafts doc (D47).
-- **Commitments** (to be confirmed as true before publishing): you own it, you can edit it, you'll know the costs, it's written down.

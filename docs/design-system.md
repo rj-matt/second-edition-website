@@ -1,33 +1,39 @@
 # Design system
 
-The full system lives in the Second Edition Design System artifact: brand book, tokens, component specifications and the working mark. This file mirrors the tokens, which are implemented as custom properties with the same names in [`src/styles/tokens.css`](../src/styles/tokens.css). If they disagree, update all three in the same pull request. The built components can be reviewed at `/gallery` (noindex, not linked).
+The Stillwater brief (D50) sets the visual identity. The Second Edition Design System artifact still shows the earlier Test Window hybrid and is due an update. This file mirrors the tokens, which are implemented as custom properties with the same names in [`src/styles/tokens.css`](../src/styles/tokens.css). If they disagree, update all three in the same pull request. The built components can be reviewed at `/gallery` (noindex, not linked).
 
-## Color (light theme only in Stage 1)
+## Color: Stillwater (D50, light theme only)
 
-| Token | Value | Use | Contrast on ivory-100 |
+Components use the semantic tokens, never the five palette colors directly. `npm run check:contrast` verifies every pairing below.
+
+| Token | Value | Use | Contrast |
 | --- | --- | --- | --- |
-| `ivory-100` | `#f4efe4` | Page background | — |
-| `ivory-200` | `#ebe4d4` | Alternate bands | — |
-| `paper-50` | `#fbf8f1` | Form fields, summary sheet | — |
-| `navy-900` | `#1b2a41` | Primary text, primary button, dark bands | 12.5:1 |
-| `navy-700` | `#3a4a63` | Secondary text | 7.8:1 |
-| `navy-500` | `#56657c` | Captions, input borders (also passes on ivory-200: 4.7:1) | 5.2:1 |
-| `rule` | `#d9d0bd` | Decorative hairlines only | — |
-| `copper-600` | `#8f5337` | Accent text, focus ring (also passes on ivory-200: 4.8:1) | 5.3:1 |
-| `copper-400` | `#d19064` | Decorative; button on navy (5.4:1 with navy text) | not for text |
-| `on-navy` | `#f4efe4` | Text on navy | 12.5:1 on navy |
-| `error` | `#a1302a` | Form errors, with words | 6.2:1 |
-| `success` | `#2f6b4f` | Confirmations | 5.5:1 |
+| `surface` | Porcelain `#f1efe7` | Page ground (about 45–50%) | — |
+| `surface-alt` | `#e6e2d6` (derived) | Alternate bands | — |
+| `surface-raised` | `#f8f7f2` (derived) | Form fields | — |
+| `surface-deep` | Deep Stillwater `#293b3c` | Dark bands, footer, primary button (about 30–35%) | — |
+| `ink` | Deep Stillwater `#293b3c` | Headings and body text | 10.2:1 |
+| `ink-soft` | `#3f5455` (derived) | Secondary text | 7.0:1 (6.2:1 on alt) |
+| `ink-muted` | `#536665` (derived) | Captions, help text, input borders | 5.3:1 (4.7:1 on alt) |
+| `accent` | Weathered Teal `#546f6d` | Emphasis, large text (about 10–15%) | 4.7:1 (large only on alt) |
+| `accent-text` | `#4a6362` (derived) | Small accent text, labels, links | 5.6:1 (5.0:1 on alt) |
+| `mist` | Sea Mist `#a3b3aa` | Artwork (about 5–10%); text only on deep | 5.4:1 on deep |
+| `sand` | Sandstone `#c1b6a0` | Hallmark, fine metallic lines (about 2–5%); text only on deep | 5.9:1 on deep |
+| `sand-text` | `#6e5f47` (derived) | Warm small text on light grounds | 5.4:1 (4.8:1 on alt) |
+| `rule` | `#d3cdbf` (derived) | Decorative hairlines only | — |
+| `on-deep` / `on-deep-soft` | Porcelain / Sea Mist | Text on dark bands | 10.2:1 / 5.4:1 |
+| `focus` / `focus-on-deep` | Deep Stillwater / Sandstone | Focus rings on light / dark grounds | 10.2:1 / 5.9:1 |
+| `error` / `success` | `#a1302a` / `#2f6b4f` | Form states, always with words | 6.1:1 / 5.5:1 |
 
 ## Type
 
 | Style | Family | Size / line height | Weight |
 | --- | --- | --- | --- |
-| `display-xl` | Familjen Grotesk | 64px / 1.0 (40px on phones) | 500 |
-| `display-l` | Familjen Grotesk | 44px / 1.05 (34px on phones) | 500 |
-| `heading-1` | Familjen Grotesk | 32px / 1.15 (26px on phones) | 500 |
-| `heading-2` | Familjen Grotesk | 24px / 1.2 | 600 |
-| `heading-3` | Familjen Grotesk | 19px / 1.3 | 600 |
+| `display-xl` | Instrument Sans | 64px / 1.0 (40px on phones) | 500 |
+| `display-l` | Instrument Sans | 44px / 1.05 (34px on phones) | 500 |
+| `heading-1` | Instrument Sans | 32px / 1.15 (26px on phones) | 500 |
+| `heading-2` | Instrument Sans | 24px / 1.2 | 600 |
+| `heading-3` | Instrument Sans | 19px / 1.3 | 600 |
 | `body-l` | Figtree | 19px / 1.6 | 400 |
 | `body` | Figtree | 17px / 1.6 | 400 |
 | `body-s` | Figtree | 15px / 1.5 | 400 |
@@ -45,7 +51,7 @@ The full system lives in the Second Edition Design System artifact: brand book, 
 ## Rules
 
 - Structure comes from rules (lines), not boxes or shadows. There are no drop shadows.
-- The test-window motif appears once per screen at most, framed in a navy hairline with copper corner ticks.
+- The test-window motif appears once per screen at most, framed in an ink hairline. It belongs to the assessment, and the area outside it is never shown as dirty or broken (D50).
 - There's one signature motion: the haze clears inside a window when it first comes into view (about 900ms, ease-out). With reduced motion, it renders already clear.
 - No icon library. Use the glyphs → ↓ × beside text labels.
 - The component specifications (shell, actions, content blocks, forms) are in the design system artifact's Components section.

@@ -1,25 +1,39 @@
 /*
- * Second Edition design tokens, version 1 (Stage 1, light theme only).
- * Mirrors the design system artifact and docs/design-system.md. Token names
- * match exactly. Change a value here and in the design system together.
+ * Second Edition design tokens, version 2: Stillwater (D50, light theme only).
+ * Mirrors docs/design-system.md. Change a value here and there together;
+ * scripts/check-contrast.mjs verifies every text pairing in CI.
  * Font families (--font-display, --font-body, --font-mono) are defined by
  * Astro's font setup in astro.config.mjs.
  */
 @layer tokens {
   :root {
-    /* Color */
-    --ivory-100: #f4efe4;
-    --ivory-200: #ebe4d4;
-    --paper-50: #fbf8f1;
-    --navy-900: #1b2a41;
-    --navy-700: #3a4a63;
-    --navy-500: #56657c;
-    --rule: #d9d0bd;
-    --copper-600: #8f5337;
-    --copper-400: #d19064;
-    --on-navy: #f4efe4;
-    --error: #a1302a;
-    --success: #2f6b4f;
+    /* Stillwater palette (the brief's five colors) */
+    --stillwater-deep: #293b3c;
+    --stillwater-teal: #546f6d;
+    --stillwater-mist: #a3b3aa;
+    --stillwater-sand: #c1b6a0;
+    --stillwater-porcelain: #f1efe7;
+
+    /* Semantic color. Components use these, never the palette directly. */
+    --surface: var(--stillwater-porcelain); /* page ground */
+    --surface-alt: #e6e2d6; /* alternate bands, derived */
+    --surface-raised: #f8f7f2; /* form fields, derived */
+    --surface-deep: var(--stillwater-deep); /* dark bands, footer, primary button */
+    --ink: var(--stillwater-deep); /* headings and body text: 10.2:1 */
+    --ink-soft: #3f5455; /* secondary text: 7.0:1, 6.2:1 on alt */
+    --ink-muted: #536665; /* captions, help text, input borders: 5.3:1, 4.7:1 on alt */
+    --accent: var(--stillwater-teal); /* emphasis and large text: 4.7:1 */
+    --accent-text: #4a6362; /* small accent text, labels, links: 5.6:1, 5.0:1 on alt */
+    --mist: var(--stillwater-mist); /* artwork; text only on surface-deep (5.4:1) */
+    --sand: var(--stillwater-sand); /* hallmark, fine metallic lines; text only on deep (5.9:1) */
+    --sand-text: #6e5f47; /* warm small text on light grounds: 5.4:1, 4.8:1 on alt */
+    --rule: #d3cdbf; /* decorative hairlines only, never a control border */
+    --on-deep: var(--stillwater-porcelain); /* text on surface-deep: 10.2:1 */
+    --on-deep-soft: var(--stillwater-mist); /* secondary text on surface-deep: 5.4:1 */
+    --focus: var(--stillwater-deep); /* focus ring on light grounds */
+    --focus-on-deep: var(--stillwater-sand); /* focus ring on dark grounds */
+    --error: #a1302a; /* 6.1:1 */
+    --success: #2f6b4f; /* 5.5:1 */
 
     /* Spacing */
     --space-1: 4px;

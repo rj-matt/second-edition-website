@@ -17,15 +17,15 @@ const { heading, text, actionLabel, actionHref } = Astro.props;
       <h2>{heading}</h2>
       <p>{text}</p>
     </div>
-    <Button variant="on-navy" href={actionHref}>{actionLabel}</Button>
+    <Button variant="on-deep" href={actionHref}>{actionLabel}</Button>
   </div>
 </section>
 
 <style>
   @layer components {
     .cta-band {
-      background: var(--navy-900);
-      color: var(--on-navy);
+      background: var(--surface-deep);
+      color: var(--on-deep);
       padding-block: var(--space-8);
     }
     .cta-band__inner {
@@ -43,7 +43,7 @@ const { heading, text, actionLabel, actionHref } = Astro.props;
       gap: var(--space-2);
     }
     .cta-band h2 {
-      color: var(--on-navy);
+      color: var(--on-deep);
       font-size: var(--size-heading-2);
       font-weight: 600;
     }
