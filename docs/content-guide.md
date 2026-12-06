@@ -16,7 +16,7 @@ How either partner changes the site's words without touching code. This guide gr
 | --- | --- |
 | Engagements (services) | `src/content/services/*.md` |
 | Case studies | `src/content/work/*.md` |
-| Sample summary | `src/content/summaries/*.md` (must have `fictional: true`) |
+| Sample summary | `src/content/summaries/*.md` (a real assessment, anonymized: see below) |
 | Page copy | The page's `.astro` file in `src/pages/` |
 
 Each content file starts with a block of labeled fields (title, summary and so on). If a required field is missing or misspelled, the checks fail and say which one, so mistakes can't reach the live site. Entries marked `draft: true` never appear on the live site. A client case study can't be published unless `permissionOnFile: true` is set, which confirms written permission is on file; concept work uses `concept: true`.
@@ -29,6 +29,16 @@ Every case study follows the same order: where they started, what we kept, what 
 - Make sure every outcome is real and confirmed by the client.
 - Use a quote only if the client actually said it.
 - Mark concept or self-initiated work with `concept: true`.
+
+## Sample summary
+
+The sample on `/assessment/sample` is a real preliminary summary, anonymized and shared with the organization's written permission (D41).
+
+- **Never use the real name** in the file, in the repository or on the site. Set `publicLabel` to a description instead, for example "A church in Pleasant Hill, CA".
+- **Remove anything that identifies them:** screenshots with names or logos, addresses, staff names, unusual details.
+- **Get written permission first.** Set `permissionOnFile: true` only once written permission is on file, stored outside the repository. Until then the build won't publish it.
+- **Label it on the page** as "A real assessment, shared with permission."
+- **Keep the findings as they were.** Anonymizing removes names; it never improves or invents findings.
 
 ## Writing checklist
 

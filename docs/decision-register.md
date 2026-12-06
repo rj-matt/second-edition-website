@@ -45,7 +45,7 @@ Statuses: **Approved** · **Proposed** · **Open** · **Deferred** · **Rejected
 | — | Multipage site with a narrative homepage (one page rejected) | Approved | 2026-12-05 |
 | — | Stage 1 page set as listed in information-architecture.md | Approved | 2026-12-05 |
 | — | Selective services (e-commerce, CRM, paid ads, advanced automation) hidden until validated | Approved | 2026-12-05 |
-| — | The sample summary uses a fictional organization, clearly labeled | Approved (default) | 2026-12-05 |
+| — | The sample summary uses a fictional organization, clearly labeled | Superseded by D41 | 2026-12-05 |
 
 ## Technical
 
@@ -71,3 +71,4 @@ Statuses: **Approved** · **Proposed** · **Open** · **Deferred** · **Rejected
 | D38 | The header is sticky from the top of the page, not only after the hero. It's simpler, with no scroll script, and keeps the assessment button reachable. | Proposed (M1 review) | 2026-12-05 |
 | D39 | The phone menu is a native modal `<dialog>`. Without JavaScript, the Menu link jumps to the footer navigation, which lists every page. | Approved (M1) | 2026-12-05 |
 | D40 | The link check skips the not-yet-built Stage 1 routes in `linkinator.config.json`. Remove each route from the list as its page lands in M2. | Approved (M1) | 2026-12-05 |
+| D41 | The sample summary is a real preliminary assessment (a church in Pleasant Hill, CA), anonymized and published only with the church's written permission. The real name never appears in the repository or on the site. Ask once to cover both the sample and the church's case study. | Approved | 2026-12-05 |
