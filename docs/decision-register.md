@@ -21,17 +21,17 @@ Statuses: **Approved** · **Proposed** · **Open** · **Deferred** · **Rejected
 | D15 | Name-collision and trademark risk for "Second Edition" (bookstores, consignment shops) | Open: check before buying the domain | — |
 | D16 | Launch with 2–3 case studies, each with written client permission | Approved (permissions Open) | 2026-12-05 |
 | D19 | Working headline "Bring the quality of your work into view." The tagline moves to About. | Superseded by D46 | 2026-12-05 |
-| D20 | Four commitments: you own it, you can edit it, you'll know the costs, it's written down | Proposed: partners to confirm each is true | — |
+| D20 | Four commitments: you own it, you can edit it, you'll know the costs, it's written down | Approved (see D55) | 2026-12-06 |
 | D30 | Turnaround for the free summary (proposed: 5 business days) | Open | — |
 
 ## Brand and design
 
 | # | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D17 | Creative direction: Test Window hybrid | Approved | 2026-12-05 |
+| D17 | Creative direction: Test Window hybrid | Superseded by D50 | 2026-12-05 |
 | — | Hallmark as a standalone direction | Rejected (its commitments and warmth were borrowed) | 2026-12-05 |
 | — | Alignment direction | Rejected | 2026-12-05 |
-| D18 | Accent: rust copper (`copper-600` / `copper-400`). The green patina reading is dropped. | Approved (default) | 2026-12-05 |
+| D18 | Accent: rust copper (`copper-600` / `copper-400`). The green patina reading is dropped. | Superseded by D50 | 2026-12-05 |
 | D21 | The prototype E-in-S is the working mark for Stage 1 | Approved (provisional) | 2026-12-05 |
 | D21a | Full brand refinement | Deferred to Stage 2 | 2026-12-05 |
 | D25 | Vector (SVG) mark: redrawn by the Strategist, or a temporary trace by Claude | Open (needed by Jan 8) | — |
@@ -76,7 +76,14 @@ Statuses: **Approved** · **Proposed** · **Open** · **Deferred** · **Rejected
 | D43 | Temporary demo on GitHub Pages at `rj-matt.github.io/second-edition-website` so the partners can show the site before branding work. The repository is made public for it, by the partners' choice (GitHub Free only publishes Pages from public repositories). Forms are previews that send nothing (`site.formsLive: false`). Production stays on Cloudflare (D26); remove `.github/workflows/pages.yml` when Cloudflare is live. | Approved | 2026-12-05 |
 | D44 | `copper-600` darkened from #9a5b3a to #8f5337. The axe tests found 4.2:1 on `ivory-200` bands. It's now 4.8:1 on ivory-200 and 5.3:1 on ivory-100. | Approved | 2026-12-05 |
 | D45 | Public category label: "Creative strategy partners" ("a creative strategy partnership"). The assessment is the entry point, not the brand: "a creative strategy partnership, not an auditing company." | Approved | 2026-12-05 |
-| D46 | Tagline "Your business, in its finest edition." retired. Home headline: "Make your best impression online." | Approved | 2026-12-05 |
+| D46 | Tagline "Your business, in its finest edition." retired. Home headline: "Make your best impression online." | Superseded by D51 | 2026-12-05 |
 | D47 | The partners' rewrite in the Page Drafts doc sets the site voice: polished, with short headings ending in periods. Capabilities are trimmed to launch scope (no "digital marketing" or "automation"). | Approved | 2026-12-05 |
 | D48 | The confirmation page moves from `/assessment/received` to `/request-received`. A page file and a folder both named `assessment` would break `/assessment` on static hosts. | Approved | 2026-12-05 |
 | D49 | Until Services, Work, Privacy and Accessibility pages exist, the navigation shows About and Contact only, and the footer has no legal links. | Approved (temporary) | 2026-12-05 |
+| D50 | Visual identity: Stillwater, Pacific Modernism (the partners' brief and Reference 01). It uses Deep Stillwater, Weathered Teal, Sea Mist, Sandstone and Porcelain as semantic tokens, plus derived text-safe tones checked by `npm run check:contrast`. Instrument Sans replaces Familjen Grotesk for display; Figtree and DM Mono stay. It supersedes D17, D18, D36 and D44. | Approved | 2026-12-06 |
+| D51 | Hero headline "Your business, in its finest edition." returns, as the Stillwater brief specifies. | Approved | 2026-12-06 |
+| D52 | Stillwater artwork is drawn in code as SVG for now. Rendered images from the Brand & Marketing Strategist can replace pieces later (WebP, about 150 KB each at most). | Approved | 2026-12-06 |
+| D53 | Selected work stays hidden until the church's written permission is on file. It's named only if that permission covers naming. | Approved | 2026-12-06 |
+| D54 | Navigation: Approach and Services link to sections on the homepage, About links to its page, and Work is hidden until a project can be published. | Approved | 2026-12-06 |
+| D55 | The commitments use the four original lines from the Stillwater brief: You own it. You can edit it. You'll know the costs. It's written down. | Approved | 2026-12-06 |
+| D56 | Mark: keep the E-in-S prototype rather than the stacked-line S shown in the references. The vector redraw (D25) is still open. | Approved | 2026-12-06 |

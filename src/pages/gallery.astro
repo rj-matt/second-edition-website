@@ -25,15 +25,18 @@ const engagements = [
   { title: 'Care', description: 'Keep it current and working.' },
 ];
 const colors = [
-  ['ivory-100', 'Page background'],
-  ['ivory-200', 'Alternate bands'],
-  ['paper-50', 'Form fields, summary sheet'],
-  ['navy-900', 'Primary text, primary button'],
-  ['navy-700', 'Secondary text'],
-  ['navy-500', 'Captions, input borders'],
+  ['stillwater-deep', 'Deep Stillwater: text, dark bands'],
+  ['stillwater-teal', 'Weathered Teal: emphasis, large text'],
+  ['stillwater-mist', 'Sea Mist: artwork; text on deep only'],
+  ['stillwater-sand', 'Sandstone: hallmark, fine lines'],
+  ['stillwater-porcelain', 'Porcelain: page ground'],
+  ['surface-alt', 'Alternate bands'],
+  ['surface-raised', 'Form fields'],
+  ['ink-soft', 'Secondary text'],
+  ['ink-muted', 'Captions, input borders'],
+  ['accent-text', 'Small accent text, links'],
+  ['sand-text', 'Warm small text on light'],
   ['rule', 'Decorative hairlines'],
-  ['copper-600', 'Accent text, focus ring'],
-  ['copper-400', 'Decorative; button on navy'],
   ['error', 'Form errors'],
   ['success', 'Confirmations'],
 ];
@@ -96,8 +99,8 @@ const colors = [
         <Button variant="secondary" href="#actions-h">See a sample summary</Button>
         <Button type="button">Button element</Button>
       </div>
-      <div class="navy-sample row">
-        <Button variant="on-navy" href="#actions-h">On navy</Button>
+      <div class="deep-sample row">
+        <Button variant="on-deep" href="#actions-h">On a dark band</Button>
       </div>
       <p>
         An inline <a href="#actions-h">text link</a> in running text, and a forward link:
@@ -141,7 +144,7 @@ const colors = [
         <Mark size={16} label="Second Edition mark, 16 pixels" />
         <Mark size={32} label="Second Edition mark, 32 pixels" />
         <Mark size={64} label="Second Edition mark, 64 pixels" />
-        <span class="mark-on-navy"><Mark size={64} label="Second Edition mark on navy" /></span>
+        <span class="mark-on-deep"><Mark size={64} label="Second Edition mark on a dark band" /></span>
       </div>
       <p class="text-s muted">Provisional raster mark. Replaced by the SVG redraw before launch.</p>
     </div>
@@ -162,13 +165,13 @@ const colors = [
     align-items: center;
     gap: var(--space-4);
   }
-  .navy-sample {
-    background: var(--navy-900);
+  .deep-sample {
+    background: var(--surface-deep);
     padding: var(--space-5);
   }
   .spec {
     font-family: var(--font-display);
-    color: var(--navy-900);
+    color: var(--ink);
     max-width: none;
   }
   .spec--xl {
@@ -216,13 +219,13 @@ const colors = [
     font-size: var(--size-label);
   }
   .mark-row {
-    color: var(--navy-900);
+    color: var(--ink);
   }
-  .mark-on-navy {
+  .mark-on-deep {
     display: inline-grid;
     place-items: center;
     padding: var(--space-4);
-    background: var(--navy-900);
-    color: var(--on-navy);
+    background: var(--surface-deep);
+    color: var(--on-deep);
   }
 </style>

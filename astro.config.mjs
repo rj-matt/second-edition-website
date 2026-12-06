@@ -24,10 +24,11 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Familjen Grotesk',
+      name: 'Instrument Sans',
       cssVariable: '--font-display',
       weights: [500, 600],
-      styles: ['normal'],
+      // Italic for the occasional emphasis the Stillwater brief allows (D50).
+      styles: ['normal', 'italic'],
       subsets: ['latin'],
       fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
     },
