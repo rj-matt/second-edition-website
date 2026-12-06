@@ -28,11 +28,21 @@ export const site = {
   formsLive: false,
   // Set once the domain and Zoho Mail exist (M0 partner task).
   email: null as string | null,
-  assessment: { label: 'Free assessment', href: '/assessment' } satisfies NavItem,
-  // Only pages that exist. Services and Work return once they're written.
+  assessment: { label: 'Request an assessment', href: '/assessment' } satisfies NavItem,
+  // Main navigation (D54): Approach and Services are homepage sections until
+  // their own pages exist; Work stays hidden until a project can be published.
   nav: [
+    { label: 'Approach', href: '/#approach' },
+    { label: 'Services', href: '/#services' },
+    { label: 'About', href: '/about' },
+  ] satisfies NavItem[],
+  // Footer navigation: everything in the main navigation plus Contact.
+  footerNav: [
+    { label: 'Approach', href: '/#approach' },
+    { label: 'Services', href: '/#services' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
+    { label: 'Free assessment', href: '/assessment' },
   ] satisfies NavItem[],
   // Privacy and Accessibility pages return before launch.
   legal: [] satisfies NavItem[],

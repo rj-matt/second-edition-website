@@ -53,5 +53,5 @@ Components use the semantic tokens, never the five palette colors directly. `npm
 - Structure comes from rules (lines), not boxes or shadows. There are no drop shadows.
 - The test-window motif appears once per screen at most, framed in an ink hairline. It belongs to the assessment, and the area outside it is never shown as dirty or broken (D50).
 - There's one signature motion: the haze clears inside a window when it first comes into view (about 900ms, ease-out). With reduced motion, it renders already clear.
-- No icon library. Use the glyphs → ↓ × beside text labels.
+- No icon library. Use the glyphs → ↗ ↓ × beside text labels; ↗ marks the assessment call to action (D57).
 - The component specifications (shell, actions, content blocks, forms) are in the design system artifact's Components section.

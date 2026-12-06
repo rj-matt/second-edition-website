@@ -1,29 +1,35 @@
 ---
-// Header and phone menu (design system: Page shell).
-// Without JavaScript, "Menu" is a link to the footer navigation. With
-// JavaScript, it opens a full-screen modal <dialog>, which traps focus,
-// closes on Escape and returns focus to the Menu button.
+// Header and phone menu (design system: Page shell; Stillwater, D50, D57).
+// The header sits inside the top of the page rather than in a floating bar.
+// `overlay` lays it over the hero artwork (transparent, scrolls away); with
+// `tone="light"` its links switch to light text for dark artwork behind them.
+// Without JavaScript, "Menu" links to the footer navigation. With JavaScript
+// it opens a full-screen modal <dialog> that traps focus, closes on Escape
+// and returns focus to the Menu button.
 import { site, href, type NavItem } from '../site';
-import Mark from './Mark.astro';
-import Button from './Button.astro';
+import Wordmark from './Wordmark.astro';
 
 interface Props {
   items?: NavItem[];
   currentPath?: string;
+  overlay?: boolean;
+  tone?: 'dark' | 'light';
 }
-const { items = site.nav, currentPath = Astro.url.pathname } = Astro.props;
+const { items = site.nav, currentPath = Astro.url.pathname, overlay = false, tone = 'dark' } = Astro.props;
+// The build writes pages as files (about.html), so compare paths without
+// the extension or a trailing slash.
+const normalize = (path: string) => path.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const here = normalize(currentPath);
 const isCurrent = (path: string) => {
-  const full = href(path);
-  return currentPath === full || currentPath.startsWith(`${full}/`);
+  if (path.includes('#')) return false;
+  const full = normalize(href(path));
+  return here === full || here.startsWith(`${full}/`);
 };
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'site-header--overlay': overlay, 'site-header--light': tone === 'light' }]}>
   <div class="container site-header__inner">
-    <a class="brand" href={href('/')}>
-      <Mark size={28} />
-      <span>{site.name}</span>
-    </a>
+    <Wordmark />
     <nav class="site-nav" aria-label="Main">
       <ul role="list">
         {
@@ -38,7 +44,9 @@ const isCurrent = (path: string) => {
       </ul>
     </nav>
     <div class="site-header__actions">
-      <Button href={href(site.assessment.href)} class="header-cta">{site.assessment.label}</Button>
+      <a class="header-cta" href={href(site.assessment.href)}>
+        <span class="header-cta__long">Request an</span><span>assessment</span><span aria-hidden="true">↗</span>
+      </a>
       <a class="menu-toggle" href="#footer-nav" data-menu-open aria-haspopup="dialog">Menu</a>
     </div>
   </div>
@@ -47,10 +55,7 @@ const isCurrent = (path: string) => {
 <dialog class="phone-menu" id="phone-menu" aria-label="Menu">
   <div class="container phone-menu__inner">
     <div class="phone-menu__top">
-      <a class="brand" href={href('/')}>
-        <Mark size={28} />
-        <span>{site.name}</span>
-      </a>
+      <Wordmark />
       <button class="menu-close" type="button" data-menu-close>
         <span aria-hidden="true">×</span>
         <span class="visually-hidden">Close menu</span>
@@ -69,7 +74,8 @@ const isCurrent = (path: string) => {
         }
       </ul>
     </nav>
-    <Button href={href(site.assessment.href)}>Request a free assessment</Button>
+    <a class="phone-menu__cta" href={href(site.assessment.href)}>Request a free assessment <span aria-hidden="true">↗</span></a>
+    <p class="phone-menu__area text-s">Creative strategy partners · San Francisco Bay Area</p>
   </div>
 </dialog>
 
@@ -103,29 +109,19 @@ const isCurrent = (path: string) => {
 <style>
   @layer components {
     .site-header {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 50;
-      background: var(--surface);
-      border-bottom: var(--stroke-hairline) solid var(--rule);
+      color: var(--ink);
+    }
+    .site-header--overlay {
+      position: absolute;
+      inset: 0 0 auto;
     }
     .site-header__inner {
       display: flex;
       align-items: center;
       gap: var(--space-5);
-      min-height: 72px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      min-height: var(--target-min);
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      text-decoration: none;
+      min-height: 88px;
     }
     .site-nav {
       display: none;
@@ -133,42 +129,96 @@ const isCurrent = (path: string) => {
     }
     .site-nav ul {
       display: flex;
-      gap: var(--space-5);
+      gap: var(--space-6);
     }
     .site-nav a {
       display: inline-flex;
       align-items: center;
       min-height: var(--target-min);
-      font-size: var(--size-button);
-      font-weight: 600;
+      font-size: var(--size-body-s);
+      font-weight: 500;
+      color: var(--ink-soft);
       text-decoration: none;
+      transition: color var(--duration-quick) ease-out;
     }
     .site-nav a:hover,
     .site-nav a[aria-current='page'] {
+      color: var(--ink);
       text-decoration: underline;
+      text-decoration-thickness: 1px;
       text-underline-offset: 6px;
     }
     .site-header__actions {
       display: flex;
       align-items: center;
-      gap: var(--space-3);
+      gap: var(--space-2);
       margin-inline-start: auto;
+    }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      min-height: var(--target-min);
+      padding-inline: var(--space-4);
+      border: var(--stroke-hairline) solid currentColor;
+      border-radius: var(--radius-pill);
+      font-size: var(--size-body-s);
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      transition:
+        background-color var(--duration-quick) ease-out,
+        color var(--duration-quick) ease-out;
+    }
+    .header-cta:hover {
+      background: var(--surface-deep);
+      border-color: var(--surface-deep);
+      color: var(--on-deep);
     }
     .menu-toggle {
       display: inline-flex;
       align-items: center;
       min-height: var(--target-min);
-      padding-inline: var(--space-2);
-      font-size: var(--size-button);
+      padding-inline: var(--space-3);
+      font-size: var(--size-body-s);
       font-weight: 600;
+      color: var(--ink);
       text-decoration: none;
     }
-    @media (max-width: 420px) {
-      .header-cta {
-        padding-inline: var(--space-4);
+    .site-header :global(.wordmark__text) {
+      white-space: nowrap;
+    }
+    @media (max-width: 439px) {
+      .site-header__inner {
+        gap: var(--space-3);
       }
-      .brand span {
-        font-size: 1rem;
+      .site-header :global(.wordmark) {
+        gap: var(--space-2);
+      }
+      .site-header :global(.wordmark__text) {
+        font-size: 1.0625rem;
+      }
+      .header-cta {
+        padding-inline: var(--space-3);
+      }
+      .menu-toggle {
+        padding-inline: var(--space-2);
+      }
+    }
+    @media (max-width: 379px) {
+      .site-header :global(.wordmark__text) {
+        display: none;
+      }
+    }
+    @media (max-width: 519px) {
+      .header-cta__long {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
       }
     }
     @media (min-width: 960px) {
@@ -176,11 +226,30 @@ const isCurrent = (path: string) => {
         display: block;
       }
       .site-header__actions {
-        margin-inline-start: var(--space-3);
+        margin-inline-start: var(--space-4);
       }
       .menu-toggle {
         display: none;
       }
+    }
+
+    /* Light tone, for links set over dark hero artwork */
+    .site-header--light .site-nav a {
+      color: var(--on-deep);
+    }
+    .site-header--light .site-nav a:hover {
+      color: var(--on-deep);
+    }
+    .site-header--light .header-cta {
+      color: var(--on-deep);
+    }
+    .site-header--light .header-cta:hover {
+      background: var(--on-deep);
+      border-color: var(--on-deep);
+      color: var(--ink);
+    }
+    .site-header--light :focus-visible {
+      outline-color: var(--focus-on-deep);
     }
 
     .phone-menu {
@@ -201,13 +270,14 @@ const isCurrent = (path: string) => {
       display: flex;
       flex-direction: column;
       gap: var(--space-7);
+      min-height: 100%;
       padding-block: var(--space-3) var(--space-7);
     }
     .phone-menu__top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 60px;
+      min-height: 76px;
     }
     .menu-close {
       display: inline-grid;
@@ -216,6 +286,7 @@ const isCurrent = (path: string) => {
       height: var(--target-min);
       border: 0;
       background: transparent;
+      color: var(--ink);
       font-size: 1.75rem;
       line-height: 1;
       cursor: pointer;
@@ -223,7 +294,7 @@ const isCurrent = (path: string) => {
     .phone-menu__list {
       display: flex;
       flex-direction: column;
-      border-top: var(--stroke-strong) solid var(--ink);
+      border-top: var(--stroke-hairline) solid var(--rule);
     }
     .phone-menu__list li {
       border-bottom: var(--stroke-hairline) solid var(--rule);
@@ -231,14 +302,30 @@ const isCurrent = (path: string) => {
     .phone-menu__list a {
       display: flex;
       align-items: center;
-      min-height: 64px;
+      min-height: 72px;
       font-family: var(--font-display);
       font-size: var(--size-heading-1);
       font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
       text-decoration: none;
     }
-    .phone-menu__list a[aria-current='page'] {
-      text-decoration: underline;
+    .phone-menu__cta {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: var(--target-min);
+      padding-inline: var(--space-5);
+      border-radius: var(--radius-pill);
+      background: var(--surface-deep);
+      color: var(--on-deep);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .phone-menu__area {
+      margin-top: auto;
+      color: var(--ink-muted);
     }
   }
 </style>

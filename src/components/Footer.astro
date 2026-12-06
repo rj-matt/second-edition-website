@@ -1,31 +1,33 @@
 ---
-// Footer (design system: Page shell). Also the no-JavaScript target of the
-// header's Menu link, so it carries the full navigation.
+// Footer (design system: Page shell; Stillwater, D50). A dark band with
+// atmospheric depth rather than flat color: a soft light from the upper right
+// and one fine Sandstone curve, the organic boundary device in miniature.
+// Also the no-JavaScript target of the header's Menu link, so it carries the
+// full navigation.
 import { site, href, type NavItem } from '../site';
-import Mark from './Mark.astro';
+import Wordmark from './Wordmark.astro';
 
 interface Props {
   items?: NavItem[];
   legal?: NavItem[];
 }
-const { items = site.nav, legal = site.legal } = Astro.props;
-const siteLinks = [site.assessment, ...items];
+const { items = site.footerNav, legal = site.legal } = Astro.props;
 ---
 
 <footer class="site-footer" id="site-footer">
+  <svg class="site-footer__curve" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M-20 74 C 300 68, 720 36, 1220 4" />
+  </svg>
   <div class="container site-footer__grid">
     <div class="site-footer__about">
-      <p class="brand">
-        <Mark size={28} />
-        <span>{site.name}</span>
-      </p>
-      <p class="text-s">{site.descriptor}. {site.area}</p>
+      <Wordmark size="l" />
+      <p>{site.descriptor}. {site.area}</p>
     </div>
     <nav aria-label="Footer" id="footer-nav">
-      <p class="label">Site</p>
+      <p class="site-footer__label">Explore</p>
       <ul role="list">
         {
-          siteLinks.map((item) => (
+          items.map((item) => (
             <li>
               <a href={href(item.href)}>{item.label}</a>
             </li>
@@ -34,19 +36,14 @@ const siteLinks = [site.assessment, ...items];
       </ul>
     </nav>
     <div>
-      <p class="label">Contact</p>
+      <p class="site-footer__label">Contact</p>
       <ul role="list">
-        {
-          site.email ? (
-            <li>
-              <span class="text-s">{site.email}</span>
-            </li>
-          ) : (
-            <li>
-              <span class="text-s">Email address coming soon</span>
-            </li>
-          )
-        }
+        <li>
+          {site.email ? <span>{site.email}</span> : <span class="site-footer__soft">Email address coming soon</span>}
+        </li>
+        <li>
+          <a href={href('/contact')}>Send a message</a>
+        </li>
         {
           legal.map((item) => (
             <li>
@@ -57,38 +54,63 @@ const siteLinks = [site.assessment, ...items];
       </ul>
     </div>
   </div>
+  <div class="container">
+    <p class="site-footer__base">© {new Date().getFullYear()} Second Edition</p>
+  </div>
 </footer>
 
 <style>
   @layer components {
     .site-footer {
-      background: var(--surface-deep);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding-block: var(--space-9) var(--space-6);
       color: var(--on-deep);
-      padding-block: var(--space-8);
+      background:
+        radial-gradient(120% 140% at 100% 0%, color-mix(in oklab, var(--mist) 22%, transparent) 0%, transparent 55%),
+        radial-gradient(90% 120% at 0% 100%, color-mix(in oklab, var(--accent) 35%, transparent) 0%, transparent 60%),
+        var(--surface-deep);
+    }
+    .site-footer__curve {
+      position: absolute;
+      inset: 0 0 auto;
+      width: 100%;
+      height: 80px;
+      z-index: -1;
+    }
+    .site-footer__curve path {
+      fill: none;
+      stroke: var(--sand);
+      stroke-width: 1;
+      opacity: 0.55;
+      vector-effect: non-scaling-stroke;
     }
     .site-footer__grid {
       display: grid;
-      gap: var(--space-6);
+      gap: var(--space-7);
     }
-    @media (min-width: 640px) {
+    @media (min-width: 760px) {
       .site-footer__grid {
         grid-template-columns: 2fr 1fr 1fr;
+        gap: var(--space-6);
       }
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 500;
-      margin-bottom: var(--space-3);
+    .site-footer__about {
+      display: grid;
+      gap: var(--space-4);
+      align-content: start;
     }
-    .site-footer__about p.text-s {
-      max-width: 36ch;
+    .site-footer__about p {
+      max-width: 34ch;
+      font-size: var(--size-body-s);
+      color: var(--on-deep-soft);
     }
-    .label {
+    .site-footer__label {
       margin-bottom: var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.06em;
       color: var(--sand);
     }
     ul {
@@ -100,6 +122,25 @@ const siteLinks = [site.assessment, ...items];
       align-items: center;
       min-height: 32px;
       font-size: var(--size-body-s);
+      color: var(--on-deep);
+      text-decoration-color: color-mix(in oklab, var(--on-deep) 40%, transparent);
+    }
+    a:hover {
+      text-decoration-color: var(--on-deep);
+    }
+    .site-footer__soft {
+      font-size: var(--size-body-s);
+      color: var(--on-deep-soft);
+    }
+    .site-footer__base {
+      margin-top: var(--space-8);
+      padding-top: var(--space-4);
+      border-top: var(--stroke-hairline) solid color-mix(in oklab, var(--on-deep) 18%, transparent);
+    }
+    .site-footer__base {
+      max-width: none;
+      font-size: var(--size-body-s);
+      color: var(--on-deep-soft);
     }
     .site-footer :focus-visible {
       outline-color: var(--focus-on-deep);
