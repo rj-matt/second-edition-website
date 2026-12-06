@@ -3,18 +3,20 @@
 // atmospheric depth rather than flat color: a soft light from the upper right
 // and one fine Sandstone curve, the organic boundary device in miniature.
 // Also the no-JavaScript target of the header's Menu link, so it carries the
-// full navigation.
+// full navigation. `joined` is for pages that end in a dark band: the footer
+// drops its top light so the two read as one field, crossed by the curve.
 import { site, href, type NavItem } from '../site';
 import Wordmark from './Wordmark.astro';
 
 interface Props {
   items?: NavItem[];
   legal?: NavItem[];
+  joined?: boolean;
 }
-const { items = site.footerNav, legal = site.legal } = Astro.props;
+const { items = site.footerNav, legal = site.legal, joined = false } = Astro.props;
 ---
 
-<footer class="site-footer" id="site-footer">
+<footer class:list={['site-footer', { 'site-footer--joined': joined }]} id="site-footer">
   <svg class="site-footer__curve" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path d="M-20 74 C 300 68, 720 36, 1220 4" />
   </svg>
@@ -69,6 +71,11 @@ const { items = site.footerNav, legal = site.legal } = Astro.props;
       color: var(--on-deep);
       background:
         radial-gradient(120% 140% at 100% 0%, color-mix(in oklab, var(--mist) 22%, transparent) 0%, transparent 55%),
+        radial-gradient(90% 120% at 0% 100%, color-mix(in oklab, var(--accent) 35%, transparent) 0%, transparent 60%),
+        var(--surface-deep);
+    }
+    .site-footer--joined {
+      background:
         radial-gradient(90% 120% at 0% 100%, color-mix(in oklab, var(--accent) 35%, transparent) 0%, transparent 60%),
         var(--surface-deep);
     }

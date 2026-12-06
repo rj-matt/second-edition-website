@@ -1,12 +1,40 @@
 ---
-// Home. Copy from the partners' edited Page Drafts doc (Dec 5). The sample
-// assessment section waits for the church's written permission (D41).
+// Home (Stillwater Phase 4, D61-D63). One composition from the hero artwork
+// to the footer: hero, the five stages in a deep band, the test window, the
+// capabilities convergence, approach and ways to work, the hallmark
+// commitments, and a closing invitation that flows into the footer.
+// Copy is the partners' approved copy (Page Drafts doc, Dec 5) with the
+// Stillwater brief's headline (D51), test-window heading and commitments (D55).
+// Selected work stays hidden until written permission is on file (D53).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Section from '../components/Section.astro';
-import ReportList from '../components/ReportList.astro';
-import CTABand from '../components/CTABand.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import Capabilities from '../components/Capabilities.astro';
+import HeroPlanes from '../components/art/HeroPlanes.astro';
+import OrganicBoundary from '../components/art/OrganicBoundary.astro';
+import StageLine from '../components/art/StageLine.astro';
+import TestWindow from '../components/art/TestWindow.astro';
+import Hallmark from '../components/art/Hallmark.astro';
 import { href } from '../site';
+
+// The assessment's five areas (D14), worded as on the assessment page.
+const stages = [
+  { title: 'Discover', description: 'How people find you: search, maps, listings and social profiles.' },
+  { title: 'Understand', description: "Whether it's clear what you do, who it's for and where." },
+  { title: 'Trust', description: 'What reviews, imagery and consistency say about you.' },
+  { title: 'Engage', description: 'How easily people can ask, call, book or visit.' },
+  { title: 'Act', description: 'What happens once someone reaches out.' },
+];
+
+const capabilities = [
+  { title: 'Identity', description: "How you're recognized. Branding, visual identity and messaging." },
+  { title: 'Experience', description: 'How people interact with you. Websites, digital experiences and customer journeys.' },
+  { title: 'Media', description: 'How you communicate. Photography, video, content and social media design.' },
+  { title: 'Visibility', description: 'How people discover you. Search, business profiles and social media.' },
+  { title: 'Infrastructure', description: 'What keeps everything working. Hosting, domains and digital foundations.' },
+  { title: 'Systems', description: 'What connects everything together. Inquiry forms, booking and simple follow-up.' },
+];
 
 const approach = [
   {
@@ -29,15 +57,6 @@ const approach = [
   },
 ];
 
-const picture = [
-  { title: 'Identity', description: "How you're recognized. Branding, visual identity and messaging." },
-  { title: 'Experience', description: 'How people interact with you. Websites, digital experiences and customer journeys.' },
-  { title: 'Media', description: 'How you communicate. Photography, video, content and social media design.' },
-  { title: 'Visibility', description: 'How people discover you. Search, business profiles and social media.' },
-  { title: 'Infrastructure', description: 'What keeps everything working. Hosting, domains and digital foundations.' },
-  { title: 'Systems', description: 'What connects everything together. Inquiry forms, booking and simple follow-up.' },
-];
-
 const engagements = [
   { title: 'Assessment', description: 'Understand where you stand and discover opportunities you may have overlooked.' },
   { title: 'Refresh', description: 'Refine your existing presence without starting from scratch.' },
@@ -49,86 +68,451 @@ const engagements = [
   { title: 'Care', description: 'Keep your digital presence current, consistent and supported.' },
 ];
 
+// The four commitments (D55), each with the partners' explanation.
 const commitments = [
-  { title: 'Your assets.', description: 'Your accounts, domains and agreed deliverables remain yours.' },
-  {
-    title: 'Your independence.',
-    description: 'We create editable assets and provide the knowledge to use them confidently.',
-  },
-  { title: 'Your investment.', description: 'Clear proposals, defined deliverables and transparent costs.' },
-  { title: 'Your next steps.', description: 'Documentation, guidance and continued support when you need it.' },
+  { title: 'You own it.', description: 'Your accounts, domains and agreed deliverables remain yours.' },
+  { title: 'You can edit it.', description: 'We create editable assets and provide the knowledge to use them confidently.' },
+  { title: "You'll know the costs.", description: 'Clear proposals, defined deliverables and transparent costs.' },
+  { title: "It's written down.", description: 'Documentation, guidance and continued support when you need it.' },
 ];
+
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <BaseLayout
   title="Second Edition · Creative strategy partners, SF Bay Area"
-  description="We bring strategy, design and technology together so your digital presence reflects the quality of your work. Start with a free assessment.">
-  <Hero
-    eyebrow="Creative strategy partners · San Francisco Bay Area"
-    title="Make your best impression online."
-    lede="We bring strategy, design and technology together to build a digital presence that reflects the quality of your work."
-    primary={{ label: 'Request a free assessment', href: href('/assessment') }}
-    secondary={{ label: 'Explore our approach', href: '#approach' }}
-    large
-  />
-
-  <Section id="presence" heading="Your reputation deserves a presence to match." alt>
-    <div class="prose">
-      <p>The way people experience your organization often begins long before they walk through your doors.</p>
-      <p>
-        Your website, social media, search results and the details in between all contribute to that impression. When
-        they work together, people have a clearer understanding of who you are, what you offer and why it matters.
+  description="We bring strategy, design and technology together so your digital presence reflects the quality of your work. Start with a free assessment."
+  joinFooter>
+  <!-- 1. Hero: copy on porcelain, the planes sweeping in from the right -->
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero__art"><HeroPlanes id="home-hero" align="xMidYMax" /></div>
+    <div class="container home-hero__copy">
+      <Eyebrow>Creative strategy partners · San Francisco Bay Area</Eyebrow>
+      <h1 id="home-title" class="home-hero__title">Your business, in its finest <em>edition.</em></h1>
+      <p class="lede">
+        We bring strategy, design and technology together to build a digital presence that reflects the quality of your
+        work.
       </p>
-      <p>We help bring those pieces together.</p>
+      <div class="home-hero__action">
+        <Button href={href('/assessment')}>Request a free assessment</Button>
+      </div>
     </div>
-  </Section>
+  </section>
 
-  <Section id="approach" heading="A more considered approach.">
-    <ReportList items={approach} ordered />
-  </Section>
+  <!-- 2. Presence: the five stages on one axis, in a deep band -->
+  <OrganicBoundary from="surface" to="surface-deep" />
+  <section id="presence" class="home-deep" aria-labelledby="presence-heading">
+    <div class="container home-deep__inner">
+      <div class="home-presence">
+        <h2 id="presence-heading">Your reputation deserves a presence to match.</h2>
+        <div class="home-presence__copy">
+          <p>The way people experience your organization often begins long before they walk through your doors.</p>
+          <p>
+            Your website, social media, search results and the details in between all contribute to that impression.
+            When they work together, people have a clearer understanding of who you are, what you offer and why it
+            matters.
+          </p>
+          <p class="home-presence__last">We help bring those pieces together.</p>
+        </div>
+      </div>
+      <StageLine stages={stages} label="Discover, understand, trust, engage, act" />
+    </div>
+  </section>
+  <OrganicBoundary from="surface-deep" to="surface" flip />
 
-  <Section
+  <!-- 3. The free assessment, through the test window -->
+  <section id="assessment" class="section home-window" aria-labelledby="assessment-heading">
+    <div class="container home-window__grid">
+      <TestWindow id="home-window" class="home-window__art" />
+      <div class="home-window__copy">
+        <h2 id="assessment-heading">See what's possible.</h2>
+        <p class="lede">
+          Request a complimentary preliminary assessment of your digital presence. We'll share our observations,
+          identify opportunities and recommend where to begin.
+        </p>
+        <p>No commitment. Just a clearer picture.</p>
+        <TextLink href={href('/assessment')} forward>How the free assessment works</TextLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Capabilities: six areas, one presence -->
+  <Capabilities
     id="services"
     heading="The complete picture."
     intro="An effective digital presence is more than a well-designed website. It's the relationship between every place your audience encounters you."
-    alt>
-    <ReportList items={picture} />
-  </Section>
-
-  <Section id="engagements" heading="Wherever you are, we can help you move forward.">
-    <ReportList items={engagements} />
-  </Section>
-
-  <Section id="ownership" heading="Built for you. Owned by you." alt>
-    <ReportList items={commitments} />
-  </Section>
-
-  <Section id="audiences" heading="Good work deserves to be seen.">
-    <div class="prose">
-      <p>
-        We work with established businesses, independent professionals, churches and nonprofits that want their online
-        presence to better reflect who they are.
-      </p>
-      <p>
-        Whether you're growing, starting something new or simply ready for a change, we'll help you find the right
-        direction.
-      </p>
-    </div>
-  </Section>
-
-  <CTABand
-    heading="Start with a conversation."
-    text="Request a complimentary preliminary assessment of your digital presence. We'll share our observations, identify opportunities and recommend where to begin. No commitment. Just a clearer picture."
-    actionLabel="Request a free assessment"
-    actionHref={href('/assessment')}
+    items={capabilities}
   />
+
+  <!-- 5. Approach and ways to work -->
+  <section id="approach" class="section home-approach" aria-labelledby="approach-heading">
+    <div class="container home-approach__inner">
+      <h2 id="approach-heading">A more considered approach.</h2>
+      <ol class="steps" role="list">
+        {
+          approach.map((step, i) => (
+            <li class="step">
+              <span class="step__index" aria-hidden="true">
+                {pad(i + 1)}
+              </span>
+              <h3 class="step__title">{step.title}</h3>
+              <p class="step__desc">{step.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="engagements" class="home-engagements" aria-labelledby="engagements-heading">
+    <div class="container home-engagements__grid">
+      <h2 id="engagements-heading">Wherever you are, we can help you move forward.</h2>
+      <ul class="ways" role="list">
+        {
+          engagements.map((way) => (
+            <li class="way">
+              <h3 class="way__title">{way.title}</h3>
+              <p class="way__desc">{way.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Commitments, signed with the hallmark -->
+  <section id="ownership" class="section section--alt home-ownership" aria-labelledby="ownership-heading">
+    <div class="container home-ownership__grid">
+      <div class="home-ownership__head">
+        <Hallmark size={112} />
+        <h2 id="ownership-heading">Built for you. Owned by you.</h2>
+      </div>
+      <ul class="commitments" role="list">
+        {
+          commitments.map((item) => (
+            <li class="commitment">
+              <h3 class="commitment__title">{item.title}</h3>
+              <p class="commitment__desc">{item.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Closing invitation, resolving into the footer -->
+  <OrganicBoundary from="surface-alt" to="surface-deep" />
+  <section id="audiences" class="home-closing" aria-labelledby="closing-heading">
+    <div class="container home-closing__inner">
+      <h2 id="closing-heading">Good work deserves to be seen.</h2>
+      <div class="home-closing__copy">
+        <p>
+          We work with established businesses, independent professionals, churches and nonprofits that want their
+          online presence to better reflect who they are.
+        </p>
+        <p>
+          Whether you're growing, starting something new or simply ready for a change, we'll help you find the right
+          direction.
+        </p>
+      </div>
+      <Button variant="on-deep" href={href('/assessment')}>Request a free assessment</Button>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .prose {
+  /* 1. Hero */
+  .home-hero {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    min-height: clamp(520px, 56vw, 700px);
+  }
+  .home-hero__art {
+    position: absolute;
+    inset: 0 0 0 36%;
+    /* The field fades in below the header instead of meeting it at an edge */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--space-10));
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--space-10));
+  }
+  .home-hero__copy {
+    position: relative;
     display: grid;
     gap: var(--space-4);
-    font-size: var(--size-body-l);
+    justify-items: start;
+    padding-block: var(--space-7) var(--space-9);
+  }
+  .home-hero__copy > * {
+    max-width: 34rem;
+  }
+  .home-hero__title {
+    font-size: var(--size-display-xl);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 11ch;
+  }
+  .home-hero__title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .home-hero__copy .lede {
+    max-width: 30rem;
+  }
+  .home-hero__action {
+    margin-top: var(--space-3);
+  }
+  @media (max-width: 759px) {
+    .home-hero {
+      align-items: start;
+      min-height: 0;
+    }
+    .home-hero__copy {
+      padding-block: var(--space-6) 0;
+    }
+    .home-hero__art {
+      position: relative;
+      inset: auto;
+      order: 2;
+      height: clamp(280px, 80vw, 400px);
+      margin-top: var(--space-2);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+    }
+  }
+
+  /* 2. Deep band */
+  .home-deep {
+    background: var(--surface-deep);
+    color: var(--on-deep);
+    padding-block: var(--space-6) var(--space-8);
+  }
+  .home-deep h2 {
+    color: var(--on-deep);
+  }
+  .home-deep__inner {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .home-presence {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .home-presence h2 {
+    font-size: var(--size-display-l);
+    max-width: 18ch;
+  }
+  .home-presence__copy {
+    display: grid;
+    gap: var(--space-4);
+    color: var(--on-deep-soft);
+  }
+  .home-presence__last {
+    color: var(--on-deep);
+  }
+  @media (min-width: 960px) {
+    .home-presence {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+    .home-presence__copy {
+      padding-top: var(--space-2);
+    }
+  }
+
+  /* 3. Test window */
+  .home-window__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .home-window__copy {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .home-window__copy h2 {
+    font-size: var(--size-display-l);
+  }
+  @media (min-width: 960px) {
+    .home-window__grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  /* 5. Approach and ways to work */
+  .home-approach__inner {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .home-approach h2,
+  .home-engagements h2 {
+    font-size: var(--size-display-l);
+    max-width: 20ch;
+  }
+  .steps {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .step {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding-top: var(--space-4);
+    border-top: var(--stroke-strong) solid var(--ink);
+    max-width: none;
+  }
+  .step__index {
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    letter-spacing: 0.04em;
+    color: var(--accent-text);
+  }
+  .step__title {
+    font-size: var(--size-heading-2);
+    font-weight: 500;
+  }
+  .step__desc {
     color: var(--ink-soft);
+  }
+  @media (min-width: 760px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+  .home-engagements {
+    padding-block: 0 var(--space-8);
+  }
+  @media (min-width: 960px) {
+    .home-engagements {
+      padding-block-end: var(--space-9);
+    }
+  }
+  .home-engagements__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .ways {
+    display: grid;
+    border-top: var(--stroke-hairline) solid var(--rule);
+  }
+  .way {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-bottom: var(--stroke-hairline) solid var(--rule);
+    max-width: none;
+  }
+  .way__title {
+    font-size: var(--size-heading-3);
+    font-weight: 600;
+  }
+  .way__desc {
+    color: var(--ink-soft);
+  }
+  @media (min-width: 760px) {
+    .way {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: baseline;
+    }
+  }
+  @media (min-width: 960px) {
+    .home-engagements__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+
+  /* 6. Commitments */
+  .home-ownership__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .home-ownership__head {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    align-content: start;
+  }
+  .home-ownership__head h2 {
+    font-size: var(--size-display-l);
+    max-width: 12ch;
+  }
+  .commitments {
+    display: grid;
+  }
+  .commitment {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: var(--stroke-hairline) solid var(--rule);
+    max-width: none;
+  }
+  .commitment:first-child {
+    padding-top: 0;
+  }
+  .commitment__title {
+    font-size: var(--size-heading-1);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .commitment__desc {
+    color: var(--ink-soft);
+  }
+  @media (min-width: 960px) {
+    .home-ownership__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-8);
+    }
+    .home-ownership__head {
+      position: sticky;
+      top: var(--space-6);
+    }
+  }
+
+  /* 7. Closing */
+  .home-closing {
+    background: var(--surface-deep);
+    color: var(--on-deep);
+    padding-block: var(--space-6) var(--space-8);
+  }
+  .home-closing__inner {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .home-closing h2 {
+    color: var(--on-deep);
+    font-size: var(--size-display-xl);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+  }
+  .home-closing__copy {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 38rem;
+    color: var(--on-deep-soft);
+  }
+  .home-closing__copy p {
+    font-size: var(--size-body-l);
+  }
+  .home-closing :global(.btn) {
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 960px) {
+    .home-closing__inner {
+      padding-inline-start: calc(100% / 12);
+    }
   }
 </style>

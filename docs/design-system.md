@@ -66,5 +66,13 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 | `TestWindow` | Test window | The assessment: a clear aperture over an atmospheric field, with a tidy listing inside |
 | `Convergence` | Convergence | Six capabilities on one organic ring joined to a shared centre; pair it with a text list |
 | `Hallmark` | Hallmark | The monogram in Sandstone inside a fine ring, beside the commitments |
+
+## Homepage composition (Stillwater Phase 4, D61–D63)
+
+- **Rhythm:** porcelain hero → deep band → porcelain → alternate band → porcelain → alternate band → deep closing. Organic boundaries join each change to or from a deep band, and the closing band runs straight into the footer (`joinFooter` on `BaseLayout`), crossed by the footer's Sandstone curve.
+- **Hero:** copy on the left over porcelain; the artwork fills the right 64% and fades in from the top, so it never sits behind the header links. On phones the artwork moves below the copy.
+- **Capabilities:** `Capabilities.astro` pairs the text list with the convergence drawing. With JavaScript, each title becomes a toggle button (`aria-pressed`); selecting one, or pointing at it, brings its spoke and node forward while the others recede. Labels keep full contrast. Without JavaScript it's a plain list of headings.
+- **One action per composition:** the hero and the closing each have one button; the test window section has one text link.
+
 - No icon library. Use the glyphs → ↗ ↓ × beside text labels; ↗ marks the assessment call to action (D57).
 - The component specifications (shell, actions, content blocks, forms) are in the design system artifact's Components section.

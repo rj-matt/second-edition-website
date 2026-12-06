@@ -8,15 +8,18 @@
 interface Props {
   id: string;
   class?: string;
+  /** Which part stays in view when the box crops the drawing. xMidYMax keeps
+      the ground line and its shadow. */
+  align?: 'xMidYMid' | 'xMidYMax';
 }
-const { id, class: className } = Astro.props;
+const { id, class: className, align = 'xMidYMid' } = Astro.props;
 const g = (name: string) => `${id}-${name}`;
 ---
 
 <svg
   class:list={['hero-planes', className]}
   viewBox="0 0 800 720"
-  preserveAspectRatio="xMidYMid slice"
+  preserveAspectRatio={`${align} slice`}
   aria-hidden="true"
   focusable="false">
   <defs>
@@ -56,7 +59,7 @@ const g = (name: string) => `${id}-${name}`;
   <path class="field" d="M430 0 C 470 210, 560 360, 800 470 L 800 0 Z" fill={`url(#${g('light')})`}></path>
 
   <!-- Shadow where the planes meet the ground -->
-  <ellipse cx="470" cy="668" rx="330" ry="16" class="shadow" filter={`url(#${g('soft')})`}></ellipse>
+  <ellipse cx="470" cy="660" rx="330" ry="12" class="shadow" filter={`url(#${g('soft')})`}></ellipse>
 
   <!-- Back plane -->
   <path d="M150 660 C 300 540, 500 290, 800 150 L 800 300 C 610 370, 450 520, 330 660 Z" fill={`url(#${g('sheet')})`}></path>

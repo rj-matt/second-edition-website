@@ -9,7 +9,7 @@ const { href, forward = false } = Astro.props;
 ---
 
 <a class:list={['text-link', { 'text-link--forward': forward }]} href={href}>
-  <slot />{forward && <span aria-hidden="true"> →</span>}
+  <slot />{forward && <span aria-hidden="true">→</span>}
 </a>
 
 <style>
@@ -21,6 +21,7 @@ const { href, forward = false } = Astro.props;
     }
     .text-link--forward span {
       display: inline-block;
+      margin-inline-start: 0.3em;
       transition: transform var(--duration-quick) ease-out;
     }
     .text-link--forward:hover span {
