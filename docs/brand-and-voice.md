@@ -55,8 +55,10 @@ Clear, confident, thoughtful, approachable, specific and understated. We respect
 
 ## Working language (approved defaults)
 
-- **Category:** digital presence studio.
-- **Working headline:** "Bring the quality of your work into view."
-- **Tagline:** "Your business, in its finest edition." It lives on About with the story of the name, because "business" doesn't fit churches and nonprofits.
-- **Journey:** discover, understand, trust, engage, act.
+- **Category:** creative strategy partners (D45).
+- **Home headline:** "Make your best impression online." (D46)
+- **Tagline:** "Your business, in its finest edition." is retired (D46).
+- **Assessment method:** discover, understand, trust, engage, act (D14).
+- **Delivery process:** understand, refine, create, sustain (D42).
+- **Voice source:** the partners' own rewrite in the Page Drafts doc (D47).
 - **Commitments** (to be confirmed as true before publishing): you own it, you can edit it, you'll know the costs, it's written down.

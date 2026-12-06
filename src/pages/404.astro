@@ -1,12 +1,13 @@
 ---
 // Minimal not-found page. Replaced by the designed version in M2.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../site';
 ---
 
 <BaseLayout title="Page not found" description="This page doesn't exist." chrome={false} noindex>
   <div class="container not-found">
     <h1>Page not found</h1>
-    <p>This page doesn't exist. <a href="/">Go to the homepage</a>.</p>
+    <p>This page doesn't exist. <a href={href('/')}>Go to the homepage</a>.</p>
   </div>
 </BaseLayout>
 

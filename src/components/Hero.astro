@@ -1,0 +1,70 @@
+---
+// Hero (design system: Content blocks). Eyebrow, the page's one h1, a lede,
+// and up to two actions.
+import Eyebrow from './Eyebrow.astro';
+import Button from './Button.astro';
+
+interface Action {
+  label: string;
+  href: string;
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  primary?: Action;
+  secondary?: Action;
+  large?: boolean;
+}
+const { eyebrow, title, lede, primary, secondary, large = false } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container hero__inner">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h1 class:list={{ 'hero__title--large': large }}>{title}</h1>
+    <p class="lede">{lede}</p>
+    {
+      (primary || secondary) && (
+        <div class="hero__actions">
+          {primary && <Button href={primary.href}>{primary.label}</Button>}
+          {secondary && (
+            <Button variant="secondary" href={secondary.href}>
+              {secondary.label}
+            </Button>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .hero {
+      padding-block: var(--space-8) var(--space-7);
+    }
+    @media (min-width: 960px) {
+      .hero {
+        padding-block: var(--space-10) var(--space-9);
+      }
+    }
+    .hero__inner {
+      display: grid;
+      gap: var(--space-4);
+      justify-items: start;
+    }
+    .hero__title--large {
+      font-size: var(--size-display-xl);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+    }
+  }
+</style>

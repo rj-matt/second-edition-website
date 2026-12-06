@@ -1,0 +1,105 @@
+---
+// About. Copy from the partners' edited Page Drafts doc (Dec 5). No names or
+// photos yet (content decision F4).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import ReportList from '../components/ReportList.astro';
+import CTABand from '../components/CTABand.astro';
+import { href } from '../site';
+
+const principles = [
+  {
+    title: 'Considered strategy',
+    description:
+      'Every recommendation should have a reason behind it. We take time to understand your organization before deciding what it needs.',
+  },
+  {
+    title: 'Creative intention',
+    description: 'Design should communicate something meaningful, not simply follow a trend.',
+  },
+  {
+    title: 'Practical technology',
+    description:
+      'Technology should support your organization, not complicate it. We recommend solutions that fit your needs, resources and goals.',
+  },
+  {
+    title: 'Lasting value',
+    description:
+      'We create assets and systems that you can use, maintain and build upon long after the initial project.',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Second Edition is a creative strategy partnership in the San Francisco Bay Area, helping organizations present the quality of their work online.">
+  <Hero
+    eyebrow="About Second Edition"
+    title="A presence that reflects who you are."
+    lede="There's often a difference between experiencing an organization firsthand and encountering it online. The quality of its work, the people behind it and the care that goes into what it does aren't always apparent through a screen. Second Edition exists to close that distance."
+  />
+
+  <Section id="name" heading="The idea behind our name." alt>
+    <div class="prose">
+      <p>
+        A second edition isn't necessarily a different story. It's an opportunity to revisit, refine and present that
+        story with greater intention.
+      </p>
+      <p>
+        We approach digital presence in much the same way. We build on what makes an organization distinct, preserve
+        what works and thoughtfully improve the way it's experienced online.
+      </p>
+    </div>
+  </Section>
+
+  <Section id="disciplines" heading="Different disciplines. One direction.">
+    <div class="prose">
+      <p>We bring creative strategy and technical expertise together through a shared approach to digital presence.</p>
+      <p>
+        From branding and visual identity to websites, media, search visibility and supporting technology, we consider
+        how each element contributes to the bigger picture.
+      </p>
+      <p>Our work begins with understanding, not a predetermined solution.</p>
+    </div>
+  </Section>
+
+  <Section id="principles" heading="How we approach our work." alt>
+    <ReportList items={principles} />
+  </Section>
+
+  <Section id="partnership" heading="A collaborative partnership.">
+    <div class="prose">
+      <p>
+        We work alongside you, combining our creative and technical perspectives with your understanding of your
+        organization.
+      </p>
+      <p>We believe in clear communication, transparent costs and giving you ownership of what we create together.</p>
+    </div>
+  </Section>
+
+  <Section id="location" heading="Based in the Bay Area." alt>
+    <div class="prose">
+      <p>
+        Second Edition is a creative strategy partnership based in the San Francisco Bay Area, working remotely and
+        locally with businesses, professionals and community organizations.
+      </p>
+    </div>
+  </Section>
+
+  <CTABand
+    heading="Start with a conversation."
+    text="Request a complimentary preliminary assessment of your digital presence. No commitment. Just a clearer picture."
+    actionLabel="Request a free assessment"
+    actionHref={href('/assessment')}
+  />
+</BaseLayout>
+
+<style>
+  .prose {
+    display: grid;
+    gap: var(--space-4);
+    font-size: var(--size-body-l);
+    color: var(--navy-700);
+  }
+</style>

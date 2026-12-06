@@ -1,0 +1,57 @@
+---
+// Contact. Copy from the partners' edited Page Drafts doc (Dec 5). The email
+// address appears once Zoho Mail is set up.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TextLink from '../components/TextLink.astro';
+import DemoForm from '../components/form/DemoForm.astro';
+import Field from '../components/form/Field.astro';
+import { site, href } from '../site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Second Edition, creative strategy partners in the San Francisco Bay Area.">
+  <Hero
+    eyebrow="Contact"
+    title="Let's talk."
+    lede="Tell us what you're working on, what you're considering or where you'd like to go next."
+  />
+
+  <section class="section section--alt" aria-labelledby="contact-heading">
+    <div class="container contact-grid">
+      <div class="stack" style="--stack-gap: var(--space-4)">
+        <h2 id="contact-heading">Send us a message.</h2>
+        <p>
+          For a structured review of your existing digital presence, start with our free preliminary assessment.
+        </p>
+        <p><TextLink href={href('/assessment')} forward>Request an assessment</TextLink></p>
+        <p>For project inquiries, collaborations or general questions, send us a message below.</p>
+        <p class="muted text-s">
+          Based in the San Francisco Bay Area.{site.email && <> {site.email}</>}
+        </p>
+      </div>
+      <DemoForm
+        id="contact-form"
+        submitLabel="Send message"
+        doneMessage="Thanks for getting in touch. On this preview your message wasn't sent; once the site launches, we'll reply within 2 business days.">
+        <Field id="contact-name" label="Your name" required autocomplete="name" />
+        <Field id="contact-email" label="Email address" type="email" required autocomplete="email" />
+        <Field id="contact-organization" label="Organization" autocomplete="organization" />
+        <Field id="contact-message" label="Tell us a little about what you have in mind." type="textarea" required />
+      </DemoForm>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 960px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+</style>

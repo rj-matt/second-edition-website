@@ -1,6 +1,8 @@
 ---
 // The working E-in-S mark (D21). A raster mask of the prototype, recolored with
 // currentColor, until the SVG redraw arrives (D25).
+import { href } from '../site';
+
 interface Props {
   size?: number;
   label?: string;
@@ -10,7 +12,7 @@ const { size = 32, label } = Astro.props;
 
 <span
   class="mark"
-  style={`--mark-size: ${size}px`}
+  style={`--mark-size: ${size}px; --mark-url: url('${href('/brand/se-mark-prototype.png')}')`}
   role={label ? 'img' : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}></span>
@@ -23,8 +25,8 @@ const { size = 32, label } = Astro.props;
       width: var(--mark-size);
       height: var(--mark-size);
       background-color: currentColor;
-      -webkit-mask: url('/brand/se-mark-prototype.png') center / contain no-repeat;
-      mask: url('/brand/se-mark-prototype.png') center / contain no-repeat;
+      -webkit-mask: var(--mark-url) center / contain no-repeat;
+      mask: var(--mark-url) center / contain no-repeat;
     }
   }
 </style>

@@ -8,6 +8,10 @@ export default defineConfig({
   // `site` is set once the domain is bought (M0 input). Canonical URLs and the
   // sitemap depend on it.
   output: 'static',
+  // The temporary GitHub Pages demo serves the site from
+  // /second-edition-website/ (D43); its workflow sets SITE_BASE. Everywhere
+  // else, including Cloudflare, the site lives at the root.
+  base: process.env.SITE_BASE ?? '/',
   trailingSlash: 'never',
   build: {
     format: 'file',

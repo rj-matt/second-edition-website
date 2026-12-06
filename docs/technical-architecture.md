@@ -34,7 +34,7 @@ Approved December 5, 2026. Provider terms were checked against official pages on
 2. The endpoint validates every field, applies size limits, and checks the honeypot and Turnstile.
 3. It saves the request to D1 first.
 4. It sends the notification and the visitor's copy through Resend. If an email fails, the record is flagged.
-5. It redirects to `/assessment/received`. If saving fails, the visitor sees a plain error with the studio's email address.
+5. It redirects to `/request-received`. If saving fails, the visitor sees a plain error with the studio's email address.
 6. Local and preview environments use a test mode that sends no real email and stores no real records.
 
 ## Security and privacy

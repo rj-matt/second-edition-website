@@ -13,7 +13,7 @@ The full system lives in the Second Edition Design System artifact: brand book, 
 | `navy-700` | `#3a4a63` | Secondary text | 7.8:1 |
 | `navy-500` | `#56657c` | Captions, input borders (also passes on ivory-200: 4.7:1) | 5.2:1 |
 | `rule` | `#d9d0bd` | Decorative hairlines only | — |
-| `copper-600` | `#9a5b3a` | Accent text, focus ring | 4.7:1 |
+| `copper-600` | `#8f5337` | Accent text, focus ring (also passes on ivory-200: 4.8:1) | 5.3:1 |
 | `copper-400` | `#d19064` | Decorative; button on navy (5.4:1 with navy text) | not for text |
 | `on-navy` | `#f4efe4` | Text on navy | 12.5:1 on navy |
 | `error` | `#a1302a` | Form errors, with words | 6.2:1 |
