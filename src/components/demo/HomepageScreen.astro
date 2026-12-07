@@ -1,60 +1,27 @@
 ---
-// Transformation demo (D71): the invented bakery's homepage on a phone.
-// Before: an older template site in system fonts, welcoming visitors but
-// leaving out what they came for. After: the bakery's own identity, with
-// what it bakes, when and how to order in the first screen. Rendered inside
-// an inert, aria-hidden stage, so links and buttons are spans.
-interface Props {
-  state: 'before' | 'after';
-}
-const { state } = Astro.props;
+// Transformation demo (D71, D73): the invented bakery's homepage on a phone
+// before the refresh: an older template site in system fonts, welcoming
+// visitors but leaving out what they came for. The "after" is the partners'
+// mockup image (TransformationDemo.astro). Rendered inside an inert,
+// aria-hidden stage, so links are text.
 ---
 
-{
-  state === 'before' ? (
-    <div class="hp hp--before">
-      <div class="hpb__bar">☰ MENU</div>
-      <p class="hpb__title">FENNEL AND RYE BAKESHOP</p>
-      <p class="hpb__est">~ Est. 2009 ~</p>
-      <p class="hpb__welcome">Welcome to our website!</p>
-      <p class="hpb__body">
-        We are a family owned bakery that is passionate about quality and tradition. We have been proudly serving our
-        community since 2009 with love and care. Thank you for visiting!
-      </p>
-      <p class="hpb__link">Click here to view our menu (PDF)</p>
-      <p class="hpb__link">Like us on social media!</p>
-      <p class="hpb__foot">
-        For hours please call or check our social media page.
-        <br />© 2014 Fennel and Rye Bakeshop LLC. All rights reserved.
-      </p>
-    </div>
-  ) : (
-    <div class="hp hp--after">
-      <div class="hpa__bar">
-        <span class="hpa__brand">Fennel &amp; Rye</span>
-        <span class="hpa__nav">Order</span>
-      </div>
-      <p class="hpa__title">Bread baked overnight, ready by seven.</p>
-      <p class="hpa__lede">Sourdough, pastries and custom cakes from a small kitchen on Alder Street.</p>
-      <span class="hpa__btn">Order for pickup →</span>
-      <dl class="hpa__facts">
-        <div>
-          <dt>Today</dt>
-          <dd>7 am – 3 pm</dd>
-        </div>
-        <div>
-          <dt>Where</dt>
-          <dd>214 Alder Street</dd>
-        </div>
-        <div>
-          <dt>Custom cakes</dt>
-          <dd>Three days' notice</dd>
-        </div>
-      </dl>
-      <p class="hpa__menu">This week's menu →</p>
-    </div>
-  )
-}
+<div class="hp hp--before">
+  <div class="hpb__bar">☰ MENU</div>
+  <p class="hpb__title">FENNEL AND RYE BAKESHOP</p>
+  <p class="hpb__est">~ Est. 2009 ~</p>
+  <p class="hpb__welcome">Welcome to our website!</p>
+  <p class="hpb__body">
+    We are a family owned bakery that is passionate about quality and tradition. We have been proudly serving our
+    community since 2009 with love and care. Thank you for visiting!
+  </p>
+  <p class="hpb__link">Click here to view our menu (PDF)</p>
+  <p class="hpb__link">Like us on social media!</p>
+  <p class="hpb__foot">
+    For hours please call or check our social media page.
+    <br />© 2014 Fennel and Rye Bakeshop LLC. All rights reserved.
+  </p>
+</div>
 
 <style>
   @layer components {
@@ -112,75 +79,6 @@ const { state } = Astro.props;
       margin-top: var(--space-4);
       font-size: var(--size-label);
       color: var(--demo-plain-muted);
-    }
-
-    /* After: the bakery's own identity */
-    .hp--after {
-      display: grid;
-      align-content: start;
-      gap: var(--space-4);
-      padding: 0 var(--space-5) var(--space-6);
-      background: var(--demo-bakery-ground);
-      color: var(--demo-bakery-ink);
-      font-family: var(--font-sans);
-    }
-    .hpa__bar {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding-block: var(--space-4);
-      border-bottom: var(--stroke-hairline) solid var(--demo-bakery-line);
-    }
-    .hpa__brand {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: var(--size-heading-3);
-    }
-    .hpa__nav {
-      font-weight: 600;
-      color: var(--demo-bakery-crust);
-    }
-    .hpa__title {
-      margin-top: var(--space-3);
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: var(--size-heading-1);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-    }
-    .hpa__lede {
-      color: var(--demo-bakery-soft);
-    }
-    .hpa__btn {
-      justify-self: start;
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-s);
-      background: var(--demo-bakery-crust);
-      color: var(--demo-bakery-ground);
-      font-weight: 600;
-    }
-    .hpa__facts {
-      display: grid;
-      margin-top: var(--space-2);
-      border-top: var(--stroke-hairline) solid var(--demo-bakery-line);
-    }
-    .hpa__facts div {
-      display: flex;
-      justify-content: space-between;
-      gap: var(--space-3);
-      padding-block: var(--space-2);
-      border-bottom: var(--stroke-hairline) solid var(--demo-bakery-line);
-    }
-    .hpa__facts dt {
-      color: var(--demo-bakery-soft);
-    }
-    .hpa__facts dd {
-      font-weight: 600;
-      text-align: right;
-    }
-    .hpa__menu {
-      font-weight: 600;
-      color: var(--demo-bakery-crust);
     }
   }
 </style>

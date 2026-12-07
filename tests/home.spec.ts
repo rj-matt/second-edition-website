@@ -49,7 +49,8 @@ test('selecting a capability shows its glass object, and selecting it again clea
   await expect(active).toHaveCount(1);
   await expect(active).toHaveAttribute('src', /cap-visibility/);
   await expect(active).toHaveCSS('opacity', '1');
-  await expect(art.locator('.cap-art__whole')).toHaveCSS('opacity', '0');
+  await expect(active).toHaveCSS('transform', 'none');
+  await expect(art.locator('.cap-art__object[data-cap="0"]')).toHaveCSS('opacity', '0');
 
   await section.getByRole('button', { name: 'Media' }).click();
   await expect(visibility).toHaveAttribute('aria-pressed', 'false');
@@ -58,17 +59,16 @@ test('selecting a capability shows its glass object, and selecting it again clea
   await section.getByRole('button', { name: 'Media' }).click();
   await page.mouse.move(0, 0);
   await expect(art).not.toHaveAttribute('data-active');
-  await expect(art.locator('.cap-art__whole')).toHaveCSS('opacity', '1');
+  await expect(art.locator('.cap-art__object[data-cap="0"]')).toHaveCSS('opacity', '1');
 });
 
-test('the capabilities art is decorative: the whole form, then one object for each capability (D72)', async ({ page }) => {
+test('the capabilities art is decorative, with one object for each capability (D72)', async ({ page }) => {
   await page.goto('/');
   const art = page.locator('#services .cap-art');
   await expect(art).toHaveAttribute('aria-hidden', 'true');
-  await expect(art.locator('img')).toHaveCount(7);
-  for (const img of await art.locator('img').all()) await expect(img).toHaveAttribute('alt', '');
-  await expect(art.locator('.cap-art__whole')).toHaveCount(1);
-  const objects = art.locator('.cap-art__object');
+  const objects = art.locator('img.cap-art__object');
+  await expect(art.locator('img')).toHaveCount(6);
+  for (const img of await objects.all()) await expect(img).toHaveAttribute('alt', '');
   const caps = await objects.evaluateAll((imgs) => imgs.map((img) => img.getAttribute('data-cap')).sort());
   expect(caps).toEqual(['0', '1', '2', '3', '4', '5']);
 });
