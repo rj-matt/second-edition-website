@@ -41,7 +41,7 @@ const pairs = [
     lightGrounds.map((bg) => [fg, bg, TEXT, 'text']),
   ),
   ['accent', 'surface', TEXT, 'text'],
-  ['accent', 'surface-alt', LARGE, 'large text'],
+  ['accent', 'surface-alt', TEXT, 'text'],
   ['on-deep', 'surface-deep', TEXT, 'text'],
   ['on-deep-soft', 'surface-deep', TEXT, 'text'],
   ['sand', 'surface-deep', TEXT, 'text'],

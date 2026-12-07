@@ -7,7 +7,7 @@ Guiding principle: clarity through refinement. It's architectural modernism with
 - **References:** Reference 01 (porcelain hero, sweeping sea-glass planes, a dark process band, a test-window section) is the primary authority. Reference 02 only shows how digital artifacts can sit inside the abstract language. Its density, floating cards and "+42%" metric are not used.
 - **Graphic devices:** organic boundaries, layered perspectives, the test window (for the assessment), alignment (rules and shared axes), and the hallmark (the monogram in Sandstone beside the commitments).
 - **Balance:** about 70% abstract art and 30% recognizable digital and creative subject matter.
-- **Artwork:** drawn in code as SVG for now. Rendered images may replace pieces later (D52).
+- **Artwork:** generated images for the hero, the test window's field and the deep bands (D65); the organic boundaries, stage line, convergence, hallmark and the test window's aperture are drawn in code as SVG.
 - **Earlier directions:** Test Window, Hallmark and Alignment were explored in planning. The Test Window hybrid (D17) was used until Dec 6. Their best devices live on inside Stillwater.
 
 ## The mark
@@ -15,24 +15,25 @@ Guiding principle: clarity through refinement. It's architectural modernism with
 The working mark is the founders' prototype E-in-S: a fluid, single-color form that also reads as a flame or a fingerprint. It's provisional.
 
 - **Before launch:** a vector redraw with consistent stroke ends, wider and evenly spaced gaps, and a simplified version for 16px.
-- **Lockup:** the mark with an understated lowercase wordmark, "second edition", in Instrument Sans (D50).
-- **Colors:** `ink` on light grounds; `on-deep` or `sand` on dark bands. A two-tone version (Deep Stillwater and Weathered Teal) is planned with the vector redraw.
+- **Lockup:** the mark with an understated lowercase wordmark, "second edition", in Instrument Sans (D50). It stays in Instrument Sans after the move to the DM family until the partners decide on the wordmark explorations (D65).
+- **Colors:** `ink` on light grounds; `on-deep` or `sand` on dark bands. A two-tone version (Deep Pacific and Petrol) is planned with the vector redraw.
 - **Later:** full brand refinement is Stage 2 work.
 
 ## Palette
 
-Stillwater (D50): Porcelain leads (about 45–50%), Deep Stillwater carries text and dark bands (30–35%), Weathered Teal adds emphasis (10–15%), Sea Mist sits in the artwork (5–10%), and Sandstone appears as fine warm accents (2–5%). Full tokens and contrast are in [design-system.md](design-system.md). Two rules matter most:
+Pacific Stillwater (D65): Porcelain leads (about 45–50%), Deep Pacific carries text and dark bands (30–35%), Petrol adds emphasis (10–15%), Tidal and Sea Glass sit in the artwork (5–10%), and Sandstone appears as fine warm accents (2–5%). Full tokens and contrast are in [design-system.md](design-system.md). Two rules matter most:
 
-- **On light grounds:** Sea Mist and Sandstone are decorative only. Small text uses `ink`, `ink-soft`, `ink-muted`, `accent-text` or `sand-text`.
-- **On dark bands:** Porcelain, Sea Mist and Sandstone all work as text.
+- **On light grounds:** Tidal, Sea Glass and Sandstone are decorative only. Small text uses `ink`, `ink-soft`, `ink-muted`, `accent-text` or `sand-text`.
+- **On dark bands:** Porcelain, Sea Glass and Sandstone all work as text.
 
 ## Typography
 
-- **Instrument Sans:** headings, medium to semibold, with occasional italic emphasis (D50).
-- **Figtree:** body text, buttons and navigation.
+- **DM Sans:** headings (medium to semibold), body text, buttons and navigation (D65).
+- **DM Serif Display italic:** the serif accent, the last word or two of four headlines only.
 - **DM Mono:** labels and annotations only.
+- **Instrument Sans:** the wordmark only.
 
-All three have open licenses, are self-hosted, and are free to use in client templates.
+All four have open licenses (SIL OFL 1.1), are self-hosted, and are free to use in client templates.
 
 ## Voice
 

@@ -12,7 +12,7 @@ Approved December 5, 2026. Provider terms were checked against official pages on
 | Styling | Plain CSS: custom-property tokens, cascade layers, scoped component styles | No Tailwind |
 | JavaScript | About 2 KB of plain JS (test-window reveal, phone menu, form enhancement) | No React or GSAP |
 | Content | Markdown content collections with schemas | No CMS in Stage 1 |
-| Fonts | Self-hosted Instrument Sans (with italic), Figtree and DM Mono, subset (D50) | Open licenses |
+| Fonts | Self-hosted DM Sans, DM Serif Display italic and DM Mono, plus Instrument Sans 500 for the wordmark, subset (D65) | Open licenses |
 | Spam protection | Cloudflare Turnstile (free) plus a honeypot field | |
 | Transactional email | Resend free plan (100 a day, 3,000 a month) | Sends from a subdomain |
 | Request storage | Cloudflare D1 (free), with 12-month retention | A daily scheduled task deletes old records |
@@ -57,7 +57,7 @@ Approved December 5, 2026. Provider terms were checked against official pages on
 
 - **Pages:** a static build of the placeholder, the 404 page and the component gallery (`/gallery`). There's no Cloudflare adapter yet (D27). `wrangler.jsonc` serves `dist/` as static assets.
 - **Styles:** `src/styles/global.css` sets the cascade layer order (`reset, tokens, base, layout, components, utilities`) and imports `tokens.css`. Component styles wrap themselves in `@layer components`.
-- **Fonts:** Astro's Fonts API (D33) downloads Instrument Sans, Figtree and DM Mono at build time, serves them from `/_astro/fonts/`, and generates metric-matched fallbacks. Display 500 and body 400 are preloaded.
+- **Fonts:** Astro's Fonts API (D33) downloads DM Sans, DM Serif Display (italic), DM Mono and Instrument Sans (the wordmark, weight 500 only) at build time, serves them from `/_astro/fonts/`, and generates metric-matched fallbacks. DM Sans 400 is preloaded.
 - **Shell:** `BaseLayout` (metadata, fonts, skip link, header, footer), `Header` (with the phone-menu dialog), `Footer` and `Mark`. Site-wide values live in `src/site.ts`.
 - **Components:** Button, TextLink, Eyebrow, ReportList, CTABand and Disclosure.
 - **Content collections:** in `src/content.config.ts`. `services` has five draft entries; `work` and `summaries` are empty until content arrives. Work entries can't be published without `permissionOnFile: true` or `concept: true`.

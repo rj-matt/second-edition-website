@@ -1,6 +1,7 @@
 ---
 // Brand lockup (D50, D56): the working E-in-S mark beside an understated
-// lowercase wordmark in Instrument Sans. Links home unless `link={false}`.
+// lowercase wordmark in Instrument Sans, kept as
+// a logo asset when the site moved to DM Sans (D65). Links home unless `link={false}`.
 import Mark from './Mark.astro';
 import { href } from '../site';
 
@@ -28,7 +29,7 @@ const Tag = link ? 'a' : 'span';
       text-decoration: none;
     }
     .wordmark__text {
-      font-family: var(--font-display);
+      font-family: var(--font-wordmark);
       font-weight: 500;
       font-size: 1.3125rem;
       letter-spacing: -0.015em;

@@ -1,43 +1,44 @@
 ---
 // Test window (Stillwater device, the assessment's signature): an atmospheric
-// field of sea-glass planes with one sharply defined aperture. Inside it, the
+// field of sea-glass planes with one sharply defined aperture. The field is
+// generated artwork (Pacific Stillwater, D65) with an empty area where the
+// aperture, drawn in SVG from the tokens, sits. Inside it, the
 // same subject is seen clearly as a tidy listing and page: a quiet digital
 // artifact. The field outside is softer, never dirty or broken (D50).
 // Motion: when it first scrolls into view the aperture opens and the contents
 // settle into alignment. It is complete at rest: without JavaScript, or with
 // reduced motion, it simply shows the finished state.
 // Decorative: the surrounding section carries the meaning in text.
+import { Image } from 'astro:assets';
+import field from '../../assets/pacific/window.webp';
+
 interface Props {
   id: string;
   class?: string;
+  /** Load the field straight away when the window is in the first view. */
+  eager?: boolean;
 }
-const { id, class: className } = Astro.props;
+const { id, class: className, eager = false } = Astro.props;
 const g = (name: string) => `${id}-${name}`;
 ---
 
 <div class:list={['test-window', className]} data-reveal aria-hidden="true">
+  <Image
+    class="test-window__field"
+    src={field}
+    alt=""
+    widths={[640, 960, field.width]}
+    sizes="(min-width: 960px) 50vw, 100vw"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
   <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" focusable="false">
     <defs>
-      <linearGradient id={g('field')} x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" class="stop-mist" stop-opacity="0.6"></stop>
-        <stop offset="1" class="stop-teal" stop-opacity="0.75"></stop>
-      </linearGradient>
-      <linearGradient id={g('plane')} x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" class="stop-porcelain" stop-opacity="0.55"></stop>
-        <stop offset="1" class="stop-porcelain" stop-opacity="0.05"></stop>
-      </linearGradient>
       <linearGradient id={g('thumb')} x1="0" y1="1" x2="1" y2="0">
         <stop offset="0" class="stop-mist"></stop>
         <stop offset="1" class="stop-teal"></stop>
       </linearGradient>
     </defs>
-
-    <!-- Atmospheric field: one translucent plane across the top, a darker
-         fold below with a Sandstone edge -->
-    <rect x="0" y="0" width="600" height="420" fill={`url(#${g('field')})`}></rect>
-    <path d="M0 0 H600 V96 C 430 150, 210 140, 0 84 Z" fill={`url(#${g('plane')})`}></path>
-    <path class="field-fold" d="M0 420 L0 352 C 170 300, 370 262, 600 250 L600 420 Z"></path>
-    <path class="field-line" d="M0 352 C 170 300, 370 262, 600 250"></path>
 
     <!-- Aperture: the same subject, seen clearly -->
     <g class="aperture">
@@ -93,27 +94,27 @@ const g = (name: string) => `${id}-${name}`;
 <style>
   @layer components {
     .test-window {
+      position: relative;
       width: 100%;
+      aspect-ratio: 10 / 7;
     }
+    .test-window__field,
     .test-window svg {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+    }
+    .test-window__field {
+      object-fit: cover;
     }
     .stop-teal {
-      stop-color: var(--stillwater-teal);
+      stop-color: var(--pacific-petrol);
     }
     .stop-mist {
-      stop-color: var(--stillwater-mist);
+      stop-color: var(--pacific-glass);
     }
-    .stop-porcelain {
-      stop-color: var(--stillwater-porcelain);
-    }
-    .field-fold {
-      fill: var(--stillwater-deep);
-      opacity: 0.35;
-    }
-    .field-line,
     .thumb__edge {
       fill: none;
       stroke: var(--sand);
@@ -148,7 +149,7 @@ const g = (name: string) => `${id}-${name}`;
       vector-effect: non-scaling-stroke;
     }
     .thumb__plane {
-      fill: var(--stillwater-deep);
+      fill: var(--pacific-deep);
       opacity: 0.45;
     }
     .pill-solid {

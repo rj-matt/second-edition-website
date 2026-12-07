@@ -31,11 +31,12 @@ const engagements = [
   { title: 'Care', description: 'Keep it current and working.' },
 ];
 const colors = [
-  ['stillwater-deep', 'Deep Stillwater: text, dark bands'],
-  ['stillwater-teal', 'Weathered Teal: emphasis, large text'],
-  ['stillwater-mist', 'Sea Mist: artwork; text on deep only'],
-  ['stillwater-sand', 'Sandstone: hallmark, fine lines'],
-  ['stillwater-porcelain', 'Porcelain: page ground'],
+  ['pacific-deep', 'Deep Pacific: text, dark bands'],
+  ['pacific-petrol', 'Petrol: links, labels, the serif accent'],
+  ['pacific-tidal', 'Tidal: artwork only'],
+  ['pacific-glass', 'Sea Glass: artwork; text on deep only'],
+  ['pacific-sand', 'Sandstone: hallmark, fine lines'],
+  ['pacific-porcelain', 'Porcelain: page ground'],
   ['surface-alt', 'Alternate bands'],
   ['surface-raised', 'Form fields'],
   ['ink-soft', 'Secondary text'],
@@ -169,7 +170,7 @@ const colors = [
     <div class="device-hero__art"><HeroPlanes id="gallery-hero" /></div>
     <div class="container device-hero__copy">
       <p class="label device-hero__eyebrow">Hero artwork · layered perspectives</p>
-      <h3 id="planes-h" class="device-hero__title">Your business, in its finest <em>edition.</em></h3>
+      <h3 id="planes-h" class="device-hero__title">Your business, in its finest <em class="serif">edition.</em></h3>
       <p class="lede">Translucent sea-glass planes with a Sandstone edge and a website composition etched into the back plane.</p>
     </div>
   </section>
@@ -257,10 +258,6 @@ const colors = [
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.03em;
-  }
-  .device-hero__title em {
-    font-style: italic;
-    color: var(--accent);
   }
   @media (max-width: 759px) {
     .device-hero {

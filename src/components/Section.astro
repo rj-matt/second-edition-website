@@ -5,25 +5,31 @@
 //   Put an OrganicBoundary above and below a deep band.
 // - `split`: from 960px the heading sits in a narrower left column and the
 //   content in the right, the editorial layout used across the site.
+// - `serif`: the closing words of the heading to set in the serif accent
+//   (D65), for example "our name.". They must end the heading.
 interface Props {
   id?: string;
   heading: string;
   intro?: string;
   tone?: 'default' | 'alt' | 'deep';
   split?: boolean;
+  serif?: string;
 }
-const { id, heading, intro, tone = 'default', split = false } = Astro.props;
+const { id, heading, intro, tone = 'default', split = false, serif } = Astro.props;
+const [lead, tail] = serif && heading.endsWith(serif) ? [heading.slice(0, -serif.length), serif] : [heading, undefined];
 const headingId = id ? `${id}-heading` : undefined;
 const hasContent = Astro.slots.has('default');
+import DeepField from './art/DeepField.astro';
 ---
 
 <section
   id={id}
   class:list={['section', { 'section--alt': tone === 'alt', 'section--deep': tone === 'deep', 'section--split': split }]}
   aria-labelledby={headingId}>
+  {tone === 'deep' && <DeepField />}
   <div class="container section__inner">
     <div class="section__head">
-      <h2 id={headingId}>{heading}</h2>
+      <h2 id={headingId}>{lead}{tail && <em class="serif">{tail}</em>}</h2>
       {intro && <p class="lede">{intro}</p>}
     </div>
     {
@@ -59,12 +65,17 @@ const hasContent = Astro.slots.has('default');
       }
     }
     .section--deep {
+      position: relative;
+      isolation: isolate;
       background: var(--surface-deep);
       color: var(--on-deep);
       padding-block: var(--space-6) var(--space-8);
     }
     .section--deep h2 {
       color: var(--on-deep);
+    }
+    .section--deep .serif {
+      color: var(--mist);
     }
     .section--deep .lede,
     .section--deep .section__body {
