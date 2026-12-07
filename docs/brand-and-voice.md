@@ -5,9 +5,9 @@
 Guiding principle: clarity through refinement. It's architectural modernism with sculptural abstraction, atmospheric color, organic geometry, precise sans-serif type and generous negative space. It should feel composed and quietly confident, not like a marketing agency, a software startup or an AI-generated landing page.
 
 - **References:** Reference 01 (porcelain hero, sweeping sea-glass planes, a dark process band, a test-window section) is the primary authority. Reference 02 only shows how digital artifacts can sit inside the abstract language. Its density, floating cards and "+42%" metric are not used.
-- **Graphic devices:** organic boundaries, layered perspectives, the test window (for the assessment), alignment (rules and shared axes), and the hallmark (the monogram in Sandstone beside the commitments).
+- **Graphic devices:** organic boundaries, layered perspectives, the test window (for the assessment), the transformation demo (an invented before and after, D71), alignment (rules and shared axes), and the hallmark (the monogram in Sandstone beside the commitments).
 - **Balance:** about 70% abstract art and 30% recognizable digital and creative subject matter.
-- **Artwork:** generated images for the hero, the test window's field and the deep bands (D65); the organic boundaries, stage line, convergence, hallmark and the test window's aperture are drawn in code as SVG.
+- **Artwork:** generated images for the hero (since Phase 8, ribbons that fold like the mark), the test window's field and the deep bands (D65); the organic boundaries, stage line, convergence, hallmark and the test window's aperture are drawn in code as SVG.
 - **Earlier directions:** Test Window, Hallmark and Alignment were explored in planning. The Test Window hybrid (D17) was used until Dec 6. Their best devices live on inside Stillwater.
 
 ## The mark

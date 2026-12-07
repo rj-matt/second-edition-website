@@ -68,7 +68,7 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 | `HeroPlanes` | Layered perspectives | The drawn version of the hero planes, kept for the gallery; Home now uses the generated hero image (D65) |
 | `OrganicBoundary` | Organic boundaries | Sweeping curve with an optional Sandstone line. Once per page at most, into the closing band (D69) |
 | `StageLine` | Alignment | Stages on one shared axis: horizontal from 760px, vertical below; an ordered list underneath |
-| `TestWindow` | Test window | The assessment: a clear aperture drawn in SVG over the generated field image, with a tidy listing inside |
+| `TestWindow` | Test window | The assessment: a clear aperture drawn in SVG over the generated field image, with a tidy listing inside. On the Assessment page and the gallery; Home uses the transformation demo instead (D71) |
 | `DeepField` | Oceanic depth | The generated field behind deep bands |
 | `Convergence` | Convergence | Six capabilities on one organic ring joined to a shared centre; pair it with a text list |
 | `Hallmark` | Hallmark | The mark in Sandstone inside a single hairline ring, beside the commitments (D67) |
@@ -76,10 +76,11 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 ## Homepage composition (Stillwater Phase 4, D61–D63)
 
 - **Rhythm:** porcelain hero → deep band → porcelain → alternate band → porcelain → alternate band → deep closing. Bands meet at straight edges; the only organic boundary leads into the closing band (D69), which runs straight into the footer (`joinFooter` on `BaseLayout`). A joined footer marks the seam with a straight Sandstone hairline at content width; a footer on its own keeps its Sandstone curve.
-- **One dominant idea per section, each at its own scale (Phase 7):** the hero artwork; the presence statement at `size-display-2xl` over the stage line; the test window; the capabilities drawing; the four steps; the ways to work as a large-type index (names at display-xl, descriptions small beside them); the commitments as a narrow centred stack under the hallmark; and the closing band signed with the mark.
+- **One dominant idea per section, each at its own scale (Phase 7):** the hero artwork; the presence statement at `size-display-2xl` over the stage line; the transformation demo (Phase 8); the capabilities drawing; the four steps; the ways to work as a large-type index (names at display-xl, descriptions small beside them); the commitments as a narrow centred stack under the hallmark; and the closing band signed with the mark.
 - **Hero:** copy on the left over porcelain; the artwork fills the right 64% and fades in from the top, so it never sits behind the header links. Below 960px the artwork moves under the copy: beside it at tablet widths, the planes ran behind the end of the lede (Phase 6).
 - **Capabilities:** `Capabilities.astro` pairs the text list with the convergence drawing. With JavaScript, each title becomes a toggle button (`aria-pressed`); selecting one, or pointing at it, brings its spoke and node forward while the others recede. Labels keep full contrast. Without JavaScript it's a plain list of headings.
-- **One action per composition:** the hero and the closing each have one button; the test window section has one text link.
+- **One action per composition:** the hero and the closing each have one button; the assessment section has one text link.
+- **Transformation demo (Phase 8, D71):** `TransformationDemo.astro` shows an invented bakery, Fennel & Rye, before and after a refresh in three touchpoints: its search listing, its homepage and its custom-cake inquiry. Screens live in `src/components/demo/` and are built in HTML and CSS at real phone sizes, so the "after" doubles as a sample of our work. They're pictures: `aria-hidden` and `inert`, with spans in place of links and fields. The meaning is in text beside them: a caption for the state shown and a "What changed" list tagged with the assessment stages. With JavaScript the touchpoints are tabs (arrow keys, Home, End) and a Before/After pair of `aria-pressed` buttons switches the screen with a quick crossfade (none under reduced motion); the caption is a polite live region. Without JavaScript every touchpoint shows before and after side by side. It's always labelled "Invented example". The screens use the `demo-*` tokens only: a generic listing app and older template site in system fonts, and the bakery's own warm palette with DM Serif Display. Second Edition's interface never uses them.
 - **Buttons (D68):** a firm block with 2px corners, 52px tall. Forward links (primary and on-deep) end in → , which moves 3px on hover unless reduced motion is on. Secondary buttons, such as "Return to home", have no arrow.
 
 ## Page building blocks (Stillwater Phase 5, D64)
@@ -99,7 +100,7 @@ Generated from the prompts in the Pacific review and kept in `src/assets/pacific
 
 | File | Where | Preparation |
 | --- | --- | --- |
-| `hero.webp` | Home hero, right side; below the copy on phones | Flat areas matched to Porcelain; fades in at the top, the copy side and the bottom |
+| `hero.webp` | Home hero, right side; below the copy on phones | Ribbons folding like the mark, in Petrol, Tidal and Sea Glass with a Sandstone edge (Phase 8, from the partners). Flat area matched to Porcelain and smoothed; fades in at the top, the copy side and the bottom. Checked clear of the hero text from 960px to 1920px |
 | `window.webp` | Behind the test window aperture | Flat area matched to Porcelain |
 | `deep-band.webp` | Deep bands (Home presence, Assessment areas, About name story) | Softened, and the glow toned down so Sea Glass text keeps 4.8:1 anywhere |
 | `mark-gradient.webp` | The header lockup and the closing band | The supplied gradient mark, trimmed. Interim until the vector redraw and the commissioned closing artwork (D67) |

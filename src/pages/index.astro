@@ -1,8 +1,9 @@
 ---
 // Home (Stillwater Phase 4, D61-D63; Phase 7, D67-D69). One composition from
 // the hero artwork to the footer, each section with one dominant idea at its
-// own scale: the hero, a full-width statement over the five stages, the test
-// window, the capabilities, the approach, a typographic index of the ways to
+// own scale: the hero, a full-width statement over the five stages, the
+// transformation demo (Phase 8, D71), the capabilities, the approach, a
+// typographic index of the ways to
 // work, the commitments as a quiet centred stack, and a closing invitation
 // signed with the mark. Bands meet at straight edges; the only organic
 // boundary leads into the closing band (D69).
@@ -19,7 +20,7 @@ import DeepField from '../components/art/DeepField.astro';
 import { Image } from 'astro:assets';
 import heroArt from '../assets/pacific/hero.webp';
 import StageLine from '../components/art/StageLine.astro';
-import TestWindow from '../components/art/TestWindow.astro';
+import TransformationDemo from '../components/TransformationDemo.astro';
 import Hallmark from '../components/art/Hallmark.astro';
 import { href } from '../site';
 
@@ -132,19 +133,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- 3. The free assessment, through the test window -->
-  <section id="assessment" class="section home-window" aria-labelledby="assessment-heading">
-    <div class="container home-window__grid">
-      <TestWindow id="home-window" class="home-window__art" />
-      <div class="home-window__copy">
+  <!-- 3. The free assessment, and what a refresh can change: an invented
+       bakery before and after, in three places people meet it -->
+  <section id="assessment" class="section home-demo" aria-labelledby="assessment-heading">
+    <div class="container home-demo__inner">
+      <div class="home-demo__head">
         <h2 id="assessment-heading">See what's <em class="serif">possible.</em></h2>
-        <p class="lede">
-          Request a complimentary preliminary assessment of your digital presence. We'll share our observations,
-          identify opportunities and recommend where to begin.
-        </p>
-        <p>No commitment. Just a clearer picture.</p>
-        <TextLink href={href('/assessment')} forward>How the free assessment works</TextLink>
+        <div class="home-demo__copy">
+          <p class="lede">
+            Request a complimentary preliminary assessment of your digital presence. We'll share our observations,
+            identify opportunities and recommend where to begin.
+          </p>
+          <p>No commitment. Just a clearer picture.</p>
+          <TextLink href={href('/assessment')} forward>How the free assessment works</TextLink>
+        </div>
       </div>
+      <TransformationDemo id="home-demo" />
     </div>
   </section>
 
@@ -358,24 +362,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
   }
 
-  /* 3. Test window */
-  .home-window__grid {
+  /* 3. The free assessment and the transformation demo */
+  .home-demo__inner {
     display: grid;
-    gap: var(--space-7);
-    align-items: center;
+    gap: var(--space-8);
   }
-  .home-window__copy {
+  .home-demo__head {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .home-demo__head h2 {
+    font-size: var(--size-display-l);
+  }
+  .home-demo__copy {
     display: grid;
     gap: var(--space-4);
     justify-items: start;
   }
-  .home-window__copy h2 {
-    font-size: var(--size-display-l);
-  }
   @media (min-width: 960px) {
-    .home-window__grid {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      gap: var(--space-8);
+    .home-demo__head {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      column-gap: var(--space-8);
+      align-items: start;
     }
   }
 

@@ -1,0 +1,412 @@
+---
+// Transformation demo (Stillwater Phase 8, D71). An invented bakery, Fennel &
+// Rye, before and after a refresh, in three places people meet it: its
+// search listing, its homepage and the way to ask for a custom cake. The
+// screens are built in real HTML and CSS; the "after" is the kind of work
+// we'd make. Labelled as an invented example (no invented proof).
+//
+// The screens are pictures for sighted visitors, hidden from assistive
+// technology and inert. The meaning is in text: each touchpoint has a
+// caption for the state shown and a "What changed" list tied to the
+// assessment's five stages.
+//
+// Without JavaScript every touchpoint is listed with its before and after
+// side by side. With JavaScript the touchpoints become tabs (arrow keys, Home
+// and End move between them) and a Before/After pair of toggle buttons
+// switches all three screens; the caption is a polite live region, so the
+// change is announced.
+import ListingScreen from './demo/ListingScreen.astro';
+import HomepageScreen from './demo/HomepageScreen.astro';
+import InquiryScreen from './demo/InquiryScreen.astro';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+const touchpoints = [
+  {
+    key: 'listing',
+    tab: 'Listing',
+    title: 'Search listing',
+    Screen: ListingScreen,
+    before: 'Before: a legal name, the wrong category, no hours and an old web address.',
+    after: "After: the name on the sign, today's hours and a way to order.",
+    notes: [
+      { stage: 'Discover', text: 'The listing uses the name on the sign, under the right category.' },
+      { stage: 'Understand', text: "Hours and a one-line description answer “are they open?” before anyone sets out." },
+      { stage: 'Act', text: 'Order ahead sits beside Call and Directions.' },
+    ],
+  },
+  {
+    key: 'homepage',
+    tab: 'Homepage',
+    title: 'Homepage',
+    Screen: HomepageScreen,
+    before: 'Before: a welcome message, a PDF menu, and hours on another site.',
+    after: "After: what they bake, when it's ready and how to order, on the first screen.",
+    notes: [
+      { stage: 'Understand', text: 'The first line says what they bake and when it’s ready.' },
+      { stage: 'Trust', text: 'Hours, address and notice for cakes sit together on the page itself.' },
+      { stage: 'Engage', text: 'One clear action. The PDF menu became a page.' },
+    ],
+  },
+  {
+    key: 'inquiry',
+    tab: 'Inquiry',
+    title: 'Custom cake inquiry',
+    Screen: InquiryScreen,
+    before: 'Before: a general form with nine fields and no word on when anyone replies.',
+    after: 'After: a cake request in four fields, with a reply time.',
+    notes: [
+      { stage: 'Engage', text: 'Nine general fields became four, all about the cake.' },
+      { stage: 'Act', text: 'The form says when to expect a reply, and a confirmation follows.' },
+    ],
+  },
+];
+---
+
+<div class="tx" id={id} data-tx>
+  <p class="tx__label">
+    <span class="tx__tag">Invented example</span>
+    Fennel &amp; Rye isn't a real business. It shows the kind of change a refresh makes in three places people meet a small
+    bakery.
+  </p>
+
+  <div class="tx__controls" data-tx-controls hidden>
+    <div class="tx__tabs" role="tablist" aria-label="Where people meet the bakery">
+      {
+        touchpoints.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="tx__tab"
+            id={`${id}-tab-${t.key}`}
+            aria-controls={`${id}-${t.key}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}>
+            {t.tab}
+          </button>
+        ))
+      }
+    </div>
+    <div class="tx__toggle" role="group" aria-label="Show the bakery">
+      <button type="button" class="tx__state" aria-pressed="true" data-tx-state="before">Before</button>
+      <button type="button" class="tx__state" aria-pressed="false" data-tx-state="after">After</button>
+    </div>
+  </div>
+
+  {
+    touchpoints.map((t) => (
+      <section class="tx__panel" id={`${id}-${t.key}`} aria-labelledby={`${id}-${t.key}-title`} data-tx-panel>
+        <h3 class="tx__title" id={`${id}-${t.key}-title`}>
+          {t.title}
+        </h3>
+        <div class="tx__stage" aria-hidden="true">
+          <div class="tx__screen tx__screen--before" inert>
+            <p class="tx__screen-label">Before</p>
+            <div class="tx__frame">
+              <t.Screen state="before" />
+            </div>
+          </div>
+          <div class="tx__screen tx__screen--after" inert>
+            <p class="tx__screen-label">After</p>
+            <div class="tx__frame">
+              <t.Screen state="after" />
+            </div>
+          </div>
+        </div>
+        <div class="tx__copy">
+          <p class="tx__caption" data-tx-caption data-before={t.before} data-after={t.after}>
+            <span>{t.before}</span> <span>{t.after}</span>
+          </p>
+          <p class="tx__notes-title">What changed</p>
+          <ul class="tx__notes" role="list">
+            {t.notes.map((note) => (
+              <li>
+                <span class="tx__stage-tag">{note.stage}</span>
+                {note.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tx]').forEach((root) => {
+    const controls = root.querySelector<HTMLElement>('[data-tx-controls]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-tx-panel]')];
+    const toggles = [...root.querySelectorAll<HTMLButtonElement>('[data-tx-state]')];
+    const captions = [...root.querySelectorAll<HTMLElement>('[data-tx-caption]')];
+    if (!controls || tabs.length !== panels.length) return;
+
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      panel.tabIndex = 0;
+    });
+    captions.forEach((caption) => caption.setAttribute('aria-live', 'polite'));
+
+    const select = (index: number, focus: boolean) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      if (focus) tabs[index].focus();
+    };
+    const keys: Record<string, (i: number) => number> = {
+      ArrowRight: (i) => (i + 1) % tabs.length,
+      ArrowLeft: (i) => (i - 1 + tabs.length) % tabs.length,
+      Home: () => 0,
+      End: () => tabs.length - 1,
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i, false));
+      tab.addEventListener('keydown', (event) => {
+        const next = keys[event.key];
+        if (!next) return;
+        event.preventDefault();
+        select(next(i), true);
+      });
+    });
+
+    const show = (state: string) => {
+      root.dataset.state = state;
+      toggles.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.txState === state)));
+      captions.forEach((caption) => {
+        caption.textContent = caption.dataset[state as 'before' | 'after'] ?? '';
+      });
+    };
+    toggles.forEach((button) => button.addEventListener('click', () => show(button.dataset.txState ?? 'before')));
+
+    show('before');
+    select(0, false);
+    controls.hidden = false;
+    root.classList.add('tx--live');
+  });
+</script>
+
+<style>
+  @layer components {
+    .tx {
+      display: grid;
+      gap: var(--space-5);
+    }
+    .tx__label {
+      max-width: 44rem;
+      font-size: var(--size-body-s);
+      color: var(--ink-muted);
+    }
+    .tx__tag {
+      display: inline-block;
+      margin-inline-end: var(--space-2);
+      padding: 0 var(--space-2);
+      border: var(--stroke-hairline) solid var(--ink-muted);
+      border-radius: var(--radius-s);
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* Controls: an index of touchpoints, and the before/after pair */
+    .tx__controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-4);
+      border-bottom: var(--stroke-hairline) solid var(--rule);
+    }
+    .tx__controls[hidden] {
+      display: none;
+    }
+    .tx__tabs {
+      display: flex;
+      gap: var(--space-5);
+    }
+    .tx__tab {
+      min-height: var(--target-min);
+      padding: 0;
+      border: 0;
+      border-bottom: var(--stroke-strong) solid transparent;
+      margin-bottom: calc(-1 * var(--stroke-hairline));
+      background: none;
+      font: inherit;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .tx__tab[aria-selected='true'] {
+      border-bottom-color: var(--ink);
+      color: var(--ink);
+    }
+    .tx__tab:hover {
+      color: var(--ink);
+    }
+    .tx__toggle {
+      display: inline-flex;
+      margin-bottom: var(--space-2);
+      border: var(--stroke-strong) solid var(--ink);
+      border-radius: var(--radius-s);
+    }
+    .tx__state {
+      min-height: calc(var(--target-min) - 2 * var(--stroke-strong));
+      padding-inline: var(--space-4);
+      border: 0;
+      background: none;
+      font: inherit;
+      font-size: var(--size-button);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .tx__state[aria-pressed='true'] {
+      background: var(--surface-deep);
+      color: var(--on-deep);
+    }
+
+    /* A touchpoint: the screens on a quiet field, and the words beside them */
+    .tx__panel {
+      display: grid;
+      gap: var(--space-5);
+    }
+    .tx__panel[hidden] {
+      display: none;
+    }
+    .tx__panel:focus-visible {
+      outline-offset: var(--space-2);
+    }
+    .tx__title {
+      font-size: var(--size-heading-2);
+      font-weight: 500;
+    }
+    .tx--live .tx__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .tx__stage {
+      display: grid;
+      gap: var(--space-6);
+      justify-content: center;
+      padding: var(--space-6) var(--space-4);
+      background: var(--surface-alt);
+    }
+    @media (min-width: 760px) {
+      .tx__stage {
+        grid-template-columns: repeat(2, auto);
+        padding: var(--space-8) var(--space-6);
+      }
+    }
+    .tx__screen {
+      display: grid;
+      gap: var(--space-2);
+      justify-items: start;
+    }
+    .tx__screen-label {
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .tx__frame {
+      width: min(85vw, 20rem);
+      height: 37.5rem;
+      overflow: hidden;
+      border: var(--stroke-hairline) solid var(--ink);
+      border-radius: var(--radius-s);
+    }
+    .tx__frame > :global(*) {
+      height: 100%;
+    }
+
+    /* With JavaScript, one screen at a time, crossfading in place */
+    .tx--live .tx__stage {
+      grid-template-columns: auto;
+    }
+    .tx--live .tx__screen {
+      grid-area: 1 / 1;
+      transition:
+        opacity var(--duration-quick) ease-out,
+        visibility var(--duration-quick);
+    }
+    .tx--live[data-state='before'] .tx__screen--after,
+    .tx--live[data-state='after'] .tx__screen--before {
+      opacity: 0;
+      visibility: hidden;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tx--live .tx__screen {
+        transition: none;
+      }
+    }
+
+    .tx__copy {
+      display: grid;
+      gap: var(--space-3);
+      align-content: start;
+    }
+    .tx__caption {
+      font-size: var(--size-body-l);
+      color: var(--ink);
+    }
+    .tx__caption span {
+      display: block;
+    }
+    .tx__notes-title {
+      margin-top: var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+    .tx__notes {
+      display: grid;
+      border-top: var(--stroke-hairline) solid var(--rule);
+    }
+    .tx__notes li {
+      display: grid;
+      gap: var(--space-1);
+      padding-block: var(--space-3);
+      border-bottom: var(--stroke-hairline) solid var(--rule);
+      max-width: none;
+      color: var(--ink-soft);
+    }
+    .tx__stage-tag {
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+    }
+
+    /* From 960px: the words on the left, the screens on a wide field */
+    @media (min-width: 960px) {
+      .tx--live .tx__panel {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+        column-gap: var(--space-8);
+        align-items: start;
+      }
+      .tx--live .tx__copy {
+        grid-row: 1;
+        grid-column: 1;
+        padding-top: var(--space-5);
+      }
+      .tx--live .tx__stage {
+        grid-row: 1;
+        grid-column: 2;
+      }
+    }
+  }
+</style>
