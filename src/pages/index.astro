@@ -1,11 +1,11 @@
 ---
 // Home (Stillwater Phase 4, D61-D63; Phase 7, D67-D69). One composition from
 // the hero artwork to the footer, each section with one dominant idea at its
-// own scale: the hero, a full-width statement over the five stages, the
-// transformation demo (Phase 8, D71), the capabilities as glass forms and
-// the approach as one form resolving (Phase 9, D72), a typographic index of
-// the ways to work, the commitments as a quiet centred stack, and a closing invitation
-// signed with the mark. Bands meet at straight edges; the only organic
+// own scale: the hero (D75), a full-width statement over the five stages as
+// ripples (D76), the capabilities as glass forms and the approach as one form
+// resolving (Phase 9, D72), the transformation demo (Phase 8, D71), the ways
+// to work as packages (D76), the commitments as a quiet centred stack, and a
+// closing invitation signed with the mark. Bands meet at straight edges; the only organic
 // boundary leads into the closing band (D69).
 // Copy is the partners' approved copy (Page Drafts doc, Dec 5) with the
 // Stillwater brief's headline (D51), test-window heading and commitments (D55).
@@ -24,7 +24,7 @@ import approachUnderstand from '../assets/pacific/approach-1.webp';
 import approachRefine from '../assets/pacific/approach-2.webp';
 import approachCreate from '../assets/pacific/approach-3.webp';
 import approachSustain from '../assets/pacific/approach-4.webp';
-import StageLine from '../components/art/StageLine.astro';
+import StageRipple from '../components/art/StageRipple.astro';
 import TransformationDemo from '../components/TransformationDemo.astro';
 import Hallmark from '../components/art/Hallmark.astro';
 import { href } from '../site';
@@ -108,15 +108,27 @@ const approach = [
   },
 ];
 
+// The five engagements (D7) as packages (D76). `kind` says how each one runs:
+// the assessment is where every engagement starts, the next three are
+// projects, and Care is ongoing. No prices (D8).
 const engagements = [
-  { title: 'Assessment', description: 'Understand where you stand and discover opportunities you may have overlooked.' },
-  { title: 'Refresh', description: 'Refine your existing presence without starting from scratch.' },
+  {
+    title: 'Assessment',
+    kind: 'Where to start',
+    description: 'Understand where you stand and discover opportunities you may have overlooked.',
+  },
+  { title: 'Refresh', kind: 'Project', description: 'Refine your existing presence without starting from scratch.' },
   {
     title: 'Transformation',
+    kind: 'Project',
     description: 'Reimagine your digital presence through a coordinated creative and strategic approach.',
   },
-  { title: 'Launch', description: 'Establish a strong foundation for a new business, organization or idea.' },
-  { title: 'Care', description: 'Keep your digital presence current, consistent and supported.' },
+  {
+    title: 'Launch',
+    kind: 'Project',
+    description: 'Establish a strong foundation for a new business, organization or idea.',
+  },
+  { title: 'Care', kind: 'Ongoing', description: 'Keep your digital presence current, consistent and supported.' },
 ];
 
 // The four commitments (D55), each with the partners' explanation.
@@ -148,8 +160,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       />
     </div>
     <div class="container home-hero__copy">
-      <Eyebrow>Creative strategy partners · San Francisco Bay Area</Eyebrow>
       <Wordmark link={false} size="xl" />
+      <Eyebrow>Creative strategy partners · San Francisco Bay Area</Eyebrow>
       <h1 id="home-title" class="home-hero__title">Designing your <em class="serif">Digital Presence.</em></h1>
       <p class="lede">
         We integrate strategy, design and technology to shape how you are discovered, understood and experienced online.
@@ -165,7 +177,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <DeepField />
     <div class="container home-deep__inner">
       <div class="home-presence">
-        <h2 id="presence-heading" class="home-presence__title">Your reputation deserves a presence to match.</h2>
+        <h2 id="presence-heading" class="home-presence__title">Your reputation deserves a presence to <em class="serif">match.</em></h2>
         <div class="home-presence__copy">
           <p>The way people experience your organization often begins long before they walk through your doors.</p>
           <p>
@@ -176,41 +188,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <p class="home-presence__last">We help bring those pieces together.</p>
         </div>
       </div>
-      <StageLine stages={stages} label="Discover, understand, trust, engage, act" />
+      <StageRipple stages={stages} label="Discover, understand, trust, engage, act" />
     </div>
   </section>
 
-  <!-- 3. The free assessment, and what a refresh can change: an invented
-       bakery before and after, in three places people meet it -->
-  <section id="assessment" class="section home-demo" aria-labelledby="assessment-heading">
-    <div class="container home-demo__inner">
-      <div class="home-demo__head">
-        <h2 id="assessment-heading">See what's <em class="serif">possible.</em></h2>
-        <div class="home-demo__copy">
-          <p class="lede">
-            Request a complimentary preliminary assessment of your digital presence. We'll share our observations,
-            identify opportunities and recommend where to begin.
-          </p>
-          <p>No commitment. Just a clearer picture.</p>
-          <TextLink href={href('/assessment')} forward>How the free assessment works</TextLink>
-        </div>
-      </div>
-      <TransformationDemo id="home-demo" />
-    </div>
-  </section>
-
-  <!-- 4. Capabilities: six areas, one presence -->
+  <!-- 3. Capabilities: six areas, one presence -->
   <Capabilities
     id="services"
     heading="The complete picture."
+    serif="complete"
     intro="An effective digital presence is more than a well-designed website. It's the relationship between every place your audience encounters you."
     items={capabilities}
   />
 
-  <!-- 5. Approach and ways to work -->
+  <!-- 4. Approach -->
   <section id="approach" class="section home-approach" aria-labelledby="approach-heading">
     <div class="container home-approach__inner">
-      <h2 id="approach-heading">A more considered approach.</h2>
+      <h2 id="approach-heading">A more <em class="serif">considered</em> approach.</h2>
       <ol class="steps" role="list">
         {
           approach.map((step, i) => (
@@ -239,16 +233,49 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- Ways to work: a typographic index -->
+  <!-- 5. The free assessment, and what a refresh can change: an invented
+       bakery before and after, in three places people meet it -->
+  <section id="assessment" class="section home-demo" aria-labelledby="assessment-heading">
+    <div class="container home-demo__inner">
+      <div class="home-demo__head">
+        <h2 id="assessment-heading">See what's <em class="serif">possible.</em></h2>
+        <div class="home-demo__copy">
+          <p class="lede">
+            Request a complimentary preliminary assessment of your digital presence. We'll share our observations,
+            identify opportunities and recommend where to begin.
+          </p>
+          <p>No commitment. Just a clearer picture.</p>
+          <TextLink href={href('/assessment')} forward>How the free assessment works</TextLink>
+        </div>
+      </div>
+      <TransformationDemo id="home-demo" />
+    </div>
+  </section>
+
+  <!-- 6. Ways to work: five packages -->
   <section id="engagements" class="home-engagements" aria-labelledby="engagements-heading">
     <div class="container home-engagements__grid">
-      <h2 id="engagements-heading">Wherever you are, we can help you move forward.</h2>
-      <ul class="ways" role="list">
+      <h2 id="engagements-heading">Wherever you are, we can help you move <em class="serif">forward.</em></h2>
+      <ul class="packages" role="list">
         {
-          engagements.map((way) => (
-            <li class="way">
-              <h3 class="way__title">{way.title}</h3>
-              <p class="way__desc">{way.description}</p>
+          engagements.map((way, i) => (
+            <li class:list={['package', { 'package--lead': i === 0 }]}>
+              <p class="package__meta">
+                <span aria-hidden="true">{pad(i + 1)}</span>
+                <span>{way.kind}</span>
+              </p>
+              <h3 class="package__title">{way.title}</h3>
+              <p class="package__desc">{way.description}</p>
+              {i === 0 && (
+                <>
+                  <p class="package__note">It begins with a free preliminary assessment.</p>
+                  <div class="package__action">
+                    <Button href={href('/assessment')} variant="on-deep">
+                      Request a free assessment
+                    </Button>
+                  </div>
+                </>
+              )}
             </li>
           ))
         }
@@ -256,12 +283,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- 6. Commitments: a quiet centred stack, signed with the hallmark -->
+  <!-- 7. Commitments: a quiet centred stack, signed with the hallmark -->
   <section id="ownership" class="section section--alt home-ownership" aria-labelledby="ownership-heading">
     <div class="container home-ownership__grid">
       <div class="home-ownership__head">
         <Hallmark size={120} />
-        <h2 id="ownership-heading">Built for you. Owned by you.</h2>
+        <h2 id="ownership-heading">Built for you. <em class="serif">Owned</em> by you.</h2>
       </div>
       <ul class="commitments" role="list">
         {
@@ -276,7 +303,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- 7. Closing invitation, resolving into the footer -->
+  <!-- 8. Closing invitation, resolving into the footer -->
   <CTABand
     id="audiences"
     heading="Good work deserves to be seen."
@@ -334,14 +361,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .home-hero__copy > * {
     max-width: 34rem;
   }
-  /* The name leads at display size; the tagline sits under it as a subtitle */
+  /* The name leads in capitals, then the descriptor, then the tagline as a
+     lowercase subtitle (D74). The tagline's words stay as D66 set them; only
+     the case is styled. */
   .home-hero__copy :global(.wordmark) {
-    margin-block: var(--space-2) var(--space-1);
+    max-width: none;
+  }
+  .home-hero__copy :global(.eyebrow) {
+    margin-top: calc(-1 * var(--space-2));
   }
   .home-hero__title {
+    margin-top: var(--space-4);
     font-size: var(--size-heading-1);
     line-height: 1.15;
     letter-spacing: -0.015em;
+    text-transform: lowercase;
   }
   .home-hero__copy .lede {
     max-width: 30rem;
@@ -371,6 +405,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   /* 2. Deep band: meets the hero and the next section at straight edges */
+  /* The serif accent on the deep ground, as on every deep band */
+  .home-deep .serif {
+    color: var(--mist);
+  }
   .home-deep {
     position: relative;
     isolation: isolate;
@@ -527,40 +565,90 @@ const pad = (n: number) => String(n).padStart(2, '0');
       padding-block-end: var(--space-9);
     }
   }
-  /* Ways to work: the names set large at full width, the descriptions small
-     beside them, closely ruled like an index */
+  /* Ways to work as packages (D76): the assessment set apart on the deep
+     ground as the place to start, the other four as cards beside it */
   .home-engagements__grid {
     display: grid;
     gap: var(--space-6);
   }
-  .ways {
+  .packages {
     display: grid;
-    border-top: var(--stroke-strong) solid var(--ink);
-  }
-  .way {
-    display: grid;
-    gap: var(--space-2);
-    padding-block: var(--space-4) var(--space-5);
-    border-bottom: var(--stroke-hairline) solid var(--rule);
-    max-width: none;
-  }
-  .way__title {
-    font-size: var(--size-display-xl);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-  .way__desc {
-    color: var(--ink-soft);
-    font-size: var(--size-body-s);
-    max-width: 24rem;
+    gap: var(--space-4);
   }
   @media (min-width: 760px) {
-    .way {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
-      gap: var(--space-6);
-      align-items: end;
+    .packages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .package--lead {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1040px) {
+    .packages {
+      grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
+    }
+    .package--lead {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+  }
+  .package {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: none;
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    background: var(--surface-raised);
+    border: var(--stroke-hairline) solid var(--rule);
+    border-top: var(--stroke-strong) solid var(--ink);
+    border-radius: var(--radius-s);
+  }
+  .package__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .package__title {
+    margin-top: var(--space-4);
+    font-size: var(--size-heading-1);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .package__desc {
+    color: var(--ink-soft);
+    font-size: var(--size-body-s);
+  }
+  .package--lead {
+    padding: var(--space-6);
+    background: var(--surface-deep);
+    border-color: var(--surface-deep);
+    color: var(--on-deep);
+  }
+  .package--lead .package__meta {
+    color: var(--sand);
+  }
+  .package--lead .package__title {
+    font-size: var(--size-display-l);
+    color: var(--on-deep);
+  }
+  .package--lead .package__desc {
+    color: var(--on-deep-soft);
+    font-size: var(--size-body);
+    max-width: 30rem;
+  }
+  .package__note {
+    color: var(--on-deep);
+    font-size: var(--size-body-s);
+  }
+  .package__action {
+    margin-top: auto;
+    padding-top: var(--space-5);
   }
 
   /* 6. Commitments */

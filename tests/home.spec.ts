@@ -131,16 +131,55 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('the serif accent sets only the closing words of four headlines (D65)', async ({ page }) => {
+test('every page heading sets one word in the serif accent, without changing its text (D76)', async ({ page }) => {
+  for (const path of ['/', '/about', '/assessment', '/contact', '/request-received', '/404']) {
+    await page.goto(path);
+    for (const heading of await page.locator('main :is(h1, h2)').all()) {
+      await expect(heading.locator('.serif'), `${path}: ${await heading.textContent()}`).toHaveCount(1);
+    }
+  }
   await page.goto('/');
-  await expect(page.locator('h1 .serif')).toHaveText('Digital Presence.');
-  await expect(page.locator('#assessment-heading .serif')).toHaveText('possible.');
-  await expect(page.locator('#audiences-heading .serif')).toHaveText('seen.');
+  await expect(page.locator('#approach-heading')).toHaveText('A more considered approach.');
+  await expect(page.locator('#approach-heading .serif')).toHaveText('considered');
+  await expect(page.locator('#services-heading .serif')).toHaveText('complete');
   await expect(page.locator('#audiences-heading')).toHaveText('Good work deserves to be seen.');
-  await expect(page.locator('.serif')).toHaveCount(3);
+  // On the deep bands the accent is Sea Glass, not the Petrol used on light grounds
+  const color = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el).color);
+  const light = await color('#approach-heading .serif');
+  for (const sel of ['#presence-heading .serif', '#audiences-heading .serif']) {
+    expect(await color(sel), sel).not.toBe(light);
+  }
   await page.goto('/about');
-  await expect(page.locator('#name-heading .serif')).toHaveText('our name.');
   await expect(page.locator('#name-heading')).toHaveText('The idea behind our name.');
+});
+
+test('the five stages are an ordered list drawn as ripples (D76)', async ({ page }) => {
+  await page.goto('/');
+  const stages = page.locator('#presence').getByRole('list', { name: 'Discover, understand, trust, engage, act' });
+  await expect(stages.locator('.ripple__title')).toHaveText(['Discover', 'Understand', 'Trust', 'Engage', 'Act']);
+  await expect(stages.locator('.ripple__index').first()).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('the ways to work are five packages, led by the assessment (D76)', async ({ page }) => {
+  await page.goto('/');
+  const packages = page.locator('#engagements').getByRole('listitem');
+  await expect(packages.getByRole('heading', { level: 3 })).toHaveText([
+    'Assessment',
+    'Refresh',
+    'Transformation',
+    'Launch',
+    'Care',
+  ]);
+  await expect(packages.locator('.package__meta')).toHaveText([
+    /Where to start/,
+    /Project/,
+    /Project/,
+    /Project/,
+    /Ongoing/,
+  ]);
+  const lead = packages.first();
+  await expect(lead.getByRole('link', { name: 'Request a free assessment' })).toBeVisible();
+  await expect(page.locator('#engagements').getByText(/\$/)).toHaveCount(0);
 });
 
 test('the hero artwork is decorative and loads first (D65)', async ({ page }) => {

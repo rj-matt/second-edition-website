@@ -39,10 +39,11 @@ const principles = [
   <Hero
     eyebrow="About Second Edition"
     title="A presence that reflects who you are."
+    serif="reflects"
     lede="There's often a difference between experiencing an organization firsthand and encountering it online. The quality of its work, the people behind it and the care that goes into what it does aren't always apparent through a screen. Second Edition exists to close that distance."
   />
 
-  <Section id="name" heading="The idea behind our name." serif="our name." tone="deep" split>
+  <Section id="name" heading="The idea behind our name." serif="name." tone="deep" split>
     <div class="prose">
       <p>
         A second edition isn't necessarily a different story. It's an opportunity to revisit, refine and present that
@@ -55,7 +56,7 @@ const principles = [
     </div>
   </Section>
 
-  <Section id="disciplines" heading="Different disciplines. One direction." split>
+  <Section id="disciplines" heading="Different disciplines. One direction." serif="One" split>
     <div class="prose">
       <p>We bring creative strategy and technical expertise together through a shared approach to digital presence.</p>
       <p>
@@ -66,7 +67,7 @@ const principles = [
     </div>
   </Section>
 
-  <Section id="principles" heading="How we approach our work." tone="alt">
+  <Section id="principles" heading="How we approach our work." serif="approach" tone="alt">
     <ul class="principles" role="list">
       {
         principles.map((item) => (
@@ -79,7 +80,7 @@ const principles = [
     </ul>
   </Section>
 
-  <Section id="partnership" heading="A collaborative partnership." split>
+  <Section id="partnership" heading="A collaborative partnership." serif="collaborative" split>
     <div class="partnership">
       <Hallmark size={96} />
       <div class="prose">
@@ -92,7 +93,7 @@ const principles = [
     </div>
   </Section>
 
-  <Section id="location" heading="Based in the Bay Area." tone="alt" split>
+  <Section id="location" heading="Based in the Bay Area." serif="Bay Area." tone="alt" split>
     <div class="prose">
       <p>
         Second Edition is a creative strategy partnership based in the San Francisco Bay Area, working remotely and
@@ -103,6 +104,7 @@ const principles = [
 
   <CTABand
     heading="Start with a conversation."
+    serif="conversation."
     text="Request a complimentary preliminary assessment of your digital presence. No commitment. Just a clearer picture."
     actionLabel="Request a free assessment"
     actionHref={href('/assessment')}

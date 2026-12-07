@@ -4,12 +4,13 @@
 // a deep band that runs straight into the footer, so set `joinFooter` on the
 // page's BaseLayout. `from` is the ground of the section above. Pass extra
 // paragraphs in the default slot, or a single `text`. `serif` names the
-// closing words of the heading to set in the serif accent (D65).
+// word in the heading to set in the serif accent (D65, D76).
 // The band is signed with the mark, set large and cropped by the right edge
 // (D67): the mark cast in glass on the band's own Deep Pacific ground
 // (Phase 9, D72). Decorative.
 import { Image } from 'astro:assets';
 import Button from './Button.astro';
+import Accented from './Accented.astro';
 import OrganicBoundary from './art/OrganicBoundary.astro';
 import closingMark from '../assets/pacific/closing-monogram.webp';
 
@@ -23,7 +24,6 @@ interface Props {
   serif?: string;
 }
 const { id = 'closing', heading, text, actionLabel, actionHref, from = 'surface', serif } = Astro.props;
-const [lead, tail] = serif && heading.endsWith(serif) ? [heading.slice(0, -serif.length), serif] : [heading, undefined];
 const headingId = `${id}-heading`;
 const hasCopy = Boolean(text) || Astro.slots.has('default');
 ---
@@ -41,7 +41,7 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
     />
   </div>
   <div class="container cta-band__inner">
-    <h2 id={headingId}>{lead}{tail && <em class="serif">{tail}</em>}</h2>
+    <h2 id={headingId}><Accented text={heading} serif={serif} /></h2>
     {
       hasCopy && (
         <div class="cta-band__copy">
@@ -122,7 +122,8 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
       letter-spacing: -0.03em;
       max-width: 14ch;
     }
-    .cta-band .serif {
+    /* Rendered by Accented, so it has no scoped attribute */
+    .cta-band :global(.serif) {
       color: var(--mist);
     }
     .cta-band__copy {

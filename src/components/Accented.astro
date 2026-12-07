@@ -1,0 +1,13 @@
+---
+// Heading text with one word (or a short name) set in the serif accent
+// (D65, D76): every heading carries one, wherever it falls in the line.
+// `serif` must appear in `text`; if it doesn't, the text renders plain.
+interface Props {
+  text: string;
+  serif?: string;
+}
+const { text, serif } = Astro.props;
+const at = serif ? text.indexOf(serif) : -1;
+---
+
+{at < 0 || !serif ? text : <>{text.slice(0, at)}<em class="serif">{serif}</em>{text.slice(at + serif.length)}</>}
