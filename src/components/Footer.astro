@@ -4,7 +4,9 @@
 // and one fine Sandstone curve, the organic boundary device in miniature.
 // Also the no-JavaScript target of the header's Menu link, so it carries the
 // full navigation. `joined` is for pages that end in a dark band: the footer
-// drops its top light so the two read as one field, crossed by the curve.
+// drops its top light so the two read as one field, and its curve becomes a
+// straight Sandstone hairline, since the band above already carries the
+// page's one organic boundary (D69).
 import { site, href, type NavItem } from '../site';
 import Wordmark from './Wordmark.astro';
 
@@ -17,12 +19,16 @@ const { items = site.footerNav, legal = site.legal, joined = false } = Astro.pro
 ---
 
 <footer class:list={['site-footer', { 'site-footer--joined': joined }]} id="site-footer">
-  <svg class="site-footer__curve" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M-20 74 C 300 68, 720 36, 1220 4" />
-  </svg>
+  {
+    !joined && (
+      <svg class="site-footer__curve" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M-20 74 C 300 68, 720 36, 1220 4" />
+      </svg>
+    )
+  }
   <div class="container site-footer__grid">
     <div class="site-footer__about">
-      <Wordmark size="l" />
+      <Wordmark size="l" tone="dark" />
       <p>{site.descriptor}. {site.area}</p>
     </div>
     <nav aria-label="Footer" id="footer-nav">
@@ -96,6 +102,15 @@ const { items = site.footerNav, legal = site.legal, joined = false } = Astro.pro
     .site-footer__grid {
       display: grid;
       gap: var(--space-7);
+    }
+    .site-footer--joined {
+      padding-block-start: 0;
+    }
+    /* The hairline spans the content width, inside the container's gutters */
+    .site-footer--joined .site-footer__grid {
+      padding-block-start: var(--space-7);
+      background: linear-gradient(color-mix(in oklab, var(--sand) 45%, transparent), color-mix(in oklab, var(--sand) 45%, transparent))
+        var(--gutter) 0 / calc(100% - 2 * var(--gutter)) var(--stroke-hairline) no-repeat;
     }
     @media (min-width: 760px) {
       .site-footer__grid {

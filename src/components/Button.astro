@@ -1,6 +1,8 @@
 ---
 // Button (design system: Actions). Renders a link when `href` is set,
 // otherwise a <button>. Variants: primary (default), on-deep (on dark bands), secondary.
+// Square-cornered and architectural (D68): a firm block with a 2px radius.
+// Forward links (primary and on-deep with an href) end in an arrow.
 import type { HTMLAttributes } from 'astro/types';
 
 type Variant = 'primary' | 'on-deep' | 'secondary';
@@ -13,12 +15,18 @@ type Props = {
 
 const { variant = 'primary', href, type = 'button', class: className, ...rest } = Astro.props;
 const classes = ['btn', `btn--${variant}`, className];
+const forward = Boolean(href) && variant !== 'secondary';
 ---
 
 {
   href ? (
     <a class:list={classes} href={href} {...rest}>
       <slot />
+      {forward && (
+        <span class="btn__arrow" aria-hidden="true">
+          →
+        </span>
+      )}
     </a>
   ) : (
     <button class:list={classes} type={type} {...rest}>
@@ -33,11 +41,11 @@ const classes = ['btn', `btn--${variant}`, className];
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-2);
-      min-height: var(--target-min);
+      gap: var(--space-4);
+      min-height: calc(var(--target-min) + var(--space-2));
       padding: var(--space-2) var(--space-5);
       border: var(--stroke-strong) solid transparent;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-s);
       font-family: var(--font-body);
       font-size: var(--size-button);
       font-weight: 600;
@@ -48,6 +56,19 @@ const classes = ['btn', `btn--${variant}`, className];
       transition:
         background-color var(--duration-quick) ease-out,
         color var(--duration-quick) ease-out;
+    }
+    .btn__arrow {
+      display: inline-block;
+      font-weight: 400;
+      transition: transform var(--duration-quick) ease-out;
+    }
+    .btn:hover .btn__arrow {
+      transform: translateX(3px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn:hover .btn__arrow {
+        transform: none;
+      }
     }
     .btn--primary {
       background: var(--surface-deep);

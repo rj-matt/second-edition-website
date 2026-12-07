@@ -1,8 +1,11 @@
 ---
-// Home (Stillwater Phase 4, D61-D63). One composition from the hero artwork
-// to the footer: hero, the five stages in a deep band, the test window, the
-// capabilities convergence, approach and ways to work, the hallmark
-// commitments, and a closing invitation that flows into the footer.
+// Home (Stillwater Phase 4, D61-D63; Phase 7, D67-D69). One composition from
+// the hero artwork to the footer, each section with one dominant idea at its
+// own scale: the hero, a full-width statement over the five stages, the test
+// window, the capabilities, the approach, a typographic index of the ways to
+// work, the commitments as a quiet centred stack, and a closing invitation
+// signed with the mark. Bands meet at straight edges; the only organic
+// boundary leads into the closing band (D69).
 // Copy is the partners' approved copy (Page Drafts doc, Dec 5) with the
 // Stillwater brief's headline (D51), test-window heading and commitments (D55).
 // Selected work stays hidden until written permission is on file (D53).
@@ -15,7 +18,6 @@ import Capabilities from '../components/Capabilities.astro';
 import DeepField from '../components/art/DeepField.astro';
 import { Image } from 'astro:assets';
 import heroArt from '../assets/pacific/hero.webp';
-import OrganicBoundary from '../components/art/OrganicBoundary.astro';
 import StageLine from '../components/art/StageLine.astro';
 import TestWindow from '../components/art/TestWindow.astro';
 import Hallmark from '../components/art/Hallmark.astro';
@@ -110,13 +112,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- 2. Presence: the five stages on one axis, in a deep band -->
-  <OrganicBoundary from="surface" to="surface-deep" />
+  <!-- 2. Presence: one statement at full width over the five stages -->
   <section id="presence" class="home-deep" aria-labelledby="presence-heading">
     <DeepField />
     <div class="container home-deep__inner">
       <div class="home-presence">
-        <h2 id="presence-heading">Your reputation deserves a presence to match.</h2>
+        <h2 id="presence-heading" class="home-presence__title">Your reputation deserves a presence to match.</h2>
         <div class="home-presence__copy">
           <p>The way people experience your organization often begins long before they walk through your doors.</p>
           <p>
@@ -130,7 +131,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <StageLine stages={stages} label="Discover, understand, trust, engage, act" />
     </div>
   </section>
-  <OrganicBoundary from="surface-deep" to="surface" flip />
 
   <!-- 3. The free assessment, through the test window -->
   <section id="assessment" class="section home-window" aria-labelledby="assessment-heading">
@@ -176,6 +176,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
+  <!-- Ways to work: a typographic index -->
   <section id="engagements" class="home-engagements" aria-labelledby="engagements-heading">
     <div class="container home-engagements__grid">
       <h2 id="engagements-heading">Wherever you are, we can help you move forward.</h2>
@@ -192,11 +193,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- 6. Commitments, signed with the hallmark -->
+  <!-- 6. Commitments: a quiet centred stack, signed with the hallmark -->
   <section id="ownership" class="section section--alt home-ownership" aria-labelledby="ownership-heading">
     <div class="container home-ownership__grid">
       <div class="home-ownership__head">
-        <Hallmark size={112} />
+        <Hallmark size={120} />
         <h2 id="ownership-heading">Built for you. Owned by you.</h2>
       </div>
       <ul class="commitments" role="list">
@@ -303,28 +304,36 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
   }
 
-  /* 2. Deep band */
+  /* 2. Deep band: meets the hero and the next section at straight edges */
   .home-deep {
     position: relative;
     isolation: isolate;
     background: var(--surface-deep);
     color: var(--on-deep);
-    padding-block: var(--space-6) var(--space-8);
+    padding-block: var(--space-9);
+  }
+  @media (min-width: 960px) {
+    .home-deep {
+      padding-block: var(--space-10) var(--space-9);
+    }
   }
   .home-deep h2 {
     color: var(--on-deep);
   }
   .home-deep__inner {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-9);
   }
   .home-presence {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
   }
-  .home-presence h2 {
-    font-size: var(--size-display-l);
-    max-width: 18ch;
+  .home-presence__title {
+    font-size: var(--size-display-2xl);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+    max-width: 15ch;
   }
   .home-presence__copy {
     display: grid;
@@ -334,14 +343,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .home-presence__last {
     color: var(--on-deep);
   }
+  /* From 960px the copy steps in under the statement, in the right half */
   @media (min-width: 960px) {
     .home-presence {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: var(--space-8);
-      align-items: start;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-5);
+    }
+    .home-presence__title {
+      grid-column: 1 / span 11;
     }
     .home-presence__copy {
-      padding-top: var(--space-2);
+      grid-column: 7 / -1;
+      max-width: 34rem;
     }
   }
 
@@ -371,10 +384,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     display: grid;
     gap: var(--space-7);
   }
-  .home-approach h2,
-  .home-engagements h2 {
+  .home-approach h2 {
     font-size: var(--size-display-l);
     max-width: 20ch;
+  }
+  .home-engagements h2 {
+    font-size: var(--size-heading-1);
+    font-weight: 500;
+    max-width: 24ch;
   }
   .steps {
     display: grid;
@@ -420,70 +437,76 @@ const pad = (n: number) => String(n).padStart(2, '0');
       padding-block-end: var(--space-9);
     }
   }
+  /* Ways to work: the names set large at full width, the descriptions small
+     beside them, closely ruled like an index */
   .home-engagements__grid {
     display: grid;
     gap: var(--space-6);
   }
   .ways {
     display: grid;
-    border-top: var(--stroke-hairline) solid var(--rule);
+    border-top: var(--stroke-strong) solid var(--ink);
   }
   .way {
     display: grid;
-    gap: var(--space-1);
-    padding-block: var(--space-4);
+    gap: var(--space-2);
+    padding-block: var(--space-4) var(--space-5);
     border-bottom: var(--stroke-hairline) solid var(--rule);
     max-width: none;
   }
   .way__title {
-    font-size: var(--size-heading-3);
-    font-weight: 600;
+    font-size: var(--size-display-xl);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
   .way__desc {
     color: var(--ink-soft);
+    font-size: var(--size-body-s);
+    max-width: 24rem;
   }
   @media (min-width: 760px) {
     .way {
-      grid-template-columns: 12rem minmax(0, 1fr);
-      gap: var(--space-5);
-      align-items: baseline;
-    }
-  }
-  @media (min-width: 960px) {
-    .home-engagements__grid {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: var(--space-8);
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+      gap: var(--space-6);
+      align-items: end;
     }
   }
 
   /* 6. Commitments */
+  /* 6. Commitments: one narrow centred column, the four promises stacked
+     under the hallmark and separated by short rules */
   .home-ownership__grid {
     display: grid;
     gap: var(--space-7);
+    justify-items: center;
+    text-align: center;
   }
   .home-ownership__head {
     display: grid;
     gap: var(--space-5);
-    justify-items: start;
-    align-content: start;
+    justify-items: center;
   }
   .home-ownership__head h2 {
     font-size: var(--size-display-l);
-    max-width: 12ch;
+    max-width: 14ch;
   }
   .commitments {
     display: grid;
+    gap: var(--space-6);
+    max-width: 36rem;
   }
   .commitment {
     display: grid;
     gap: var(--space-2);
-    padding-block: var(--space-5);
-    border-bottom: var(--stroke-hairline) solid var(--rule);
+    justify-items: center;
     max-width: none;
   }
-  .commitment:first-child {
-    padding-top: 0;
+  .commitment + .commitment::before {
+    content: '';
+    width: var(--space-6);
+    margin-bottom: var(--space-4);
+    border-top: var(--stroke-hairline) solid var(--sand);
   }
   .commitment__title {
     font-size: var(--size-heading-1);
@@ -492,15 +515,5 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .commitment__desc {
     color: var(--ink-soft);
-  }
-  @media (min-width: 960px) {
-    .home-ownership__grid {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: var(--space-8);
-    }
-    .home-ownership__head {
-      position: sticky;
-      top: var(--space-6);
-    }
   }
 </style>

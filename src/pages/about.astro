@@ -6,7 +6,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import CTABand from '../components/CTABand.astro';
-import OrganicBoundary from '../components/art/OrganicBoundary.astro';
 import Hallmark from '../components/art/Hallmark.astro';
 import { href } from '../site';
 
@@ -43,7 +42,6 @@ const principles = [
     lede="There's often a difference between experiencing an organization firsthand and encountering it online. The quality of its work, the people behind it and the care that goes into what it does aren't always apparent through a screen. Second Edition exists to close that distance."
   />
 
-  <OrganicBoundary from="surface" to="surface-deep" />
   <Section id="name" heading="The idea behind our name." serif="our name." tone="deep" split>
     <div class="prose">
       <p>
@@ -56,7 +54,6 @@ const principles = [
       </p>
     </div>
   </Section>
-  <OrganicBoundary from="surface-deep" to="surface" flip />
 
   <Section id="disciplines" heading="Different disciplines. One direction." split>
     <div class="prose">

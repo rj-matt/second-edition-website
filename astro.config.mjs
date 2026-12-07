@@ -22,9 +22,8 @@ export default defineConfig({
   // Fonts are downloaded from Google Fonts at build time and served from our
   // own domain, so visitors never make a request to Google (D33). The DM
   // family carries the site (D65): DM Sans for headings and text, DM Serif
-  // Display italic for the few serif words, DM Mono for labels. Instrument
-  // Sans stays only for the "second edition" wordmark, which is a logo asset
-  // and doesn't change without the partners' approval.
+  // Display italic for the few serif words and the "edition" half of the
+  // wordmark (D67), DM Mono for labels.
   fonts: [
     {
       provider: fontProviders.google(),
@@ -52,15 +51,6 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Instrument Sans',
-      cssVariable: '--font-wordmark',
-      weights: [500],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
     },
   ],
 });

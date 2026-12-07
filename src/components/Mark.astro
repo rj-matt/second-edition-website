@@ -1,29 +1,55 @@
 ---
-// The working E-in-S mark (D21). A raster mask of the prototype, recolored with
-// currentColor, until the SVG redraw arrives (D25).
+// The Second Edition mark (D67). `size` is its height in pixels; the mark is
+// slightly taller than wide.
+// - `tone="ink"` (default): a mask cut from the supplied ink file, recolored
+//   with currentColor, so it follows the text around it.
+// - `tone="color"`: the supplied gradient file, for light grounds only.
+// Both are interim rasters until the SVG redraw arrives (D25).
+import { Image } from 'astro:assets';
 import { href } from '../site';
+import gradientMark from '../assets/pacific/mark-gradient.webp';
 
 interface Props {
   size?: number;
+  tone?: 'ink' | 'color';
   label?: string;
 }
-const { size = 32, label } = Astro.props;
+const { size = 32, tone = 'ink', label } = Astro.props;
+const width = Math.round(size * (gradientMark.width / gradientMark.height));
 ---
 
-<span
-  class="mark"
-  style={`--mark-size: ${size}px; --mark-url: url('${href('/brand/se-mark-prototype.png')}')`}
-  role={label ? 'img' : undefined}
-  aria-label={label}
-  aria-hidden={label ? undefined : 'true'}></span>
+{
+  tone === 'color' ? (
+    <Image
+      class="mark mark--color"
+      src={gradientMark}
+      height={size}
+      width={width}
+      densities={[1, 2]}
+      alt={label ?? ''}
+      loading="eager"
+      decoding="async"
+    />
+  ) : (
+    <span
+      class="mark mark--ink"
+      style={`--mark-size: ${size}px; --mark-url: url('${href('/brand/se-mark.png')}')`}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : 'true'}
+    />
+  )
+}
 
 <style>
   @layer components {
     .mark {
       display: inline-block;
       flex: none;
-      width: var(--mark-size);
+    }
+    .mark--ink {
       height: var(--mark-size);
+      aspect-ratio: 176 / 256;
       background-color: currentColor;
       -webkit-mask: var(--mark-url) center / contain no-repeat;
       mask: var(--mark-url) center / contain no-repeat;
