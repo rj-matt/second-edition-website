@@ -42,7 +42,7 @@ Six palette colors: Deep Pacific `#1d343d`, Petrol `#355c65`, Tidal `#648c91`, S
 | `annotation` | DM Mono | 12px / 1.4, 0.04em tracking | 400 |
 | serif accent | DM Serif Display italic | Inherits the heading's size | 400 |
 
-**The serif accent** (`.serif`, or the `serif` prop on `Section` and `CTABand`) sets the last word or two of a headline in DM Serif Display italic, in `accent` on light grounds and `mist` on deep bands. It's used four times: "edition." (Home hero), "possible." (Home, the test window), "seen." (Home closing) and "our name." (About). Never a whole heading, body text or buttons. The wordmark keeps Instrument Sans (D65).
+**The serif accent** (`.serif`, or the `serif` prop on `Section` and `CTABand`) sets the last word or two of a headline in DM Serif Display italic, in `accent` on light grounds and `mist` on deep bands. It's used four times: "Digital Presence." (Home hero, D66), "possible." (Home, the test window), "seen." (Home closing) and "our name." (About). Never a whole heading, body text or buttons. The wordmark keeps Instrument Sans (D65).
 
 ## Scales
 
