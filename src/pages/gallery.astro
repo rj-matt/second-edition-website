@@ -11,6 +11,7 @@ import Disclosure from '../components/Disclosure.astro';
 import Mark from '../components/Mark.astro';
 import HeroPlanes from '../components/art/HeroPlanes.astro';
 import OrganicBoundary from '../components/art/OrganicBoundary.astro';
+import Wordmark from '../components/Wordmark.astro';
 import StageLine from '../components/art/StageLine.astro';
 import TestWindow from '../components/art/TestWindow.astro';
 import Convergence from '../components/art/Convergence.astro';
@@ -147,14 +148,19 @@ const colors = [
 
   <section class="section" aria-labelledby="mark-h">
     <div class="container stack">
-      <h2 id="mark-h">Working mark</h2>
+      <h2 id="mark-h">Mark and wordmark</h2>
       <div class="row mark-row">
         <Mark size={16} label="Second Edition mark, 16 pixels" />
         <Mark size={32} label="Second Edition mark, 32 pixels" />
         <Mark size={64} label="Second Edition mark, 64 pixels" />
+        <Mark size={64} tone="color" label="Second Edition mark, gradient version" />
         <span class="mark-on-deep"><Mark size={64} label="Second Edition mark on a dark band" /></span>
       </div>
-      <p class="text-s muted">Provisional raster mark. Replaced by the SVG redraw before launch.</p>
+      <div class="row mark-row">
+        <Wordmark link={false} />
+        <Wordmark link={false} size="l" />
+      </div>
+      <p class="text-s muted">Cut from the supplied files (D67). Interim rasters until the SVG redraw (D25).</p>
     </div>
   </section>
 

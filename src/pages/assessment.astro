@@ -6,7 +6,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import OrganicBoundary from '../components/art/OrganicBoundary.astro';
 import StageLine from '../components/art/StageLine.astro';
 import TestWindow from '../components/art/TestWindow.astro';
 import Disclosure from '../components/Disclosure.astro';
@@ -44,11 +43,9 @@ const organizationTypes = [
     <TestWindow id="assessment-window" slot="art" eager />
   </Hero>
 
-  <OrganicBoundary from="surface" to="surface-deep" />
   <Section id="areas" heading="What we look at." tone="deep">
     <StageLine stages={areas} label="Discover, understand, trust, engage, act" />
   </Section>
-  <OrganicBoundary from="surface-deep" to="surface" flip />
 
   <Section id="receive" heading="What you'll receive." split>
     <div class="receive">

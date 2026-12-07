@@ -2,23 +2,16 @@
 // Deep field (Pacific Stillwater, D65): the generated oceanic artwork behind a
 // dark band. The images were prepared so the softer Sea Glass text keeps
 // 4.8:1 or more anywhere on them, and their top and bottom fade into
-// --surface-deep, so they meet the organic boundaries and the footer without
-// a seam whatever the crop. Place it first inside a band that sets
+// --surface-deep, so they meet the neighbouring bands without a seam whatever
+// the crop. (The closing band carries the mark instead, D67.) Place it first inside a band that sets
 // `position: relative` and `isolation: isolate`.
 // Decorative: hidden from assistive technology.
 import { Image } from 'astro:assets';
 import band from '../../assets/pacific/deep-band.webp';
-import closing from '../../assets/pacific/closing.webp';
-
-interface Props {
-  /** `band` for deep sections, `closing` for the band that runs into the footer. */
-  variant?: 'band' | 'closing';
-}
-const { variant = 'band' } = Astro.props;
-const src = variant === 'closing' ? closing : band;
+const src = band;
 ---
 
-<div class:list={['deep-field', `deep-field--${variant}`]} aria-hidden="true">
+<div class="deep-field" aria-hidden="true">
   <Image src={src} alt="" widths={[960, src.width]} sizes="100vw" quality={92} loading="lazy" decoding="async" />
 </div>
 
@@ -47,12 +40,6 @@ const src = variant === 'closing' ? closing : band;
         transparent 72%,
         var(--surface-deep) 100%
       );
-    }
-    .deep-field--closing img {
-      object-position: right top;
-    }
-    .deep-field--closing::after {
-      background: linear-gradient(to bottom, var(--surface-deep) 0, transparent 26%, transparent 50%, var(--surface-deep) 100%);
     }
   }
 </style>

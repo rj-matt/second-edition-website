@@ -5,9 +5,13 @@
 // page's BaseLayout. `from` is the ground of the section above. Pass extra
 // paragraphs in the default slot, or a single `text`. `serif` names the
 // closing words of the heading to set in the serif accent (D65).
+// The band is signed with the mark, set large and cropped by the right edge
+// (D67). It's the supplied gradient file for now; the commissioned artistic
+// interpretation replaces it in Phase 9. Decorative.
+import { Image } from 'astro:assets';
 import Button from './Button.astro';
 import OrganicBoundary from './art/OrganicBoundary.astro';
-import DeepField from './art/DeepField.astro';
+import closingMark from '../assets/pacific/mark-gradient.webp';
 
 interface Props {
   id?: string;
@@ -26,7 +30,16 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
 
 <OrganicBoundary from={from} to="surface-deep" />
 <section id={id} class="cta-band" aria-labelledby={headingId}>
-  <DeepField variant="closing" />
+  <div class="cta-band__mark" aria-hidden="true">
+    <Image
+      src={closingMark}
+      alt=""
+      widths={[480, 960, 1440]}
+      sizes="(min-width: 960px) 46vw, 84vw"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
   <div class="container cta-band__inner">
     <h2 id={headingId}>{lead}{tail && <em class="serif">{tail}</em>}</h2>
     {
@@ -46,9 +59,49 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
     .cta-band {
       position: relative;
       isolation: isolate;
+      overflow: hidden;
       background: var(--surface-deep);
       color: var(--on-deep);
       padding-block: var(--space-6) var(--space-8);
+    }
+    /* The mark: large, low in contrast and cropped by the right edge. The
+       layer covers the band and fades out towards its foot, so the mark
+       never meets the footer at a hard edge. On phones it sits below the
+       copy, so text never runs across it. */
+    .cta-band__mark {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--space-8), #000 45%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 var(--space-8), #000 45%, transparent 100%);
+    }
+    .cta-band__mark img {
+      position: absolute;
+      right: -20vw;
+      bottom: -24vw;
+      width: 70vw;
+      height: auto;
+      opacity: 0.42;
+    }
+    /* Below 960px the band grows at its foot to hold the mark: its visible
+       part (about 78vw tall) always starts below the button. */
+    @media (max-width: 959px) {
+      .cta-band {
+        padding-block-end: 82vw;
+      }
+      .cta-band__mark {
+        -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+      }
+    }
+    @media (min-width: 960px) {
+      .cta-band__mark img {
+        right: -6vw;
+        top: calc(-1 * var(--space-10));
+        bottom: auto;
+        width: min(44vw, 720px);
+      }
     }
     .cta-band__inner {
       display: grid;

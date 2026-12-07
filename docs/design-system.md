@@ -29,6 +29,7 @@ Six palette colors: Deep Pacific `#1d343d`, Petrol `#355c65`, Tidal `#648c91`, S
 
 | Style | Family | Size / line height | Weight |
 | --- | --- | --- | --- |
+| `display-2xl` | DM Sans | 88px / 1.0 (44px on phones); one statement per page at most (Phase 7) | 400 |
 | `display-xl` | DM Sans | 64px / 1.0 (40px on phones) | 500 |
 | `display-l` | DM Sans | 44px / 1.05 (34px on phones) | 500 |
 | `heading-1` | DM Sans | 32px / 1.15 (26px on phones) | 500 |
@@ -41,13 +42,14 @@ Six palette colors: Deep Pacific `#1d343d`, Petrol `#355c65`, Tidal `#648c91`, S
 | `label` | DM Mono | 12px / 1.4, uppercase, 0.08em tracking | 500 |
 | `annotation` | DM Mono | 12px / 1.4, 0.04em tracking | 400 |
 | serif accent | DM Serif Display italic | Inherits the heading's size | 400 |
+| wordmark | DM Sans + DM Serif Display italic | 22px (28px in the footer); "edition" at 1.06em | 400 |
 
-**The serif accent** (`.serif`, or the `serif` prop on `Section` and `CTABand`) sets the last word or two of a headline in DM Serif Display italic, in `accent` on light grounds and `mist` on deep bands. It's used four times: "Digital Presence." (Home hero, D66), "possible." (Home, the test window), "seen." (Home closing) and "our name." (About). Never a whole heading, body text or buttons. The wordmark keeps Instrument Sans (D65).
+**The serif accent** (`.serif`, or the `serif` prop on `Section` and `CTABand`) sets the last word or two of a headline in DM Serif Display italic, in `accent` on light grounds and `mist` on deep bands. It's used four times: "Digital Presence." (Home hero, D66), "possible." (Home, the test window), "seen." (Home closing) and "our name." (About). Never a whole heading, body text or buttons. The wordmark's "edition" is set in the same face, but it's part of the logo, not an accent (D67).
 
 ## Scales
 
 - **Spacing:** `space-1` 4px · `space-2` 8 · `space-3` 12 · `space-4` 16 · `space-5` 24 · `space-6` 32 · `space-7` 48 · `space-8` 64 · `space-9` 96 · `space-10` 128.
-- **Radius:** `radius-0` 0 (default) · `radius-s` 2px (inputs) · `radius-pill` 999px (buttons only).
+- **Radius:** `radius-0` 0 (default) · `radius-s` 2px (inputs, buttons and header controls). There is no pill radius: controls are square-cornered and architectural (D68).
 - **Stroke:** `stroke-hairline` 1px · `stroke-strong` 1.5px · `stroke-focus` 2px.
 - **Layout:** `content-max` 1200px · `measure` 68ch · `measure-lede` 60ch · `target-min` 44px. Breakpoints are 640, 960 and 1200px.
 
@@ -64,25 +66,27 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 | Component | Device | Use |
 | --- | --- | --- |
 | `HeroPlanes` | Layered perspectives | The drawn version of the hero planes, kept for the gallery; Home now uses the generated hero image (D65) |
-| `OrganicBoundary` | Organic boundaries | Sweeping curve between two bands, with an optional Sandstone line |
+| `OrganicBoundary` | Organic boundaries | Sweeping curve with an optional Sandstone line. Once per page at most, into the closing band (D69) |
 | `StageLine` | Alignment | Stages on one shared axis: horizontal from 760px, vertical below; an ordered list underneath |
 | `TestWindow` | Test window | The assessment: a clear aperture drawn in SVG over the generated field image, with a tidy listing inside |
-| `DeepField` | Oceanic depth | The generated field behind deep bands (`band`) and the closing band (`closing`) |
+| `DeepField` | Oceanic depth | The generated field behind deep bands |
 | `Convergence` | Convergence | Six capabilities on one organic ring joined to a shared centre; pair it with a text list |
-| `Hallmark` | Hallmark | The monogram in Sandstone inside a fine ring, beside the commitments |
+| `Hallmark` | Hallmark | The mark in Sandstone inside a single hairline ring, beside the commitments (D67) |
 
 ## Homepage composition (Stillwater Phase 4, D61–D63)
 
-- **Rhythm:** porcelain hero → deep band → porcelain → alternate band → porcelain → alternate band → deep closing. Organic boundaries join each change to or from a deep band, and the closing band runs straight into the footer (`joinFooter` on `BaseLayout`), crossed by the footer's Sandstone curve.
+- **Rhythm:** porcelain hero → deep band → porcelain → alternate band → porcelain → alternate band → deep closing. Bands meet at straight edges; the only organic boundary leads into the closing band (D69), which runs straight into the footer (`joinFooter` on `BaseLayout`). A joined footer marks the seam with a straight Sandstone hairline at content width; a footer on its own keeps its Sandstone curve.
+- **One dominant idea per section, each at its own scale (Phase 7):** the hero artwork; the presence statement at `size-display-2xl` over the stage line; the test window; the capabilities drawing; the four steps; the ways to work as a large-type index (names at display-xl, descriptions small beside them); the commitments as a narrow centred stack under the hallmark; and the closing band signed with the mark.
 - **Hero:** copy on the left over porcelain; the artwork fills the right 64% and fades in from the top, so it never sits behind the header links. Below 960px the artwork moves under the copy: beside it at tablet widths, the planes ran behind the end of the lede (Phase 6).
 - **Capabilities:** `Capabilities.astro` pairs the text list with the convergence drawing. With JavaScript, each title becomes a toggle button (`aria-pressed`); selecting one, or pointing at it, brings its spoke and node forward while the others recede. Labels keep full contrast. Without JavaScript it's a plain list of headings.
 - **One action per composition:** the hero and the closing each have one button; the test window section has one text link.
+- **Buttons (D68):** a firm block with 2px corners, 52px tall. Forward links (primary and on-deep) end in → , which moves 3px on hover unless reduced motion is on. Secondary buttons, such as "Return to home", have no arrow.
 
 ## Page building blocks (Stillwater Phase 5, D64)
 
 - **`Hero`:** eyebrow, the page's h1 at display size, a lede and at most one action. Artwork goes in the `art` slot, beside the copy from 960px and below it on phones (the Assessment page uses the test window).
-- **`Section`:** `tone` sets the ground (`default`, `alt` or `deep`); put an `OrganicBoundary` above and below a deep band. `split` puts the heading in a narrower left column from 960px. Section headings are display-l.
-- **`CTABand`:** the closing invitation. It brings its own boundary (`from` names the ground above) and runs into the footer, so the page sets `joinFooter`. Home, About and the gallery end with one; pages that end in a form don't.
+- **`Section`:** `tone` sets the ground (`default`, `alt` or `deep`); a deep band meets its neighbours at straight edges (D69). `split` puts the heading in a narrower left column from 960px. Section headings are display-l.
+- **`CTABand`:** the closing invitation. It brings the page's one boundary (`from` names the ground above), carries the mark large and cropped by the right edge (below the copy on phones, so text never crosses it), and runs into the footer, so the page sets `joinFooter`. Home, About and the gallery end with one; pages that end in a form don't.
 - **`StageLine`** also carries short ordered sequences on light grounds, such as the three next steps on the confirmation page.
 - **404:** the full shell, so a broken link still leads everywhere.
 
@@ -98,7 +102,7 @@ Generated from the prompts in the Pacific review and kept in `src/assets/pacific
 | `hero.webp` | Home hero, right side; below the copy on phones | Flat areas matched to Porcelain; fades in at the top, the copy side and the bottom |
 | `window.webp` | Behind the test window aperture | Flat area matched to Porcelain |
 | `deep-band.webp` | Deep bands (Home presence, Assessment areas, About name story) | Softened, and the glow toned down so Sea Glass text keeps 4.8:1 anywhere |
-| `closing.webp` | The closing band | As above; fades into the footer |
+| `mark-gradient.webp` | The header lockup and the closing band | The supplied gradient mark, trimmed. Interim until the vector redraw and the commissioned closing artwork (D67) |
 | `public/share.jpg` | Link previews (once `site` is set) | Headline and wordmark composited onto the share artwork, 2400 × 1260 |
 
 ## Accessibility checks (Phase 6)

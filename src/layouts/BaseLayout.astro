@@ -47,12 +47,11 @@ const shareImage = Astro.site ? new URL(href('/share.jpg'), Astro.site).href : u
     {shareImage && <meta property="og:image:height" content="1260" />}
     {shareImage && <meta property="og:image:alt" content="Second Edition: Designing your Digital Presence." />}
     {shareImage && <meta name="twitter:card" content="summary_large_image" />}
-    <!-- Provisional favicon from the working mark; full icon set in M4. -->
+    <!-- Interim favicon cut from the supplied ink mark (D67); full icon set in M4. -->
     <link rel="icon" type="image/png" href={href('/favicon.png')} />
     <Font cssVariable="--font-sans" preload={[{ weight: 400, style: 'normal' }]} />
     <Font cssVariable="--font-serif" />
     <Font cssVariable="--font-mono" />
-    <Font cssVariable="--font-wordmark" />
   </head>
   <body>
     {chrome && <SkipLink />}

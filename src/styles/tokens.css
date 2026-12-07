@@ -2,8 +2,9 @@
  * Second Edition design tokens, version 3: Pacific Stillwater (D65, light
  * theme only). Mirrors docs/design-system.md. Change a value here and there
  * together; scripts/check-contrast.mjs verifies every text pairing in CI.
- * Font families (--font-display, --font-body, --font-serif, --font-mono,
- * --font-wordmark) are defined by Astro's font setup in astro.config.mjs.
+ * Font families (--font-sans, --font-serif, --font-mono) are defined by
+ * Astro's font setup in astro.config.mjs; --font-display and --font-body map
+ * to them below.
  */
 @layer tokens {
   :root {
@@ -56,8 +57,7 @@
 
     /* Radius */
     --radius-0: 0;
-    --radius-s: 2px;
-    --radius-pill: 999px;
+    --radius-s: 2px; /* buttons and controls (D68); there is no pill radius */
 
     /* Stroke */
     --stroke-hairline: 1px;
@@ -72,6 +72,7 @@
 
     /* Type scale. Display sizes are fluid between the phone and desktop
        values in the design system (for example, display-xl runs 40px to 64px). */
+    --size-display-2xl: clamp(2.75rem, 1.5rem + 5.2vw, 5.5rem); /* one statement per page at most (D69) */
     --size-display-xl: clamp(2.5rem, 1.6rem + 3.75vw, 4rem);
     --size-display-l: clamp(2.125rem, 1.75rem + 1.6vw, 2.75rem);
     --size-heading-1: clamp(1.625rem, 1.4rem + 0.95vw, 2rem);

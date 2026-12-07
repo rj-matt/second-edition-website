@@ -1,7 +1,9 @@
 ---
 // Organic boundary (Stillwater device): a sweeping curve where one band meets
-// the next, with an optional fine Sandstone line along it. Place it between
-// two sections; `from` is the color above, `to` the color below.
+// the next, with an optional fine Sandstone line along it. Used once per page
+// at most, where the page turns into its closing band (D69); every other band
+// meets its neighbours at a straight edge. `from` is the color above, `to`
+// the color below.
 // Decorative: hidden from assistive technology.
 type Ground = 'surface' | 'surface-alt' | 'surface-deep';
 interface Props {

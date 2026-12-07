@@ -12,12 +12,12 @@ Guiding principle: clarity through refinement. It's architectural modernism with
 
 ## The mark
 
-The working mark is the founders' prototype E-in-S: a fluid, single-color form that also reads as a flame or a fingerprint. It's provisional.
+The mark is the partners' updated E-in-S (D67): two ribbons folding into one another, with tapered, blade-like ends. It comes as a gradient version (Deep Pacific through Tidal to Sea Glass), a flat ink version and black.
 
-- **Before launch:** a vector redraw with consistent stroke ends, wider and evenly spaced gaps, and a simplified version for 16px.
-- **Lockup:** the mark with an understated lowercase wordmark, "second edition", in Instrument Sans (D50). It stays in Instrument Sans after the move to the DM family until the partners decide on the wordmark explorations (D65).
-- **Colors:** `ink` on light grounds; `on-deep` or `sand` on dark bands. A two-tone version (Deep Pacific and Petrol) is planned with the vector redraw.
-- **Later:** full brand refinement is Stage 2 work.
+- **Lockup:** the mark beside "second *edition*": "second" in DM Sans, "edition" in DM Serif Display italic. On light grounds "edition" is Tidal in print and large uses, and Petrol on screen at small sizes (Tidal is only 3.2:1 on Porcelain; Petrol is 6.4:1); the mark is the gradient version; on dark bands the mark is flat Porcelain and "edition" is Sea Glass. The site sets the wordmark as live text, so it stays sharp at every size. Horizontal and stacked lockups exist as supplied files.
+- **Where the mark appears:** the header and footer lockups, the favicon (ink), the hallmark (Sandstone, inside a single hairline ring) and the closing band, where it's set large, low in contrast and cropped by the right edge.
+- **Still to come:** the supplied files are raster. A vector redraw, with a simplified version for 16–32px, is still needed (D25), and a commissioned artistic interpretation of the mark will replace the cropped closing mark.
+- **Retired:** the founders' prototype mark and the Instrument Sans wordmark (D67).
 
 ## Palette
 
@@ -31,9 +31,9 @@ Pacific Stillwater (D65): Porcelain leads (about 45–50%), Deep Pacific carries
 - **DM Sans:** headings (medium to semibold), body text, buttons and navigation (D65).
 - **DM Serif Display italic:** the serif accent, the last word or two of four headlines only.
 - **DM Mono:** labels and annotations only.
-- **Instrument Sans:** the wordmark only.
+- **The wordmark** uses the same two families: "second" in DM Sans 400, "edition" in DM Serif Display italic (D67).
 
-All four have open licenses (SIL OFL 1.1), are self-hosted, and are free to use in client templates.
+All three have open licenses (SIL OFL 1.1), are self-hosted, and are free to use in client templates.
 
 ## Voice
 

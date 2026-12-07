@@ -1,21 +1,32 @@
 ---
-// Brand lockup (D50, D56): the working E-in-S mark beside an understated
-// lowercase wordmark in Instrument Sans, kept as
-// a logo asset when the site moved to DM Sans (D65). Links home unless `link={false}`.
+// Brand lockup (D67): the mark beside the mixed wordmark, "second" in DM Sans
+// and "edition" in DM Serif Display italic, set as live text to match the
+// supplied lockups. On light grounds the mark is the gradient file and
+// "edition" is Petrol: the supplied lockup uses Tidal, but at header sizes
+// Tidal is only 3.2:1 on Porcelain, and Petrol keeps the two tones at 6.4:1.
+// On deep grounds (`tone="dark"`) the mark follows the text color and
+// "edition" is Sea Glass. Links home unless `link={false}`.
 import Mark from './Mark.astro';
 import { href } from '../site';
 
 interface Props {
   link?: boolean;
   size?: 'm' | 'l';
+  tone?: 'light' | 'dark';
 }
-const { link = true, size = 'm' } = Astro.props;
+const { link = true, size = 'm', tone = 'light' } = Astro.props;
 const Tag = link ? 'a' : 'span';
+const markSize = size === 'l' ? 40 : 31;
 ---
 
-<Tag class:list={['wordmark', `wordmark--${size}`]} href={link ? href('/') : undefined} aria-label={link ? 'Second Edition, home' : undefined}>
-  <Mark size={size === 'l' ? 40 : 30} />
-  <span class="wordmark__text" aria-hidden={link ? 'true' : undefined}>second edition</span>
+<Tag
+  class:list={['wordmark', `wordmark--${size}`, `wordmark--${tone}`]}
+  href={link ? href('/') : undefined}
+  aria-label={link ? 'Second Edition, home' : undefined}>
+  <Mark size={markSize} tone={tone === 'light' ? 'color' : 'ink'} />
+  <span class="wordmark__text" aria-hidden={link ? 'true' : undefined}
+    >second <em class="wordmark__serif">edition</em></span
+  >
 </Tag>
 
 <style>
@@ -23,20 +34,32 @@ const Tag = link ? 'a' : 'span';
     .wordmark {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-3);
+      gap: 0.45em;
       min-height: var(--target-min);
       color: inherit;
       text-decoration: none;
+      font-size: 1.375rem;
+    }
+    .wordmark--l {
+      font-size: 1.75rem;
     }
     .wordmark__text {
-      font-family: var(--font-wordmark);
-      font-weight: 500;
-      font-size: 1.3125rem;
-      letter-spacing: -0.015em;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      letter-spacing: -0.02em;
       line-height: 1;
+      white-space: nowrap;
     }
-    .wordmark--l .wordmark__text {
-      font-size: 1.75rem;
+    .wordmark__serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.06em;
+      letter-spacing: 0;
+      color: var(--accent);
+    }
+    .wordmark--dark .wordmark__serif {
+      color: var(--mist);
     }
   }
 </style>
