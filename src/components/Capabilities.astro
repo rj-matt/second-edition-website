@@ -1,11 +1,12 @@
 ---
 // Capabilities (Stillwater Phase 4, D62; Phase 9, D72): the six capability
-// areas as a list beside the glass sculpture, one ribbon per capability. The
-// list carries the words; the sculpture is decorative. With JavaScript, each
-// title becomes a toggle button: selecting one (or pointing at it) brings its
-// ribbon forward while the others recede, showing it as one part of a single
-// presence. Without JavaScript it's a plain list beside the whole sculpture.
-import Sculpture from './art/Sculpture.astro';
+// areas as a compact list beside the capabilities art. At rest the art is one
+// glass form of six ribbons; each capability also has its own glass object.
+// The list carries the words; the art is decorative. With JavaScript, each
+// title becomes a toggle button: selecting one (or pointing at it) shows its
+// object in place of the whole form. Without JavaScript it's a plain list
+// beside the whole form.
+import CapabilityArt from './art/CapabilityArt.astro';
 
 interface Capability {
   title: string;
@@ -28,7 +29,7 @@ const headingId = `${id}-heading`;
       <p class="lede">{intro}</p>
     </div>
     <div class="capabilities__art">
-      <Sculpture id={`${id}-sculpture`} order={items.map((item) => item.title)} />
+      <CapabilityArt id={`${id}-art`} order={items.map((item) => item.title)} />
     </div>
     <ul class="capabilities__list" role="list">
       {
@@ -47,7 +48,7 @@ const headingId = `${id}-heading`;
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-capabilities]').forEach((section) => {
-    const art = section.querySelector<HTMLElement>('.sculpture');
+    const art = section.querySelector<HTMLElement>('.cap-art');
     const items = [...section.querySelectorAll<HTMLElement>('[data-cap-item]')];
     if (!art || items.length === 0) return;
     let selected: string | null = null;
@@ -100,32 +101,37 @@ const headingId = `${id}-heading`;
       width: min(100%, 520px);
       justify-self: center;
     }
+    /* Compact, so all six fit on one screen */
     .capabilities__list {
       grid-area: list;
       display: grid;
+      column-gap: var(--space-6);
       border-top: var(--stroke-hairline) solid var(--rule);
+    }
+    @media (min-width: 600px) and (max-width: 959px) {
+      .capabilities__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     @media (min-width: 960px) {
       .capabilities__grid {
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
         grid-template-areas: 'head art' 'list art';
         grid-template-rows: auto 1fr;
         column-gap: var(--space-8);
-        row-gap: var(--space-6);
+        row-gap: var(--space-5);
         align-items: start;
       }
       .capabilities__art {
         width: 100%;
-        position: sticky;
-        top: var(--space-6);
-        align-self: start;
+        align-self: center;
       }
     }
     .cap {
       position: relative;
       display: grid;
       gap: var(--space-1);
-      padding-block: var(--space-3) var(--space-4);
+      padding-block: var(--space-2) var(--space-3);
       padding-inline-start: var(--space-5);
       border-bottom: var(--stroke-hairline) solid var(--rule);
       max-width: none;
@@ -135,7 +141,7 @@ const headingId = `${id}-heading`;
       content: '';
       position: absolute;
       left: 0;
-      top: calc(var(--space-3) + 0.55em);
+      top: calc(var(--space-2) + 0.6em);
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -173,6 +179,7 @@ const headingId = `${id}-heading`;
       text-decoration-color: var(--accent);
     }
     .cap__desc {
+      font-size: var(--size-body-s);
       color: var(--ink-soft);
     }
   }

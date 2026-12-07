@@ -1,0 +1,81 @@
+---
+// Capabilities art (Stillwater Phase 9, D72). At rest: one glass form of six
+// ribbons, the whole presence. Each capability also has its own glass object
+// in the same frame (a seal for Identity, a phone for Experience, a lens for
+// Media, a map pin for Visibility, a stepped plinth for Infrastructure, linked
+// rings for Systems). The list's script sets `data-active` on the frame and
+// `is-active` on one object, which crossfades in over the whole form.
+// Decorative: the capability list beside it carries the words. `order` gives
+// the capability titles in the list's order, so each object's `data-cap`
+// matches its list item.
+import { Image } from 'astro:assets';
+import whole from '../../assets/pacific/cap-whole.webp';
+import identity from '../../assets/pacific/cap-identity.webp';
+import experience from '../../assets/pacific/cap-experience.webp';
+import media from '../../assets/pacific/cap-media.webp';
+import visibility from '../../assets/pacific/cap-visibility.webp';
+import infrastructure from '../../assets/pacific/cap-infrastructure.webp';
+import systems from '../../assets/pacific/cap-systems.webp';
+
+interface Props {
+  id?: string;
+  order?: string[];
+}
+const { id, order = ['Identity', 'Experience', 'Media', 'Visibility', 'Infrastructure', 'Systems'] } = Astro.props;
+
+const objects = [
+  { title: 'Identity', src: identity },
+  { title: 'Experience', src: experience },
+  { title: 'Media', src: media },
+  { title: 'Visibility', src: visibility },
+  { title: 'Infrastructure', src: infrastructure },
+  { title: 'Systems', src: systems },
+];
+// All seven share one 1280 × 896 frame. The art column is at most about 600px.
+const widths = [640, 1280];
+const sizes = '(min-width: 960px) 600px, (min-width: 600px) 520px, 92vw';
+---
+
+<div id={id} class="cap-art" aria-hidden="true">
+  <Image class="cap-art__img cap-art__whole" src={whole} alt="" {widths} {sizes} loading="lazy" decoding="async" />
+  {
+    objects.map((object) => (
+      <Image
+        class="cap-art__img cap-art__object"
+        data-cap={String(order.indexOf(object.title))}
+        src={object.src}
+        alt=""
+        {widths}
+        {sizes}
+        loading="lazy"
+        decoding="async"
+      />
+    ))
+  }
+</div>
+
+<style>
+  @layer components {
+    .cap-art {
+      position: relative;
+      aspect-ratio: 10 / 7;
+    }
+    .cap-art__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity calc(var(--duration-quick) * 2.5) var(--ease-out);
+    }
+    .cap-art__object {
+      opacity: 0;
+    }
+    /* One capability selected: its object replaces the whole form */
+    .cap-art[data-active] .cap-art__whole {
+      opacity: 0;
+    }
+    .cap-art[data-active] .cap-art__object.is-active {
+      opacity: 1;
+    }
+  }
+</style>

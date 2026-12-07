@@ -20,7 +20,7 @@ test('test window waits off screen, then reveals once in view', async ({ page })
 
 test('decorative artwork is hidden from assistive technology', async ({ page }) => {
   await page.goto('/gallery');
-  for (const selector of ['.hero-planes', '.test-window', '.sculpture', '.boundary']) {
+  for (const selector of ['.hero-planes', '.test-window', '.cap-art', '.boundary']) {
     const first = page.locator(selector).first();
     await expect(first).toHaveAttribute('aria-hidden', 'true');
   }
