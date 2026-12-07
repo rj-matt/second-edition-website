@@ -1,22 +1,37 @@
 ---
-// Closing call to action (design system: Content blocks). At most one per page.
+// Closing invitation (design system: Content blocks; Stillwater Phase 4-5,
+// D63-D64). At most one per page, and always last: an organic boundary opens
+// a deep band that runs straight into the footer, so set `joinFooter` on the
+// page's BaseLayout. `from` is the ground of the section above. Pass extra
+// paragraphs in the default slot, or a single `text`.
 import Button from './Button.astro';
+import OrganicBoundary from './art/OrganicBoundary.astro';
 
 interface Props {
+  id?: string;
   heading: string;
-  text: string;
+  text?: string;
   actionLabel: string;
   actionHref: string;
+  from?: 'surface' | 'surface-alt';
 }
-const { heading, text, actionLabel, actionHref } = Astro.props;
+const { id = 'closing', heading, text, actionLabel, actionHref, from = 'surface' } = Astro.props;
+const headingId = `${id}-heading`;
+const hasCopy = Boolean(text) || Astro.slots.has('default');
 ---
 
-<section class="cta-band" aria-label={heading}>
+<OrganicBoundary from={from} to="surface-deep" />
+<section id={id} class="cta-band" aria-labelledby={headingId}>
   <div class="container cta-band__inner">
-    <div class="cta-band__copy">
-      <h2>{heading}</h2>
-      <p>{text}</p>
-    </div>
+    <h2 id={headingId}>{heading}</h2>
+    {
+      hasCopy && (
+        <div class="cta-band__copy">
+          {text && <p>{text}</p>}
+          <slot />
+        </div>
+      )
+    }
     <Button variant="on-deep" href={actionHref}>{actionLabel}</Button>
   </div>
 </section>
@@ -26,26 +41,34 @@ const { heading, text, actionLabel, actionHref } = Astro.props;
     .cta-band {
       background: var(--surface-deep);
       color: var(--on-deep);
-      padding-block: var(--space-8);
+      padding-block: var(--space-6) var(--space-8);
     }
     .cta-band__inner {
       display: grid;
       gap: var(--space-5);
-      align-items: end;
+      justify-items: start;
     }
     @media (min-width: 960px) {
       .cta-band__inner {
-        grid-template-columns: minmax(0, 1fr) auto;
+        padding-inline-start: calc(100% / 12);
       }
-    }
-    .cta-band__copy {
-      display: grid;
-      gap: var(--space-2);
     }
     .cta-band h2 {
       color: var(--on-deep);
-      font-size: var(--size-heading-2);
-      font-weight: 600;
+      font-size: var(--size-display-xl);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      max-width: 14ch;
+    }
+    .cta-band__copy {
+      display: grid;
+      gap: var(--space-4);
+      max-width: 38rem;
+      font-size: var(--size-body-l);
+      color: var(--on-deep-soft);
+    }
+    .cta-band :global(.btn) {
+      margin-top: var(--space-3);
     }
   }
 </style>

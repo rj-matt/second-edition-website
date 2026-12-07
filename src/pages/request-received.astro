@@ -1,10 +1,11 @@
 ---
 // Request received. Copy from the Page Drafts doc (Dec 5). On the demo no
-// request was actually sent (D43), so a note says so.
+// request was actually sent (D43), so a note says so. Stillwater layout
+// (Phase 5, D64): the three next steps sit on the stage line.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Eyebrow from '../components/Eyebrow.astro';
-import ReportList from '../components/ReportList.astro';
+import Hero from '../components/Hero.astro';
 import Button from '../components/Button.astro';
+import StageLine from '../components/art/StageLine.astro';
 import { site, href } from '../site';
 
 const steps = [
@@ -25,13 +26,14 @@ const steps = [
   title="Request received"
   description="Your request for a free preliminary assessment has been received."
   noindex>
-  <section class="section">
-    <div class="container stack" style="--stack-gap: var(--space-6)">
-      <div class="stack" style="--stack-gap: var(--space-3)">
-        <Eyebrow>Request received</Eyebrow>
-        <h1>Thank you for reaching out.</h1>
-        <p class="lede">We're looking forward to learning more about your organization.</p>
-      </div>
+  <Hero
+    eyebrow="Request received"
+    title="Thank you for reaching out."
+    lede="We're looking forward to learning more about your organization."
+  />
+
+  <section class="section section--alt next" aria-labelledby="next-heading">
+    <div class="container next__inner">
       {
         !site.formsLive && (
           <p class="notice">
@@ -40,10 +42,8 @@ const steps = [
           </p>
         )
       }
-      <div class="stack" style="--stack-gap: var(--space-4)">
-        <h2>What happens next</h2>
-        <ReportList items={steps} ordered />
-      </div>
+      <h2 id="next-heading">What happens next</h2>
+      <StageLine stages={steps} tone="light" label="What happens next" />
       <p class="muted">We've also sent a copy of your request to your email address for your records.</p>
       <div>
         <Button variant="secondary" href={href('/')}>Return to home</Button>
@@ -53,9 +53,16 @@ const steps = [
 </BaseLayout>
 
 <style>
+  .next__inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .next h2 {
+    font-size: var(--size-display-l);
+  }
   .notice {
     padding: var(--space-3) var(--space-4);
-    background: var(--surface-alt);
+    background: var(--surface);
     border-left: var(--stroke-focus) solid var(--accent-text);
     font-size: var(--size-body-s);
   }

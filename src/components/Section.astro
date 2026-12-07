@@ -1,23 +1,38 @@
 ---
 // Page section with a heading and optional intro, wrapping its content in the
-// container. `alt` uses the surface-alt band.
+// container (Stillwater Phase 5, D64).
+// - `tone`: the porcelain ground (default), the alternate band, or a deep band.
+//   Put an OrganicBoundary above and below a deep band.
+// - `split`: from 960px the heading sits in a narrower left column and the
+//   content in the right, the editorial layout used across the site.
 interface Props {
   id?: string;
   heading: string;
   intro?: string;
-  alt?: boolean;
+  tone?: 'default' | 'alt' | 'deep';
+  split?: boolean;
 }
-const { id, heading, intro, alt = false } = Astro.props;
+const { id, heading, intro, tone = 'default', split = false } = Astro.props;
 const headingId = id ? `${id}-heading` : undefined;
+const hasContent = Astro.slots.has('default');
 ---
 
-<section id={id} class:list={['section', { 'section--alt': alt }]} aria-labelledby={headingId}>
+<section
+  id={id}
+  class:list={['section', { 'section--alt': tone === 'alt', 'section--deep': tone === 'deep', 'section--split': split }]}
+  aria-labelledby={headingId}>
   <div class="container section__inner">
     <div class="section__head">
       <h2 id={headingId}>{heading}</h2>
       {intro && <p class="lede">{intro}</p>}
     </div>
-    <slot />
+    {
+      hasContent && (
+        <div class="section__body">
+          <slot />
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -31,6 +46,32 @@ const headingId = id ? `${id}-heading` : undefined;
       display: grid;
       gap: var(--space-3);
       max-width: 48rem;
+    }
+    .section__head h2 {
+      font-size: var(--size-display-l);
+      max-width: 20ch;
+    }
+    @media (min-width: 960px) {
+      .section--split .section__inner {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        column-gap: var(--space-8);
+        align-items: start;
+      }
+    }
+    .section--deep {
+      background: var(--surface-deep);
+      color: var(--on-deep);
+      padding-block: var(--space-6) var(--space-8);
+    }
+    .section--deep h2 {
+      color: var(--on-deep);
+    }
+    .section--deep .lede,
+    .section--deep .section__body {
+      color: var(--on-deep-soft);
+    }
+    .section--deep :global(:focus-visible) {
+      outline-color: var(--focus-on-deep);
     }
   }
 </style>

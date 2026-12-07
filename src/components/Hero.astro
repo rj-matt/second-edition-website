@@ -1,6 +1,8 @@
 ---
-// Hero (design system: Content blocks). Eyebrow, the page's one h1, a lede,
-// and up to two actions.
+// Page hero (design system: Content blocks; Stillwater Phase 5, D64). An
+// eyebrow, the page's one h1, a lede and at most one action, on the porcelain
+// ground. Pass artwork in the `art` slot to set it beside the copy from
+// 960px, and below the copy on phones. The homepage has its own hero.
 import Eyebrow from './Eyebrow.astro';
 import Button from './Button.astro';
 
@@ -13,26 +15,29 @@ interface Props {
   title: string;
   lede: string;
   primary?: Action;
-  secondary?: Action;
-  large?: boolean;
 }
-const { eyebrow, title, lede, primary, secondary, large = false } = Astro.props;
+const { eyebrow, title, lede, primary } = Astro.props;
+const hasArt = Astro.slots.has('art');
 ---
 
-<section class="hero">
+<section class:list={['hero', { 'hero--art': hasArt }]}>
   <div class="container hero__inner">
-    <Eyebrow>{eyebrow}</Eyebrow>
-    <h1 class:list={{ 'hero__title--large': large }}>{title}</h1>
-    <p class="lede">{lede}</p>
+    <div class="hero__copy">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h1 class="hero__title">{title}</h1>
+      <p class="lede">{lede}</p>
+      {
+        primary && (
+          <div class="hero__action">
+            <Button href={primary.href}>{primary.label}</Button>
+          </div>
+        )
+      }
+    </div>
     {
-      (primary || secondary) && (
-        <div class="hero__actions">
-          {primary && <Button href={primary.href}>{primary.label}</Button>}
-          {secondary && (
-            <Button variant="secondary" href={secondary.href}>
-              {secondary.label}
-            </Button>
-          )}
+      hasArt && (
+        <div class="hero__art">
+          <slot name="art" />
         </div>
       )
     }
@@ -42,29 +47,40 @@ const { eyebrow, title, lede, primary, secondary, large = false } = Astro.props;
 <style>
   @layer components {
     .hero {
-      padding-block: var(--space-8) var(--space-7);
+      padding-block: var(--space-7) var(--space-8);
     }
     @media (min-width: 960px) {
       .hero {
-        padding-block: var(--space-10) var(--space-9);
+        padding-block: var(--space-9) var(--space-9);
       }
     }
     .hero__inner {
       display: grid;
+      gap: var(--space-7);
+      align-items: center;
+    }
+    .hero__copy {
+      display: grid;
       gap: var(--space-4);
       justify-items: start;
     }
-    .hero__title--large {
+    .hero__title {
       font-size: var(--size-display-xl);
       line-height: 1;
       letter-spacing: -0.03em;
-      max-width: 16ch;
+      max-width: 14ch;
     }
-    .hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
+    .hero__copy .lede {
+      max-width: 36rem;
+    }
+    .hero__action {
       margin-top: var(--space-3);
+    }
+    @media (min-width: 960px) {
+      .hero--art .hero__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: var(--space-8);
+      }
     }
   }
 </style>

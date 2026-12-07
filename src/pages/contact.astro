@@ -1,6 +1,6 @@
 ---
 // Contact. Copy from the partners' edited Page Drafts doc (Dec 5). The email
-// address appears once Zoho Mail is set up.
+// address appears once Zoho Mail is set up. Stillwater layout (Phase 5, D64).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import TextLink from '../components/TextLink.astro';
@@ -49,9 +49,14 @@ import { site, href } from '../site';
     display: grid;
     gap: var(--space-7);
   }
+  .contact-grid h2 {
+    font-size: var(--size-display-l);
+  }
   @media (min-width: 960px) {
     .contact-grid {
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      column-gap: var(--space-8);
+      align-items: start;
     }
   }
 </style>

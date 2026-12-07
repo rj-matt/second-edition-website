@@ -1,11 +1,14 @@
 ---
 // Free preliminary assessment. Copy from the Page Drafts doc (Dec 5). The
 // five areas are the assessment method (D14). The sample link waits for the
-// church's written permission (D41).
+// church's written permission (D41). Stillwater layout (Phase 5, D64): the
+// test window in the hero and the five areas on the stage line, as on Home.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import ReportList from '../components/ReportList.astro';
+import OrganicBoundary from '../components/art/OrganicBoundary.astro';
+import StageLine from '../components/art/StageLine.astro';
+import TestWindow from '../components/art/TestWindow.astro';
 import Disclosure from '../components/Disclosure.astro';
 import DemoForm from '../components/form/DemoForm.astro';
 import Field from '../components/form/Field.astro';
@@ -37,15 +40,18 @@ const organizationTypes = [
     eyebrow="Free preliminary assessment"
     title="See your presence the way others do."
     lede="A complimentary review of how people find, understand and reach your organization online, with clear observations and a recommended place to begin."
-    primary={{ label: 'Request an assessment', href: '#request' }}
-  />
+    primary={{ label: 'Request an assessment', href: '#request' }}>
+    <TestWindow id="assessment-window" slot="art" />
+  </Hero>
 
-  <Section id="areas" heading="What we look at." alt>
-    <ReportList items={areas} ordered />
+  <OrganicBoundary from="surface" to="surface-deep" />
+  <Section id="areas" heading="What we look at." tone="deep">
+    <StageLine stages={areas} label="Discover, understand, trust, engage, act" />
   </Section>
+  <OrganicBoundary from="surface-deep" to="surface" flip />
 
-  <Section id="receive" heading="What you'll receive.">
-    <div class="two-col">
+  <Section id="receive" heading="What you'll receive." split>
+    <div class="receive">
       <div class="stack" style="--stack-gap: var(--space-4)">
         <p>A concise written summary, usually one to two pages:</p>
         <ul class="ticks">
@@ -71,10 +77,10 @@ const organizationTypes = [
     id="deeper"
     heading="Going deeper."
     intro="Our comprehensive assessment adds depth across your entire presence, a prioritized roadmap and a presentation of the findings. We'll quote it after your preliminary summary."
-    alt
+    tone="alt"
   />
 
-  <Section id="questions" heading="Questions.">
+  <Section id="questions" heading="Questions." split>
     <div>
       <Disclosure summary="Why is it complimentary?">
         <p>It's how we find the right projects, and it should be useful whether or not we work together.</p>
@@ -98,7 +104,8 @@ const organizationTypes = [
     id="request"
     heading="Request your free assessment."
     intro="Tell us about your organization. This should take about five minutes."
-    alt>
+    tone="alt"
+    split>
     <DemoForm id="assessment-form" submitLabel="Submit request" next="/request-received">
       <Field id="name" label="Your name" required autocomplete="name" />
       <Field
@@ -148,16 +155,17 @@ const organizationTypes = [
 </BaseLayout>
 
 <style>
-  .two-col {
+  .receive {
     display: grid;
     gap: var(--space-7);
   }
-  @media (min-width: 960px) {
-    .two-col {
+  @media (min-width: 760px) {
+    .receive {
       grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
     }
   }
-  .two-col h3 {
+  .receive h3 {
     font-size: var(--size-heading-3);
   }
   .ticks {
