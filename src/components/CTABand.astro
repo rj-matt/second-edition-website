@@ -6,12 +6,12 @@
 // paragraphs in the default slot, or a single `text`. `serif` names the
 // closing words of the heading to set in the serif accent (D65).
 // The band is signed with the mark, set large and cropped by the right edge
-// (D67). It's the supplied gradient file for now; the commissioned artistic
-// interpretation replaces it in Phase 9. Decorative.
+// (D67): the mark cast in glass on the band's own Deep Pacific ground
+// (Phase 9, D72). Decorative.
 import { Image } from 'astro:assets';
 import Button from './Button.astro';
 import OrganicBoundary from './art/OrganicBoundary.astro';
-import closingMark from '../assets/pacific/mark-gradient.webp';
+import closingMark from '../assets/pacific/closing-monogram.webp';
 
 interface Props {
   id?: string;
@@ -34,7 +34,7 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
     <Image
       src={closingMark}
       alt=""
-      widths={[480, 960, 1440]}
+      widths={[480, 800, 1122]}
       sizes="(min-width: 960px) 46vw, 84vw"
       loading="lazy"
       decoding="async"
@@ -78,21 +78,22 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
     }
     .cta-band__mark img {
       position: absolute;
-      right: -20vw;
-      bottom: -24vw;
-      width: 70vw;
+      right: -28vw;
+      bottom: -36vw;
+      width: 90vw;
       height: auto;
-      opacity: 0.42;
+      opacity: 0.8;
     }
     /* Below 960px the band grows at its foot to hold the mark: its visible
-       part (about 78vw tall) always starts below the button. */
+       part (about 76vw tall) always starts below the button, and fades out
+       only in the last 16vw. */
     @media (max-width: 959px) {
       .cta-band {
         padding-block-end: 82vw;
       }
       .cta-band__mark {
-        -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16vw), transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 calc(100% - 16vw), transparent 100%);
       }
     }
     @media (min-width: 960px) {
@@ -127,7 +128,7 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
     .cta-band__copy {
       display: grid;
       gap: var(--space-4);
-      max-width: 38rem;
+      max-width: 34rem; /* clears the mark's glass from 960px up */
       font-size: var(--size-body-l);
       color: var(--on-deep-soft);
     }

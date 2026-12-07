@@ -1,0 +1,77 @@
+---
+// Capabilities sculpture (Stillwater Phase 9, D72): six glass ribbons stacked
+// into one form, one ribbon per capability, from Infrastructure at the base to
+// Identity at the top. The ribbons were generated as separate transparent
+// layers on one shared canvas, so they stack back into the composition; each
+// is cropped to its own box and placed by percentage on that canvas
+// (1205 × 844). Decorative: the capability list beside it carries the words.
+// `order` gives the capability titles in the list's order, so each layer's
+// `data-cap` matches its list item and the list's script can bring it forward.
+import { Image } from 'astro:assets';
+import infrastructure from '../../assets/pacific/cap-layer-1.webp';
+import systems from '../../assets/pacific/cap-layer-2.webp';
+import visibility from '../../assets/pacific/cap-layer-3.webp';
+import media from '../../assets/pacific/cap-layer-4.webp';
+import experience from '../../assets/pacific/cap-layer-5.webp';
+import identity from '../../assets/pacific/cap-layer-6.webp';
+
+interface Props {
+  id?: string;
+  order?: string[];
+}
+const { id, order = ['Identity', 'Experience', 'Media', 'Visibility', 'Infrastructure', 'Systems'] } = Astro.props;
+
+// Bottom to top. Positions are percentages of the shared canvas.
+const layers = [
+  { title: 'Infrastructure', src: infrastructure, left: 2.16, top: 80.92, width: 96.68 },
+  { title: 'Systems', src: systems, left: 18.01, top: 60.19, width: 69.29 },
+  { title: 'Visibility', src: visibility, left: 0, top: 36.97, width: 99.83 },
+  { title: 'Media', src: media, left: 14.77, top: 33.41, width: 85.23 },
+  { title: 'Experience', src: experience, left: 45.23, top: 17.54, width: 47.63 },
+  { title: 'Identity', src: identity, left: 44.98, top: 0, width: 47.8 },
+];
+// The art column is at most about 640px wide.
+const sizes = (width: number) => `(min-width: 960px) ${Math.round(6.4 * width)}px, ${Math.round(0.9 * width)}vw`;
+---
+
+<div id={id} class="sculpture" aria-hidden="true">
+  {
+    layers.map((layer) => (
+      <Image
+        class="sculpture__layer"
+        data-cap={String(order.indexOf(layer.title))}
+        src={layer.src}
+        alt=""
+        widths={[Math.round(layer.src.width / 2), layer.src.width]}
+        sizes={sizes(layer.width)}
+        loading="lazy"
+        decoding="async"
+        style={`--x: ${layer.left}%; --y: ${layer.top}%; --w: ${layer.width}%`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  @layer components {
+    .sculpture {
+      position: relative;
+      aspect-ratio: 1205 / 844;
+    }
+    .sculpture__layer {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: auto;
+      transition: opacity var(--duration-quick) ease-out;
+    }
+    /* One capability selected: its ribbon stays, the others recede */
+    .sculpture[data-active] .sculpture__layer {
+      opacity: 0.2;
+    }
+    .sculpture[data-active] .sculpture__layer.is-active {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,10 +1,11 @@
 ---
-// Capabilities (Stillwater Phase 4, D62): the six capability areas as a list
-// beside the convergence drawing. The list carries the words; the drawing is
-// decorative. With JavaScript, each title becomes a toggle button: selecting
-// one (or pointing at it) brings its spoke forward in the drawing, showing it
-// as one part of a single presence. Without JavaScript it's a plain list.
-import Convergence from './art/Convergence.astro';
+// Capabilities (Stillwater Phase 4, D62; Phase 9, D72): the six capability
+// areas as a list beside the glass sculpture, one ribbon per capability. The
+// list carries the words; the sculpture is decorative. With JavaScript, each
+// title becomes a toggle button: selecting one (or pointing at it) brings its
+// ribbon forward while the others recede, showing it as one part of a single
+// presence. Without JavaScript it's a plain list beside the whole sculpture.
+import Sculpture from './art/Sculpture.astro';
 
 interface Capability {
   title: string;
@@ -27,7 +28,7 @@ const headingId = `${id}-heading`;
       <p class="lede">{intro}</p>
     </div>
     <div class="capabilities__art">
-      <Convergence id={`${id}-converge`} labels={items.map((item) => item.title)} />
+      <Sculpture id={`${id}-sculpture`} order={items.map((item) => item.title)} />
     </div>
     <ul class="capabilities__list" role="list">
       {
@@ -46,7 +47,7 @@ const headingId = `${id}-heading`;
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-capabilities]').forEach((section) => {
-    const art = section.querySelector<HTMLElement>('.convergence');
+    const art = section.querySelector<HTMLElement>('.sculpture');
     const items = [...section.querySelectorAll<HTMLElement>('[data-cap-item]')];
     if (!art || items.length === 0) return;
     let selected: string | null = null;

@@ -33,10 +33,10 @@ test('selected work stays hidden until permission is on file (D53)', async ({ pa
   await expect(page.getByText(/selected work/i)).toHaveCount(0);
 });
 
-test('selecting a capability highlights it in the drawing, and selecting it again clears it', async ({ page }) => {
+test('selecting a capability brings its ribbon forward, and selecting it again clears it', async ({ page }) => {
   await page.goto('/');
   const section = page.locator('#services');
-  const art = section.locator('.convergence');
+  const art = section.locator('.sculpture');
   const visibility = section.getByRole('button', { name: 'Visibility' });
   await expect(section.getByRole('button')).toHaveCount(6);
   await expect(visibility).toHaveAttribute('aria-pressed', 'false');
@@ -45,7 +45,7 @@ test('selecting a capability highlights it in the drawing, and selecting it agai
   await page.keyboard.press('Enter');
   await expect(visibility).toHaveAttribute('aria-pressed', 'true');
   await expect(art).toHaveAttribute('data-active', '3');
-  await expect(art.locator('.spoke.is-active')).toHaveCount(1);
+  await expect(art.locator('.sculpture__layer.is-active')).toHaveCount(1);
 
   await section.getByRole('button', { name: 'Media' }).click();
   await expect(visibility).toHaveAttribute('aria-pressed', 'false');
@@ -54,6 +54,27 @@ test('selecting a capability highlights it in the drawing, and selecting it agai
   await section.getByRole('button', { name: 'Media' }).click();
   await page.mouse.move(0, 0);
   await expect(art).not.toHaveAttribute('data-active');
+});
+
+test('the capabilities sculpture is decorative, with one ribbon for each capability (D72)', async ({ page }) => {
+  await page.goto('/');
+  const art = page.locator('#services .sculpture');
+  await expect(art).toHaveAttribute('aria-hidden', 'true');
+  const layers = art.locator('img');
+  await expect(layers).toHaveCount(6);
+  for (const layer of await layers.all()) await expect(layer).toHaveAttribute('alt', '');
+  const caps = await layers.evaluateAll((imgs) => imgs.map((img) => img.getAttribute('data-cap')).sort());
+  expect(caps).toEqual(['0', '1', '2', '3', '4', '5']);
+});
+
+test('each approach step has its picture, decorative, before the words (D72)', async ({ page }) => {
+  await page.goto('/');
+  const steps = page.locator('#approach .step');
+  await expect(steps.getByRole('heading', { level: 3 })).toHaveText(['Understand', 'Refine', 'Create', 'Sustain']);
+  for (const step of await steps.all()) {
+    await expect(step.locator('.step__art')).toHaveAttribute('aria-hidden', 'true');
+    await expect(step.locator('.step__art img')).toHaveAttribute('alt', '');
+  }
 });
 
 test.describe('without JavaScript', () => {
