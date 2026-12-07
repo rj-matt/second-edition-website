@@ -2,8 +2,9 @@
 // Transformation demo (Stillwater Phase 8, D71). An invented bakery, Fennel &
 // Rye, before and after a refresh, in three places people meet it: its
 // search listing, its homepage and the way to ask for a custom cake. The
-// screens are built in real HTML and CSS; the "after" is the kind of work
-// we'd make. Labelled as an invented example (no invented proof).
+// "before" screens are built in HTML and CSS; the "after" screens are the
+// partners' mockups of the kind of work we'd make (D73), cropped to the
+// same 9:16 phone frame. Labelled as an invented example (no invented proof).
 //
 // The screens are pictures for sighted visitors, hidden from assistive
 // technology and inert. The meaning is in text: each touchpoint has a
@@ -15,9 +16,13 @@
 // and End move between them) and a Before/After pair of toggle buttons
 // switches all three screens; the caption is a polite live region, so the
 // change is announced.
+import { Image } from 'astro:assets';
 import ListingScreen from './demo/ListingScreen.astro';
 import HomepageScreen from './demo/HomepageScreen.astro';
 import InquiryScreen from './demo/InquiryScreen.astro';
+import listingAfter from '../assets/demo/listing-after.webp';
+import homepageAfter from '../assets/demo/homepage-after.webp';
+import inquiryAfter from '../assets/demo/inquiry-after.webp';
 
 interface Props {
   id: string;
@@ -30,11 +35,13 @@ const touchpoints = [
     tab: 'Listing',
     title: 'Search listing',
     Screen: ListingScreen,
+    shot: listingAfter,
     before: 'Before: a legal name, the wrong category, no hours and an old web address.',
-    after: "After: the name on the sign, today's hours and a way to order.",
+    after: 'After: the name on the sign, photos, daily hours and a way to order.',
     notes: [
       { stage: 'Discover', text: 'The listing uses the name on the sign, under the right category.' },
-      { stage: 'Understand', text: "Hours and a one-line description answer “are they open?” before anyone sets out." },
+      { stage: 'Understand', text: 'Hours and a short description answer “are they open?” before anyone sets out.' },
+      { stage: 'Trust', text: 'Photos show what they bake.' },
       { stage: 'Act', text: 'Order ahead sits beside Call and Directions.' },
     ],
   },
@@ -43,12 +50,13 @@ const touchpoints = [
     tab: 'Homepage',
     title: 'Homepage',
     Screen: HomepageScreen,
+    shot: homepageAfter,
     before: 'Before: a welcome message, a PDF menu, and hours on another site.',
-    after: "After: what they bake, when it's ready and how to order, on the first screen.",
+    after: 'After: what they bake, when they’re open and where, with the menu and ordering on the first screen.',
     notes: [
-      { stage: 'Understand', text: 'The first line says what they bake and when it’s ready.' },
-      { stage: 'Trust', text: 'Hours, address and notice for cakes sit together on the page itself.' },
-      { stage: 'Engage', text: 'One clear action. The PDF menu became a page.' },
+      { stage: 'Understand', text: 'The first line says what they bake: breads, pastries and celebration cakes.' },
+      { stage: 'Trust', text: 'Hours and address sit on the page itself, under a photograph of the baking.' },
+      { stage: 'Engage', text: 'The PDF menu became a page, with Order ahead beside it and a way into custom cakes.' },
     ],
   },
   {
@@ -56,11 +64,12 @@ const touchpoints = [
     tab: 'Inquiry',
     title: 'Custom cake inquiry',
     Screen: InquiryScreen,
+    shot: inquiryAfter,
     before: 'Before: a general form with nine fields and no word on when anyone replies.',
     after: 'After: a cake request in four fields, with a reply time.',
     notes: [
-      { stage: 'Engage', text: 'Nine general fields became four, all about the cake.' },
-      { stage: 'Act', text: 'The form says when to expect a reply, and a confirmation follows.' },
+      { stage: 'Engage', text: 'Nine general fields became four: who you are, the date and the cake.' },
+      { stage: 'Act', text: 'The form says when to expect a reply: within one to two business days.' },
     ],
   },
 ];
@@ -106,13 +115,20 @@ const touchpoints = [
           <div class="tx__screen tx__screen--before" inert>
             <p class="tx__screen-label">Before</p>
             <div class="tx__frame">
-              <t.Screen state="before" />
+              <t.Screen />
             </div>
           </div>
           <div class="tx__screen tx__screen--after" inert>
             <p class="tx__screen-label">After</p>
             <div class="tx__frame">
-              <t.Screen state="after" />
+              <Image
+                src={t.shot}
+                alt=""
+                widths={[360, 720]}
+                sizes="(min-width: 400px) 320px, 85vw"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         </div>
@@ -322,13 +338,17 @@ const touchpoints = [
     }
     .tx__frame {
       width: min(85vw, 20rem);
-      height: 37.5rem;
+      aspect-ratio: 9 / 16;
       overflow: hidden;
       border: var(--stroke-hairline) solid var(--ink);
       border-radius: var(--radius-s);
     }
     .tx__frame > :global(*) {
       height: 100%;
+    }
+    .tx__frame > img {
+      display: block;
+      width: 100%;
     }
 
     /* With JavaScript, one screen at a time, crossfading in place */

@@ -1,60 +1,33 @@
 ---
-// Transformation demo (D71): the invented bakery's search listing, inside a
-// generic listing app. The app looks the same in both states; only the
-// listing's own details change. Rendered inside an inert, aria-hidden stage:
-// nothing here is interactive, so "buttons" are spans.
-interface Props {
-  state: 'before' | 'after';
-}
-const { state } = Astro.props;
-const after = state === 'after';
+// Transformation demo (D71, D73): the invented bakery's search listing before
+// the refresh, inside a generic listing app. The "after" is the partners'
+// mockup image (TransformationDemo.astro). Rendered inside an inert,
+// aria-hidden stage: nothing here is interactive, so "buttons" are spans.
 ---
 
 <div class="ls">
   <div class="ls__search">bakery near me</div>
   <p class="ls__count">Results</p>
   <div class="ls__result">
-    <p class="ls__name">{after ? 'Fennel & Rye' : 'Fennel and Rye Bakeshop LLC'}</p>
-    {
-      after ? (
-        <p class="ls__meta">
-          Bakery · <span class="ls__open">Open</span> until 3 pm
-        </p>
-      ) : (
-        <p class="ls__meta">Restaurant</p>
-      )
-    }
-    {after && <p class="ls__desc">Sourdough, pastries and custom cakes. Order by 6 pm for next-day pickup.</p>}
+    <p class="ls__name">Fennel and Rye Bakeshop LLC</p>
+    <p class="ls__meta">Restaurant</p>
     <div class="ls__actions">
-      {after && <span class="ls__btn ls__btn--primary">Order ahead</span>}
       <span class="ls__btn">Call</span>
       <span class="ls__btn">Directions</span>
-      {!after && <span class="ls__btn">Website</span>}
+      <span class="ls__btn">Website</span>
     </div>
     <dl class="ls__rows">
       <div>
         <dt>Address</dt>
-        <dd>{after ? '214 Alder Street' : '214 Alder St Ste B'}</dd>
+        <dd>214 Alder St Ste B</dd>
       </div>
       <div>
         <dt>Hours</dt>
-        <dd>
-          {
-            after ? (
-              <>
-                Today 7 am – 3 pm
-                <br />
-                Closed Mondays
-              </>
-            ) : (
-              <span class="ls__missing">Hours not listed · Suggest hours</span>
-            )
-          }
-        </dd>
+        <dd><span class="ls__missing">Hours not listed · Suggest hours</span></dd>
       </div>
       <div>
         <dt>Website</dt>
-        <dd class="ls__link">{after ? 'fennelandrye.example' : 'fennelandrye.example/home.html'}</dd>
+        <dd class="ls__link">fennelandrye.example/home.html</dd>
       </div>
       <div>
         <dt>Phone</dt>
@@ -102,13 +75,6 @@ const after = state === 'after';
     .ls__missing {
       color: var(--demo-plain-muted);
     }
-    .ls__open {
-      color: var(--demo-plain-open);
-      font-weight: 700;
-    }
-    .ls__desc {
-      color: var(--demo-plain-ink);
-    }
     .ls__actions {
       display: flex;
       flex-wrap: wrap;
@@ -122,11 +88,6 @@ const after = state === 'after';
       font-size: var(--size-label);
       font-weight: 700;
       color: var(--demo-plain-link);
-    }
-    .ls__btn--primary {
-      border-color: var(--demo-plain-link);
-      background: var(--demo-plain-link);
-      color: var(--demo-plain-ground);
     }
     .ls__rows {
       display: grid;

@@ -61,6 +61,15 @@ test('the screens are pictures: hidden from assistive technology, inert, with no
   await expect(page.locator('#home-demo .tx__stage').locator('a, button, input, select, textarea')).toHaveCount(0);
 });
 
+test('each "after" screen is a decorative picture of the refreshed touchpoint (D73)', async ({ page }) => {
+  await page.goto('/');
+  const shots = page.locator('#home-demo .tx__screen--after img');
+  await expect(shots).toHaveCount(3);
+  for (const shot of await shots.all()) await expect(shot).toHaveAttribute('alt', '');
+  await page.locator('#home-demo').getByRole('button', { name: 'After', exact: true }).click();
+  await expect(page.locator('#home-demo .tx__screen--after img').first()).toBeVisible();
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('every touchpoint shows its before and after, with no controls', async ({ page }) => {
