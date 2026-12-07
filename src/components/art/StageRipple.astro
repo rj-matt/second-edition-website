@@ -4,8 +4,11 @@
 // Discover is the outer ring, where people first meet you; each stage after
 // it is a closer ring, down to Act at the centre, where the drop fell. The
 // rings are drawn in CSS behind each stage and fade as they curve away, and
-// they brighten towards the centre. It's an ordered list, so the sequence
-// reads the same without the drawing. Replaces the stage line on the
+// they brighten towards the centre. Each stage is its name, with the number
+// beside it, over its description, so the five stay compact (D77). From
+// 960px the ripple runs sideways: the five stand in a row, each just inside
+// its ring's arc, from Discover's tall outer arc to Act's small one.
+// It's an ordered list, so the sequence reads the same without the drawing. Replaces the stage line on the
 // homepage and the Assessment page.
 interface Stage {
   title: string;
@@ -22,10 +25,12 @@ const { stages, label } = Astro.props;
   {
     stages.map((stage, i) => (
       <li class="ripple__stage" style={`--i: ${i}`}>
-        <span class="ripple__index" aria-hidden="true">
-          {String(i + 1).padStart(2, '0')}
+        <span class="ripple__head">
+          <span class="ripple__index" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="ripple__title">{stage.title}</span>
         </span>
-        <span class="ripple__title">{stage.title}</span>
         {stage.description && <span class="ripple__desc">{stage.description}</span>}
       </li>
     ))
@@ -42,25 +47,27 @@ const { stages, label } = Astro.props;
       isolation: isolate;
       display: grid;
       justify-items: center;
-      margin: 0;
-      padding: 0 0 var(--space-6);
+      width: 100%;
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 0 0 var(--space-4);
       list-style: none;
       text-align: center;
     }
     @media (min-width: 760px) {
       .ripple {
-        --step: 15%;
-        --fall: calc(100% + var(--space-8));
+        --step: 12%;
+        --fall: calc(100% + var(--space-7));
       }
     }
     .ripple__stage {
       position: relative;
       display: grid;
       justify-items: center;
-      gap: var(--space-1);
+      gap: 2px;
       width: 100%;
       max-width: none;
-      padding: var(--space-5) calc(var(--i) * var(--step) / 2 + var(--space-5)) var(--space-3);
+      padding: var(--space-3) calc(var(--i) * var(--step) / 2 + var(--space-5)) var(--space-2);
     }
     /* The ring: the top of an ellipse whose sides fall away and fade */
     .ripple__stage::before {
@@ -80,6 +87,45 @@ const { stages, label } = Astro.props;
       mask-image: linear-gradient(to bottom, #000 0, #000 25%, transparent 85%);
       pointer-events: none;
     }
+    /* Sideways from 960px: one row, each ring the left side of an ellipse
+       that shrinks towards Act and fades as it curves away to the right */
+    @media (min-width: 960px) {
+      .ripple {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        justify-items: stretch;
+        align-items: stretch;
+        max-width: none;
+        padding: var(--space-6) 0;
+        text-align: start;
+      }
+      .ripple__stage {
+        justify-items: start;
+        align-content: center;
+        gap: var(--space-1);
+        padding: var(--space-3) var(--space-4) var(--space-3) var(--space-6);
+      }
+      .ripple__stage::before {
+        top: 50%;
+        left: 0;
+        width: var(--space-9);
+        height: calc(100% + var(--space-9) - var(--i) * var(--space-5));
+        transform: translateY(-50%);
+        border: var(--stroke-hairline) solid var(--mist);
+        border-right: 0;
+        border-radius: 100% 0 0 100% / 50% 0 0 50%;
+        -webkit-mask-image: linear-gradient(to right, #000 0, #000 30%, transparent 95%);
+        mask-image: linear-gradient(to right, #000 0, #000 40%, transparent 100%);
+      }
+      .ripple__desc {
+        max-width: none;
+      }
+    }
+    .ripple__head {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
     .ripple__index {
       font-family: var(--font-mono);
       font-size: var(--size-label);
@@ -92,7 +138,7 @@ const { stages, label } = Astro.props;
       color: var(--on-deep);
     }
     .ripple__desc {
-      max-width: 26rem;
+      max-width: 34rem;
       font-size: var(--size-body-s);
       color: var(--on-deep-soft);
     }

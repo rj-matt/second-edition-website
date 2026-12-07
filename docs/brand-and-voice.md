@@ -29,7 +29,7 @@ Pacific Stillwater (D65): Porcelain leads (about 45–50%), Deep Pacific carries
 ## Typography
 
 - **DM Sans:** headings (medium to semibold), body text, buttons and navigation (D65).
-- **DM Serif Display italic:** the serif accent, one word in each h1 and h2 (D76).
+- **DM Serif Display italic:** the serif accent, one word in each h1 and h2 (D76), and the whole of the homepage's title line (D77).
 - **DM Mono:** labels and annotations only.
 - **The wordmark** uses the same two families: "second" in DM Sans 400, "edition" in DM Serif Display italic (D67).
 
