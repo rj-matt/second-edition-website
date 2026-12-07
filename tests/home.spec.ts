@@ -66,3 +66,22 @@ test.describe('without JavaScript', () => {
     await expect(section.getByRole('heading', { level: 3 })).toHaveCount(6);
   });
 });
+
+test('the serif accent sets only the closing words of four headlines (D65)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1 .serif')).toHaveText('edition.');
+  await expect(page.locator('#assessment-heading .serif')).toHaveText('possible.');
+  await expect(page.locator('#audiences-heading .serif')).toHaveText('seen.');
+  await expect(page.locator('#audiences-heading')).toHaveText('Good work deserves to be seen.');
+  await expect(page.locator('.serif')).toHaveCount(3);
+  await page.goto('/about');
+  await expect(page.locator('#name-heading .serif')).toHaveText('our name.');
+  await expect(page.locator('#name-heading')).toHaveText('The idea behind our name.');
+});
+
+test('the hero artwork is decorative and loads first (D65)', async ({ page }) => {
+  await page.goto('/');
+  const art = page.locator('.home-hero__art img');
+  await expect(art).toHaveAttribute('alt', '');
+  await expect(art).toHaveAttribute('fetchpriority', 'high');
+});

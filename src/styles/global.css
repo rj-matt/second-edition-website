@@ -131,6 +131,15 @@
   strong {
     font-weight: 600;
   }
+  /* The serif accent (D65): a word or two in DM Serif Display italic at the
+     end of a few headlines, never a whole heading or body text. */
+  .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: var(--accent);
+  }
   hr {
     border: 0;
     border-top: var(--stroke-hairline) solid var(--rule);

@@ -3,9 +3,11 @@
 // D63-D64). At most one per page, and always last: an organic boundary opens
 // a deep band that runs straight into the footer, so set `joinFooter` on the
 // page's BaseLayout. `from` is the ground of the section above. Pass extra
-// paragraphs in the default slot, or a single `text`.
+// paragraphs in the default slot, or a single `text`. `serif` names the
+// closing words of the heading to set in the serif accent (D65).
 import Button from './Button.astro';
 import OrganicBoundary from './art/OrganicBoundary.astro';
+import DeepField from './art/DeepField.astro';
 
 interface Props {
   id?: string;
@@ -14,16 +16,19 @@ interface Props {
   actionLabel: string;
   actionHref: string;
   from?: 'surface' | 'surface-alt';
+  serif?: string;
 }
-const { id = 'closing', heading, text, actionLabel, actionHref, from = 'surface' } = Astro.props;
+const { id = 'closing', heading, text, actionLabel, actionHref, from = 'surface', serif } = Astro.props;
+const [lead, tail] = serif && heading.endsWith(serif) ? [heading.slice(0, -serif.length), serif] : [heading, undefined];
 const headingId = `${id}-heading`;
 const hasCopy = Boolean(text) || Astro.slots.has('default');
 ---
 
 <OrganicBoundary from={from} to="surface-deep" />
 <section id={id} class="cta-band" aria-labelledby={headingId}>
+  <DeepField variant="closing" />
   <div class="container cta-band__inner">
-    <h2 id={headingId}>{heading}</h2>
+    <h2 id={headingId}>{lead}{tail && <em class="serif">{tail}</em>}</h2>
     {
       hasCopy && (
         <div class="cta-band__copy">
@@ -39,6 +44,8 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
 <style>
   @layer components {
     .cta-band {
+      position: relative;
+      isolation: isolate;
       background: var(--surface-deep);
       color: var(--on-deep);
       padding-block: var(--space-6) var(--space-8);
@@ -59,6 +66,9 @@ const hasCopy = Boolean(text) || Astro.slots.has('default');
       line-height: 1;
       letter-spacing: -0.03em;
       max-width: 14ch;
+    }
+    .cta-band .serif {
+      color: var(--mist);
     }
     .cta-band__copy {
       display: grid;

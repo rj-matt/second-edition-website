@@ -1,39 +1,46 @@
 /*
- * Second Edition design tokens, version 2: Stillwater (D50, light theme only).
- * Mirrors docs/design-system.md. Change a value here and there together;
- * scripts/check-contrast.mjs verifies every text pairing in CI.
- * Font families (--font-display, --font-body, --font-mono) are defined by
- * Astro's font setup in astro.config.mjs.
+ * Second Edition design tokens, version 3: Pacific Stillwater (D65, light
+ * theme only). Mirrors docs/design-system.md. Change a value here and there
+ * together; scripts/check-contrast.mjs verifies every text pairing in CI.
+ * Font families (--font-display, --font-body, --font-serif, --font-mono,
+ * --font-wordmark) are defined by Astro's font setup in astro.config.mjs.
  */
 @layer tokens {
   :root {
-    /* Stillwater palette (the brief's five colors) */
-    --stillwater-deep: #293b3c;
-    --stillwater-teal: #546f6d;
-    --stillwater-mist: #a3b3aa;
-    --stillwater-sand: #c1b6a0;
-    --stillwater-porcelain: #f1efe7;
+    /* Pacific Stillwater palette (the refinement brief's six colours) */
+    --pacific-deep: #1d343d;
+    --pacific-petrol: #355c65;
+    --pacific-tidal: #648c91;
+    --pacific-glass: #a4bbb9;
+    --pacific-sand: #b7a689;
+    --pacific-porcelain: #f1efe7;
 
     /* Semantic color. Components use these, never the palette directly. */
-    --surface: var(--stillwater-porcelain); /* page ground */
-    --surface-alt: #e6e2d6; /* alternate bands, derived */
-    --surface-raised: #f8f7f2; /* form fields, derived */
-    --surface-deep: var(--stillwater-deep); /* dark bands, footer, primary button */
-    --ink: var(--stillwater-deep); /* headings and body text: 10.2:1 */
-    --ink-soft: #3f5455; /* secondary text: 7.0:1, 6.2:1 on alt */
-    --ink-muted: #536665; /* captions, help text, input borders: 5.3:1, 4.7:1 on alt */
-    --accent: var(--stillwater-teal); /* emphasis and large text: 4.7:1 */
-    --accent-text: #4a6362; /* small accent text, labels, links: 5.6:1, 5.0:1 on alt */
-    --mist: var(--stillwater-mist); /* artwork; text only on surface-deep (5.4:1) */
-    --sand: var(--stillwater-sand); /* hallmark, fine metallic lines; text only on deep (5.9:1) */
-    --sand-text: #6e5f47; /* warm small text on light grounds: 5.4:1, 4.8:1 on alt */
-    --rule: #d3cdbf; /* decorative hairlines only, never a control border */
-    --on-deep: var(--stillwater-porcelain); /* text on surface-deep: 10.2:1 */
-    --on-deep-soft: var(--stillwater-mist); /* secondary text on surface-deep: 5.4:1 */
-    --focus: var(--stillwater-deep); /* focus ring on light grounds */
-    --focus-on-deep: var(--stillwater-sand); /* focus ring on dark grounds */
-    --error: #a1302a; /* 6.1:1 */
-    --success: #2f6b4f; /* 5.5:1 */
+    --surface: var(--pacific-porcelain); /* page ground */
+    --surface-alt: #e6ece9; /* alternate bands, derived */
+    --surface-raised: #f8f7f2; /* form fields and the light in alternate bands, derived */
+    --surface-deep: var(--pacific-deep); /* dark bands, footer, primary button */
+    --ink: var(--pacific-deep); /* headings and body text: 11.3:1 */
+    --ink-soft: #2e4a52; /* secondary text: 8.2:1, 7.9:1 on alt */
+    --ink-muted: #4a646a; /* captions, help text, input borders: 5.5:1, 5.3:1 on alt */
+    --accent: var(--pacific-petrol); /* emphasis, the serif accent, large text: 6.4:1 */
+    --accent-text: var(--pacific-petrol); /* small accent text, labels, links: 6.4:1, 6.1:1 on alt */
+    --tidal: var(--pacific-tidal); /* artwork only, never text */
+    --mist: var(--pacific-glass); /* artwork; text only on surface-deep (6.5:1) */
+    --sand: var(--pacific-sand); /* hallmark, fine lines; text only on deep (5.5:1) */
+    --sand-text: #6b5a3e; /* warm small text on light grounds: 5.8:1, 5.6:1 on alt */
+    --rule: #ccd5d2; /* decorative hairlines only, never a control border */
+    --on-deep: var(--pacific-porcelain); /* text on surface-deep: 11.3:1 */
+    --on-deep-soft: var(--pacific-glass); /* secondary text on surface-deep: 6.5:1 */
+    --focus: var(--pacific-deep); /* focus ring on light grounds */
+    --focus-on-deep: var(--pacific-sand); /* focus ring on dark grounds */
+    --error: #a1302a;
+    --success: #2f6b4f;
+
+    /* Type families. DM Sans carries headings and text (D65); the names stay
+       separate so either role can change on its own. */
+    --font-display: var(--font-sans);
+    --font-body: var(--font-sans);
 
     /* Spacing */
     --space-1: 4px;

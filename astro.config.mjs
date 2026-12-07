@@ -20,26 +20,29 @@ export default defineConfig({
     enabled: false,
   },
   // Fonts are downloaded from Google Fonts at build time and served from our
-  // own domain, so visitors never make a request to Google (D33).
+  // own domain, so visitors never make a request to Google (D33). The DM
+  // family carries the site (D65): DM Sans for headings and text, DM Serif
+  // Display italic for the few serif words, DM Mono for labels. Instrument
+  // Sans stays only for the "second edition" wordmark, which is a logo asset
+  // and doesn't change without the partners' approval.
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Instrument Sans',
-      cssVariable: '--font-display',
-      weights: [500, 600],
-      // Italic for the occasional emphasis the Stillwater brief allows (D50).
+      name: 'DM Sans',
+      cssVariable: '--font-sans',
+      weights: [400, 500, 600],
       styles: ['normal', 'italic'],
       subsets: ['latin'],
       fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Figtree',
-      cssVariable: '--font-body',
-      weights: [400, 600],
-      styles: ['normal', 'italic'],
+      name: 'DM Serif Display',
+      cssVariable: '--font-serif',
+      weights: [400],
+      styles: ['italic'],
       subsets: ['latin'],
-      fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
+      fallbacks: ['Georgia', 'serif'],
     },
     {
       provider: fontProviders.google(),
@@ -49,6 +52,15 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Instrument Sans',
+      cssVariable: '--font-wordmark',
+      weights: [500],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
     },
   ],
 });
