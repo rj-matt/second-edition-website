@@ -56,7 +56,7 @@ Clear, confident, thoughtful, approachable, specific and understated. We respect
 ## Working language (approved defaults)
 
 - **Category:** creative strategy partners (D45).
-- **Home headline:** "Your business, in its finest edition." (D51, replacing D46)
+- **Home headline:** "Designing your Digital Presence." with the lede "We integrate strategy, design and technology to shape how you are discovered, understood and experienced online." (D66). Final: word for word as the partners wrote it, including the capitals. Don't edit it unless a partner asks.
 - **Commitments:** You own it. You can edit it. You'll know the costs. It's written down. (D55)
 - **Assessment method:** discover, understand, trust, engage, act (D14).
 - **Delivery process:** understand, refine, create, sustain (D42).
