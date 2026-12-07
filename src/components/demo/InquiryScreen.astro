@@ -1,0 +1,183 @@
+---
+// Transformation demo (D71): how people ask the invented bakery for a custom
+// cake. Before: a general contact form with nine fields, cut off by the fold
+// as it would be on a phone. After: a cake request in four fields that says
+// when to expect a reply. Rendered inside an inert, aria-hidden stage, so the
+// fields are drawings, not inputs.
+interface Props {
+  state: 'before' | 'after';
+}
+const { state } = Astro.props;
+const beforeFields = [
+  'Name *',
+  'Email *',
+  'Phone *',
+  'Address',
+  'City',
+  'Zip code',
+  'How did you hear about us?',
+  'Subject',
+  'Message *',
+];
+const afterFields = ['Your name', 'Email', 'Pickup date'];
+---
+
+{
+  state === 'before' ? (
+    <div class="iq iq--before">
+      <div class="iqb__bar">☰ MENU</div>
+      <p class="iqb__title">CONTACT US</p>
+      <div class="iq__fields">
+        {beforeFields.map((label) => (
+          <div class="iqb__field">
+            <span>{label}</span>
+            <span class="iqb__box" />
+          </div>
+        ))}
+        <span class="iqb__submit">SUBMIT</span>
+      </div>
+    </div>
+  ) : (
+    <div class="iq iq--after">
+      <div class="iqa__bar">
+        <span class="iqa__brand">Fennel &amp; Rye</span>
+        <span class="iqa__nav">Order</span>
+      </div>
+      <p class="iqa__title">Order a custom cake</p>
+      <p class="iqa__lede">Tell us what you have in mind. We reply within one business day.</p>
+      <div class="iq__fields">
+        {afterFields.map((label) => (
+          <div class="iqa__field">
+            <span>{label}</span>
+            <span class="iqa__box" />
+          </div>
+        ))}
+        <div class="iqa__field">
+          <span>What would you like?</span>
+          <span class="iqa__box iqa__box--tall" />
+        </div>
+        <span class="iqa__btn">Send request</span>
+        <p class="iqa__note">You'll get a confirmation email right away.</p>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  @layer components {
+    .iq {
+      min-height: 100%;
+      font-size: var(--size-body-s);
+      line-height: 1.4;
+    }
+    .iq__fields {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    /* Before */
+    .iq--before {
+      display: grid;
+      align-content: start;
+      gap: var(--space-4);
+      background: var(--demo-plain-ground);
+      color: var(--demo-plain-ink);
+      font-family: var(--demo-plain-sans);
+    }
+    .iqb__bar {
+      padding: var(--space-3);
+      background: var(--demo-plain-bar);
+      font-size: var(--size-label);
+      font-weight: 700;
+    }
+    .iqb__title {
+      font-family: var(--demo-plain-serif);
+      font-size: var(--size-heading-2);
+      text-align: center;
+    }
+    .iq--before .iq__fields {
+      padding-inline: var(--space-4);
+    }
+    .iqb__field {
+      display: grid;
+      gap: var(--space-1);
+      font-size: var(--size-label);
+    }
+    .iqb__box {
+      height: var(--space-6);
+      border: var(--stroke-hairline) solid var(--demo-plain-border);
+    }
+    .iqb__submit {
+      justify-self: start;
+      padding: var(--space-2) var(--space-4);
+      border: var(--stroke-hairline) solid var(--demo-plain-border);
+      background: var(--demo-plain-bar);
+      font-size: var(--size-label);
+      font-weight: 700;
+    }
+
+    /* After */
+    .iq--after {
+      display: grid;
+      align-content: start;
+      gap: var(--space-3);
+      padding: 0 var(--space-5) var(--space-6);
+      background: var(--demo-bakery-ground);
+      color: var(--demo-bakery-ink);
+      font-family: var(--font-sans);
+    }
+    .iqa__bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-block: var(--space-4);
+      border-bottom: var(--stroke-hairline) solid var(--demo-bakery-line);
+    }
+    .iqa__brand {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--size-heading-3);
+    }
+    .iqa__nav {
+      font-weight: 600;
+      color: var(--demo-bakery-crust);
+    }
+    .iqa__title {
+      margin-top: var(--space-1);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--size-heading-2);
+      line-height: 1.1;
+    }
+    .iqa__lede {
+      color: var(--demo-bakery-soft);
+    }
+    .iqa__field {
+      display: grid;
+      gap: var(--space-1);
+      font-weight: 600;
+    }
+    .iqa__box {
+      height: calc(var(--space-6) + var(--space-2));
+      border: var(--stroke-hairline) solid var(--demo-bakery-soft);
+      border-radius: var(--radius-s);
+      background: var(--demo-bakery-field);
+    }
+    .iqa__box--tall {
+      height: var(--space-8);
+    }
+    .iqa__btn {
+      justify-self: start;
+      margin-top: var(--space-1);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-s);
+      background: var(--demo-bakery-crust);
+      color: var(--demo-bakery-ground);
+      font-weight: 600;
+    }
+    .iqa__note {
+      font-size: var(--size-label);
+      color: var(--demo-bakery-soft);
+    }
+  }
+</style>

@@ -33,7 +33,7 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 **Home**, in order (Stillwater Phase 4, D61–D63):
 1. Hero: "Designing your Digital Presence." and the lede "We integrate strategy, design and technology to shape how you are discovered, understood and experienced online." (D66, final), one action (Request a free assessment), and the hero planes artwork.
 2. Presence (`#presence`), a deep band with straight edges: "Your reputation deserves a presence to match." as a full-width statement, and the five stages, Discover → Act, on one axis.
-3. Free assessment (`#assessment`): "See what's possible." beside the test window, linking to the assessment page.
+3. Free assessment (`#assessment`): "See what's possible.", linking to the assessment page, over the transformation demo: an invented bakery before and after a refresh, in its listing, homepage and inquiry form (D71).
 4. Capabilities (`#services`): "The complete picture." with the six areas beside the convergence drawing. Selecting an area highlights it in the drawing.
 5. Approach (`#approach`): the four steps, Understand → Sustain.
 6. Ways to work (`#engagements`): the five engagements as a large-type index.

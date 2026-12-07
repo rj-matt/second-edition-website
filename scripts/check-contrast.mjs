@@ -50,6 +50,14 @@ const pairs = [
   ['focus', 'surface', LARGE, 'focus ring'],
   ['focus', 'surface-alt', LARGE, 'focus ring'],
   ['focus-on-deep', 'surface-deep', LARGE, 'focus ring'],
+  // Transformation demo screens (D71)
+  ...['demo-plain-ink', 'demo-plain-muted', 'demo-plain-link', 'demo-plain-open'].map((fg) => [fg, 'demo-plain-ground', TEXT, 'demo text']),
+  ['demo-plain-ink', 'demo-plain-bar', TEXT, 'demo text'],
+  ['demo-plain-muted', 'demo-plain-bar', TEXT, 'demo text'],
+  ['demo-plain-ground', 'demo-plain-link', TEXT, 'demo button text'],
+  ['demo-plain-border', 'demo-plain-ground', LARGE, 'demo field border'],
+  ...['demo-bakery-ink', 'demo-bakery-soft', 'demo-bakery-crust'].map((fg) => [fg, 'demo-bakery-ground', TEXT, 'demo text']),
+  ['demo-bakery-ground', 'demo-bakery-crust', TEXT, 'demo button text'],
 ];
 
 let failed = 0;
