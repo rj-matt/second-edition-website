@@ -5,8 +5,8 @@
 //   Deep bands meet their neighbours at straight edges (D69).
 // - `split`: from 960px the heading sits in a narrower left column and the
 //   content in the right, the editorial layout used across the site.
-// - `serif`: the closing words of the heading to set in the serif accent
-//   (D65), for example "our name.". They must end the heading.
+// - `serif`: the word in the heading to set in the serif accent (D65, D76),
+//   for example "name.". It can fall anywhere in the heading.
 interface Props {
   id?: string;
   heading: string;
@@ -16,10 +16,10 @@ interface Props {
   serif?: string;
 }
 const { id, heading, intro, tone = 'default', split = false, serif } = Astro.props;
-const [lead, tail] = serif && heading.endsWith(serif) ? [heading.slice(0, -serif.length), serif] : [heading, undefined];
 const headingId = id ? `${id}-heading` : undefined;
 const hasContent = Astro.slots.has('default');
 import DeepField from './art/DeepField.astro';
+import Accented from './Accented.astro';
 ---
 
 <section
@@ -29,7 +29,7 @@ import DeepField from './art/DeepField.astro';
   {tone === 'deep' && <DeepField />}
   <div class="container section__inner">
     <div class="section__head">
-      <h2 id={headingId}>{lead}{tail && <em class="serif">{tail}</em>}</h2>
+      <h2 id={headingId}><Accented text={heading} serif={serif} /></h2>
       {intro && <p class="lede">{intro}</p>}
     </div>
     {
@@ -74,7 +74,8 @@ import DeepField from './art/DeepField.astro';
     .section--deep h2 {
       color: var(--on-deep);
     }
-    .section--deep .serif {
+    /* Rendered by Accented, so it has no scoped attribute */
+    .section--deep :global(.serif) {
       color: var(--mist);
     }
     .section--deep .lede,

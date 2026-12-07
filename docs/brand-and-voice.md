@@ -7,7 +7,7 @@ Guiding principle: clarity through refinement. It's architectural modernism with
 - **References:** Reference 01 (porcelain hero, sweeping sea-glass planes, a dark process band, a test-window section) is the primary authority. Reference 02 only shows how digital artifacts can sit inside the abstract language. Its density, floating cards and "+42%" metric are not used.
 - **Graphic devices:** organic boundaries, layered perspectives, the test window (for the assessment), the transformation demo (an invented before and after, D71), alignment (rules and shared axes), and the hallmark (the monogram in Sandstone beside the commitments).
 - **Balance:** about 70% abstract art and 30% recognizable digital and creative subject matter.
-- **Artwork:** generated images for the hero (since Phase 8, ribbons that fold like the mark), the test window's field, the deep bands (D65), and since Phase 9 the capabilities' glass objects (one for each capability), the four approach steps and the glass mark in the closing band (D72): one family of matte, frosted-glass ribbons in the Pacific palette with fine Sandstone edges. The organic boundaries, stage line, hallmark and the test window's aperture are drawn in code as SVG.
+- **Artwork:** generated images for the hero (since Phase 8, ribbons that fold like the mark), the test window's field, the deep bands (D65), and since Phase 9 the capabilities' glass objects (one for each capability), the four approach steps and the glass mark in the closing band (D72): one family of matte, frosted-glass ribbons in the Pacific palette with fine Sandstone edges. The organic boundaries, stage line, ripples, hallmark and the test window's aperture are drawn in code as SVG.
 - **Earlier directions:** Test Window, Hallmark and Alignment were explored in planning. The Test Window hybrid (D17) was used until Dec 6. Their best devices live on inside Stillwater.
 
 ## The mark
@@ -29,7 +29,7 @@ Pacific Stillwater (D65): Porcelain leads (about 45–50%), Deep Pacific carries
 ## Typography
 
 - **DM Sans:** headings (medium to semibold), body text, buttons and navigation (D65).
-- **DM Serif Display italic:** the serif accent, the last word or two of four headlines only.
+- **DM Serif Display italic:** the serif accent, one word in each h1 and h2 (D76).
 - **DM Mono:** labels and annotations only.
 - **The wordmark** uses the same two families: "second" in DM Sans 400, "edition" in DM Serif Display italic (D67).
 

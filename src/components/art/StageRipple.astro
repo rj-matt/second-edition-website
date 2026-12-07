@@ -1,0 +1,100 @@
+---
+// Ripples (D76): the five stages as rings spreading out over still water,
+// for Discover → Understand → Trust → Engage → Act on a dark band (D14).
+// Discover is the outer ring, where people first meet you; each stage after
+// it is a closer ring, down to Act at the centre, where the drop fell. The
+// rings are drawn in CSS behind each stage and fade as they curve away, and
+// they brighten towards the centre. It's an ordered list, so the sequence
+// reads the same without the drawing. Replaces the stage line on the
+// homepage and the Assessment page.
+interface Stage {
+  title: string;
+  description?: string;
+}
+interface Props {
+  stages: Stage[];
+  label?: string;
+}
+const { stages, label } = Astro.props;
+---
+
+<ol class="ripple" role="list" aria-label={label}>
+  {
+    stages.map((stage, i) => (
+      <li class="ripple__stage" style={`--i: ${i}`}>
+        <span class="ripple__index" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <span class="ripple__title">{stage.title}</span>
+        {stage.description && <span class="ripple__desc">{stage.description}</span>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  @layer components {
+    .ripple {
+      /* How much narrower each ring is than the one outside it, and how far
+         its sides fall: shallow on phones so the text stays inside it */
+      --step: 6%;
+      --fall: var(--space-9);
+      isolation: isolate;
+      display: grid;
+      justify-items: center;
+      margin: 0;
+      padding: 0 0 var(--space-6);
+      list-style: none;
+      text-align: center;
+    }
+    @media (min-width: 760px) {
+      .ripple {
+        --step: 15%;
+        --fall: calc(100% + var(--space-8));
+      }
+    }
+    .ripple__stage {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-1);
+      width: 100%;
+      max-width: none;
+      padding: var(--space-5) calc(var(--i) * var(--step) / 2 + var(--space-5)) var(--space-3);
+    }
+    /* The ring: the top of an ellipse whose sides fall away and fade */
+    .ripple__stage::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      z-index: -1;
+      width: calc(100% - var(--i) * var(--step));
+      height: var(--fall);
+      transform: translateX(-50%);
+      border: var(--stroke-hairline) solid var(--mist);
+      border-bottom: 0;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      opacity: calc(0.3 + var(--i) * 0.14);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 25%, transparent 85%);
+      mask-image: linear-gradient(to bottom, #000 0, #000 25%, transparent 85%);
+      pointer-events: none;
+    }
+    .ripple__index {
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.04em;
+      color: var(--sand);
+    }
+    .ripple__title {
+      font-size: var(--size-heading-3);
+      font-weight: 500;
+      color: var(--on-deep);
+    }
+    .ripple__desc {
+      max-width: 26rem;
+      font-size: var(--size-body-s);
+      color: var(--on-deep-soft);
+    }
+  }
+</style>

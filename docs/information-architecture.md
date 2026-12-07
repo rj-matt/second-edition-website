@@ -33,11 +33,11 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 
 **Home**, in order (Stillwater Phase 4, D61–D63):
 1. Hero: "Designing your Digital Presence." and the lede "We integrate strategy, design and technology to shape how you are discovered, understood and experienced online." (D66, final), one action (Request a free assessment), and the hero planes artwork.
-2. Presence (`#presence`), a deep band with straight edges: "Your reputation deserves a presence to match." as a full-width statement, and the five stages, Discover → Act, on one axis.
-3. Free assessment (`#assessment`): "See what's possible.", linking to the assessment page, over the transformation demo: an invented bakery before and after a refresh, in its listing, homepage and inquiry form (D71).
-4. Capabilities (`#services`): "The complete picture." with the six areas in a compact list beside six glass objects, one per area, shown together. Selecting an area brings its object up to fill the frame (D72) and shows a short blurb on what it covers (D74).
-5. Approach (`#approach`): the four steps, Understand → Sustain, each with a picture of one glass form resolving (D72).
-6. Ways to work (`#engagements`): the five engagements as a large-type index.
+2. Presence (`#presence`), a deep band with straight edges: "Your reputation deserves a presence to match." as a full-width statement, and the five stages, Discover → Act, as ripples (D76).
+3. Capabilities (`#services`): "The complete picture." with the six areas in a compact list beside six glass objects, one per area, shown together. Selecting an area brings its object up to fill the frame (D72) and shows a short blurb on what it covers (D74).
+4. Approach (`#approach`): the four steps, Understand → Sustain, each with a picture of one glass form resolving (D72).
+5. Free assessment (`#assessment`): "See what's possible.", linking to the assessment page, over the transformation demo: an invented bakery before and after a refresh, in its listing, homepage and inquiry form (D71). Below the approach since D76.
+6. Ways to work (`#engagements`): the five engagements as packages: the Assessment first, on the deep ground, with the assessment action; Refresh, Transformation and Launch as projects; Care as ongoing (D76).
 7. Commitments (`#ownership`): "Built for you. Owned by you." with the hallmark and the four commitments, centred.
 8. Closing (`#audiences`): "Good work deserves to be seen.", who we work with, and the assessment action, signed with the mark cast in glass, cropped by the right edge, and flowing into the footer.
 
@@ -45,7 +45,7 @@ Selected work is left out until written permission is on file (D53). The partner
 
 **Assessment**, in order (Stillwater Phase 5, D64):
 1. Hero: "See your presence the way others do.", the lede, one action to the form, and the test window.
-2. What we look at (`#areas`): the five areas on the stage line, in a deep band.
+2. What we look at (`#areas`): the five areas as ripples, in a deep band (D76).
 3. What you'll receive (`#receive`): the summary's four parts, and what it isn't.
 4. Going deeper (`#deeper`): the comprehensive assessment, quoted after the summary (no price).
 5. Questions (`#questions`).

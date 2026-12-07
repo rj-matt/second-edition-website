@@ -1,10 +1,12 @@
 ---
 // Page hero (design system: Content blocks; Stillwater Phase 5, D64). An
 // eyebrow, the page's one h1, a lede and at most one action, on the porcelain
-// ground. Pass artwork in the `art` slot to set it beside the copy from
+// ground. `serif` names the word of the title set in the serif accent (D76).
+// Pass artwork in the `art` slot to set it beside the copy from
 // 960px, and below the copy on phones. The homepage has its own hero.
 import Eyebrow from './Eyebrow.astro';
 import Button from './Button.astro';
+import Accented from './Accented.astro';
 
 interface Action {
   label: string;
@@ -15,8 +17,9 @@ interface Props {
   title: string;
   lede: string;
   primary?: Action;
+  serif?: string;
 }
-const { eyebrow, title, lede, primary } = Astro.props;
+const { eyebrow, title, lede, primary, serif } = Astro.props;
 const hasArt = Astro.slots.has('art');
 ---
 
@@ -24,7 +27,7 @@ const hasArt = Astro.slots.has('art');
   <div class="container hero__inner">
     <div class="hero__copy">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h1 class="hero__title">{title}</h1>
+      <h1 class="hero__title"><Accented text={title} serif={serif} /></h1>
       <p class="lede">{lede}</p>
       {
         primary && (

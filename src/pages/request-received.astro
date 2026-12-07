@@ -29,6 +29,7 @@ const steps = [
   <Hero
     eyebrow="Request received"
     title="Thank you for reaching out."
+    serif="Thank"
     lede="We're looking forward to learning more about your organization."
   />
 
@@ -42,7 +43,7 @@ const steps = [
           </p>
         )
       }
-      <h2 id="next-heading">What happens next</h2>
+      <h2 id="next-heading">What happens <em class="serif">next</em></h2>
       <StageLine stages={steps} tone="light" label="What happens next" />
       <p class="muted">We've also sent a copy of your request to your email address for your records.</p>
       <div>

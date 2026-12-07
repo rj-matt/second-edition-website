@@ -10,6 +10,7 @@
 // blurb, so screen readers hear it too. Without JavaScript it's a plain list
 // beside the six together, and the blurbs stay out of the page.
 import CapabilityArt from './art/CapabilityArt.astro';
+import Accented from './Accented.astro';
 
 interface Capability {
   title: string;
@@ -19,17 +20,18 @@ interface Capability {
 interface Props {
   id: string;
   heading: string;
+  serif?: string;
   intro: string;
   items: Capability[];
 }
-const { id, heading, intro, items } = Astro.props;
+const { id, heading, serif, intro, items } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
 <section id={id} class="capabilities section section--alt" aria-labelledby={headingId} data-capabilities>
   <div class="container capabilities__grid">
     <div class="capabilities__head">
-      <h2 id={headingId}>{heading}</h2>
+      <h2 id={headingId}><Accented text={heading} serif={serif} /></h2>
       <p class="lede">{intro}</p>
     </div>
     <div class="capabilities__art">

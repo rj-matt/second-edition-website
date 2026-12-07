@@ -6,7 +6,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import StageLine from '../components/art/StageLine.astro';
+import StageRipple from '../components/art/StageRipple.astro';
 import TestWindow from '../components/art/TestWindow.astro';
 import Disclosure from '../components/Disclosure.astro';
 import DemoForm from '../components/form/DemoForm.astro';
@@ -38,16 +38,17 @@ const organizationTypes = [
   <Hero
     eyebrow="Free preliminary assessment"
     title="See your presence the way others do."
+    serif="others"
     lede="A complimentary review of how people find, understand and reach your organization online, with clear observations and a recommended place to begin."
     primary={{ label: 'Request an assessment', href: '#request' }}>
     <TestWindow id="assessment-window" slot="art" eager />
   </Hero>
 
-  <Section id="areas" heading="What we look at." tone="deep">
-    <StageLine stages={areas} label="Discover, understand, trust, engage, act" />
+  <Section id="areas" heading="What we look at." serif="look" tone="deep">
+    <StageRipple stages={areas} label="Discover, understand, trust, engage, act" />
   </Section>
 
-  <Section id="receive" heading="What you'll receive." split>
+  <Section id="receive" heading="What you'll receive." serif="receive." split>
     <div class="receive">
       <div class="stack" style="--stack-gap: var(--space-4)">
         <p>A concise written summary, usually one to two pages:</p>
@@ -73,11 +74,12 @@ const organizationTypes = [
   <Section
     id="deeper"
     heading="Going deeper."
+    serif="deeper."
     intro="Our comprehensive assessment adds depth across your entire presence, a prioritized roadmap and a presentation of the findings. We'll quote it after your preliminary summary."
     tone="alt"
   />
 
-  <Section id="questions" heading="Questions." split>
+  <Section id="questions" heading="Questions." serif="Questions." split>
     <div>
       <Disclosure summary="Why is it complimentary?">
         <p>It's how we find the right projects, and it should be useful whether or not we work together.</p>
@@ -100,6 +102,7 @@ const organizationTypes = [
   <Section
     id="request"
     heading="Request your free assessment."
+    serif="free"
     intro="Tell us about your organization. This should take about five minutes."
     tone="alt"
     split>
