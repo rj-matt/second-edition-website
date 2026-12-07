@@ -85,3 +85,11 @@ test('the hero artwork is decorative and loads first (D65)', async ({ page }) =>
   await expect(art).toHaveAttribute('alt', '');
   await expect(art).toHaveAttribute('fetchpriority', 'high');
 });
+
+test('below 960px the hero artwork sits under the copy, clear of the text', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 900 });
+  await page.goto('/');
+  const lede = await page.locator('.home-hero .lede').boundingBox();
+  const art = await page.locator('.home-hero__art').boundingBox();
+  expect(art!.y).toBeGreaterThanOrEqual(lede!.y + lede!.height);
+});

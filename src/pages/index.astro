@@ -93,7 +93,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         src={heroArt}
         alt=""
         widths={[640, 960, heroArt.width]}
-        sizes="(min-width: 760px) 64vw, 100vw"
+        sizes="(min-width: 960px) 64vw, 100vw"
         loading="eager"
         fetchpriority="high"
       />
@@ -282,7 +282,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .home-hero__action {
     margin-top: var(--space-3);
   }
-  @media (max-width: 759px) {
+  /* Below 960px the artwork sits under the copy: beside it, the planes would
+     run behind the end of the lede at tablet widths. */
+  @media (max-width: 959px) {
     .home-hero {
       align-items: start;
       min-height: 0;
@@ -296,8 +298,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       order: 2;
       height: clamp(280px, 80vw, 400px);
       margin-top: var(--space-2);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
-      mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 85%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 85%, transparent 100%);
     }
   }
 
