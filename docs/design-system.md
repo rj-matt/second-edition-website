@@ -74,5 +74,13 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 - **Capabilities:** `Capabilities.astro` pairs the text list with the convergence drawing. With JavaScript, each title becomes a toggle button (`aria-pressed`); selecting one, or pointing at it, brings its spoke and node forward while the others recede. Labels keep full contrast. Without JavaScript it's a plain list of headings.
 - **One action per composition:** the hero and the closing each have one button; the test window section has one text link.
 
+## Page building blocks (Stillwater Phase 5, D64)
+
+- **`Hero`:** eyebrow, the page's h1 at display size, a lede and at most one action. Artwork goes in the `art` slot, beside the copy from 960px and below it on phones (the Assessment page uses the test window).
+- **`Section`:** `tone` sets the ground (`default`, `alt` or `deep`); put an `OrganicBoundary` above and below a deep band. `split` puts the heading in a narrower left column from 960px. Section headings are display-l.
+- **`CTABand`:** the closing invitation. It brings its own boundary (`from` names the ground above) and runs into the footer, so the page sets `joinFooter`. Home, About and the gallery end with one; pages that end in a form don't.
+- **`StageLine`** also carries short ordered sequences on light grounds, such as the three next steps on the confirmation page.
+- **404:** the full shell, so a broken link still leads everywhere.
+
 - No icon library. Use the glyphs → ↗ ↓ × beside text labels; ↗ marks the assessment call to action (D57).
 - The component specifications (shell, actions, content blocks, forms) are in the design system artifact's Components section.

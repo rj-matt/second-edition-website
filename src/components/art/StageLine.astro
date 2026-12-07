@@ -104,6 +104,8 @@ const { stages, tone = 'dark', label } = Astro.props;
         border-top: var(--stroke-hairline) solid var(--line);
       }
       .stage {
+        /* Keep every stage's dot on the shared rule, whatever its text length */
+        align-content: start;
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: 'index' 'dot' 'title' 'desc';
         row-gap: var(--space-2);

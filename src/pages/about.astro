@@ -1,11 +1,13 @@
 ---
 // About. Copy from the partners' edited Page Drafts doc (Dec 5). No names or
-// photos yet (content decision F4).
+// photos yet (content decision F4). Stillwater layout (Phase 5, D64): the
+// name story in a deep band, and the hallmark beside the partnership.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import ReportList from '../components/ReportList.astro';
 import CTABand from '../components/CTABand.astro';
+import OrganicBoundary from '../components/art/OrganicBoundary.astro';
+import Hallmark from '../components/art/Hallmark.astro';
 import { href } from '../site';
 
 const principles = [
@@ -33,14 +35,16 @@ const principles = [
 
 <BaseLayout
   title="About"
-  description="Second Edition is a creative strategy partnership in the San Francisco Bay Area, helping organizations present the quality of their work online.">
+  description="Second Edition is a creative strategy partnership in the San Francisco Bay Area, helping organizations present the quality of their work online."
+  joinFooter>
   <Hero
     eyebrow="About Second Edition"
     title="A presence that reflects who you are."
     lede="There's often a difference between experiencing an organization firsthand and encountering it online. The quality of its work, the people behind it and the care that goes into what it does aren't always apparent through a screen. Second Edition exists to close that distance."
   />
 
-  <Section id="name" heading="The idea behind our name." alt>
+  <OrganicBoundary from="surface" to="surface-deep" />
+  <Section id="name" heading="The idea behind our name." tone="deep" split>
     <div class="prose">
       <p>
         A second edition isn't necessarily a different story. It's an opportunity to revisit, refine and present that
@@ -52,8 +56,9 @@ const principles = [
       </p>
     </div>
   </Section>
+  <OrganicBoundary from="surface-deep" to="surface" flip />
 
-  <Section id="disciplines" heading="Different disciplines. One direction.">
+  <Section id="disciplines" heading="Different disciplines. One direction." split>
     <div class="prose">
       <p>We bring creative strategy and technical expertise together through a shared approach to digital presence.</p>
       <p>
@@ -64,21 +69,33 @@ const principles = [
     </div>
   </Section>
 
-  <Section id="principles" heading="How we approach our work." alt>
-    <ReportList items={principles} />
+  <Section id="principles" heading="How we approach our work." tone="alt">
+    <ul class="principles" role="list">
+      {
+        principles.map((item) => (
+          <li class="principle">
+            <h3 class="principle__title">{item.title}</h3>
+            <p class="principle__desc">{item.description}</p>
+          </li>
+        ))
+      }
+    </ul>
   </Section>
 
-  <Section id="partnership" heading="A collaborative partnership.">
-    <div class="prose">
+  <Section id="partnership" heading="A collaborative partnership." split>
+    <div class="partnership">
+      <Hallmark size={96} />
+      <div class="prose">
       <p>
         We work alongside you, combining our creative and technical perspectives with your understanding of your
         organization.
       </p>
       <p>We believe in clear communication, transparent costs and giving you ownership of what we create together.</p>
+      </div>
     </div>
   </Section>
 
-  <Section id="location" heading="Based in the Bay Area." alt>
+  <Section id="location" heading="Based in the Bay Area." tone="alt" split>
     <div class="prose">
       <p>
         Second Edition is a creative strategy partnership based in the San Francisco Bay Area, working remotely and
@@ -92,6 +109,7 @@ const principles = [
     text="Request a complimentary preliminary assessment of your digital presence. No commitment. Just a clearer picture."
     actionLabel="Request a free assessment"
     actionHref={href('/assessment')}
+    from="surface-alt"
   />
 </BaseLayout>
 
@@ -100,6 +118,46 @@ const principles = [
     display: grid;
     gap: var(--space-4);
     font-size: var(--size-body-l);
+  }
+  /* Inherits ink-soft on light grounds and Sea Mist in the deep band */
+  :global(.section:not(.section--deep)) .prose {
     color: var(--ink-soft);
+  }
+  .principles {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 760px) {
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-7);
+    }
+  }
+  .principle {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding-top: var(--space-4);
+    border-top: var(--stroke-strong) solid var(--ink);
+    max-width: none;
+  }
+  .principle__title {
+    font-size: var(--size-heading-2);
+    font-weight: 500;
+  }
+  .principle__desc {
+    color: var(--ink-soft);
+  }
+  .partnership {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  @media (min-width: 640px) {
+    .partnership {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
   }
 </style>

@@ -2,4 +2,4 @@
 export const pages = ['/', '/assessment', '/request-received', '/about', '/contact', '/gallery', '/404'] as const;
 
 // Pages that render the full header, menu and footer.
-export const pagesWithShell = ['/', '/gallery'] as const;
+export const pagesWithShell = ['/', '/assessment', '/request-received', '/about', '/contact', '/gallery', '/404'] as const;

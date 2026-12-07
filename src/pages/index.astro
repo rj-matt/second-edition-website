@@ -9,6 +9,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
+import CTABand from '../components/CTABand.astro';
 import TextLink from '../components/TextLink.astro';
 import Capabilities from '../components/Capabilities.astro';
 import HeroPlanes from '../components/art/HeroPlanes.astro';
@@ -201,23 +202,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <!-- 7. Closing invitation, resolving into the footer -->
-  <OrganicBoundary from="surface-alt" to="surface-deep" />
-  <section id="audiences" class="home-closing" aria-labelledby="closing-heading">
-    <div class="container home-closing__inner">
-      <h2 id="closing-heading">Good work deserves to be seen.</h2>
-      <div class="home-closing__copy">
-        <p>
-          We work with established businesses, independent professionals, churches and nonprofits that want their
-          online presence to better reflect who they are.
-        </p>
-        <p>
-          Whether you're growing, starting something new or simply ready for a change, we'll help you find the right
-          direction.
-        </p>
-      </div>
-      <Button variant="on-deep" href={href('/assessment')}>Request a free assessment</Button>
-    </div>
-  </section>
+  <CTABand
+    id="audiences"
+    heading="Good work deserves to be seen."
+    actionLabel="Request a free assessment"
+    actionHref={href('/assessment')}
+    from="surface-alt">
+    <p>
+      We work with established businesses, independent professionals, churches and nonprofits that want their online
+      presence to better reflect who they are.
+    </p>
+    <p>
+      Whether you're growing, starting something new or simply ready for a change, we'll help you find the right
+      direction.
+    </p>
+  </CTABand>
 </BaseLayout>
 
 <style>
@@ -477,42 +476,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .home-ownership__head {
       position: sticky;
       top: var(--space-6);
-    }
-  }
-
-  /* 7. Closing */
-  .home-closing {
-    background: var(--surface-deep);
-    color: var(--on-deep);
-    padding-block: var(--space-6) var(--space-8);
-  }
-  .home-closing__inner {
-    display: grid;
-    gap: var(--space-5);
-    justify-items: start;
-  }
-  .home-closing h2 {
-    color: var(--on-deep);
-    font-size: var(--size-display-xl);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    max-width: 14ch;
-  }
-  .home-closing__copy {
-    display: grid;
-    gap: var(--space-4);
-    max-width: 38rem;
-    color: var(--on-deep-soft);
-  }
-  .home-closing__copy p {
-    font-size: var(--size-body-l);
-  }
-  .home-closing :global(.btn) {
-    margin-top: var(--space-3);
-  }
-  @media (min-width: 960px) {
-    .home-closing__inner {
-      padding-inline-start: calc(100% / 12);
     }
   }
 </style>

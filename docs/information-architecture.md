@@ -42,15 +42,15 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 
 Selected work is left out until written permission is on file (D53). The partners section waits for bios.
 
-**Assessment**, in order:
-1. Hero.
-2. What you'll receive.
-3. What we look at.
-4. What it doesn't include (no scores, no full technical audit, no design work, no sales pressure).
-5. A preview of the sample summary.
-6. The paid comprehensive assessment (quoted, no price).
-7. FAQ.
-8. The request form.
+**Assessment**, in order (Stillwater Phase 5, D64):
+1. Hero: "See your presence the way others do.", the lede, one action to the form, and the test window.
+2. What we look at (`#areas`): the five areas on the stage line, in a deep band.
+3. What you'll receive (`#receive`): the summary's four parts, and what it isn't.
+4. Going deeper (`#deeper`): the comprehensive assessment, quoted after the summary (no price).
+5. Questions (`#questions`).
+6. The request form (`#request`).
+
+The sample summary preview waits for written permission (D41).
 
 **Services:**
 - Intro.
@@ -63,12 +63,16 @@ Selected work is left out until written permission is on file (D53). The partner
 - An index, with real projects first and concept work labeled.
 - Case studies in a fixed order: where they started, what we kept, what we changed, what happened next. Use real outcomes only, with written permission.
 
-**About:**
-- The name and tagline.
-- The partners.
-- The four commitments.
-- How we use AI.
-- What we don't do.
+**About**, in order (Stillwater Phase 5, D64):
+1. Hero: "A presence that reflects who you are."
+2. The idea behind our name, in a deep band.
+3. Different disciplines. One direction.
+4. How we approach our work: the four principles.
+5. A collaborative partnership, signed with the hallmark.
+6. Based in the Bay Area.
+7. Closing: "Start with a conversation.", flowing into the footer.
+
+The partners, how we use AI and what we don't do wait for the partners' copy. The four commitments live on Home (D55).
 
 ## Assessment request form
 
