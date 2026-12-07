@@ -2,7 +2,8 @@
 // Home (Stillwater Phase 4, D61-D63; Phase 7, D67-D69). One composition from
 // the hero artwork to the footer, each section with one dominant idea at its
 // own scale: the hero, a full-width statement over the five stages, the
-// transformation demo (Phase 8, D71), the capabilities, the approach, a
+// transformation demo (Phase 8, D71), the capabilities as a glass sculpture
+// and the approach as one form resolving (Phase 9, D72), a
 // typographic index of the ways to
 // work, the commitments as a quiet centred stack, and a closing invitation
 // signed with the mark. Bands meet at straight edges; the only organic
@@ -19,6 +20,10 @@ import Capabilities from '../components/Capabilities.astro';
 import DeepField from '../components/art/DeepField.astro';
 import { Image } from 'astro:assets';
 import heroArt from '../assets/pacific/hero.webp';
+import approachUnderstand from '../assets/pacific/approach-1.webp';
+import approachRefine from '../assets/pacific/approach-2.webp';
+import approachCreate from '../assets/pacific/approach-3.webp';
+import approachSustain from '../assets/pacific/approach-4.webp';
 import StageLine from '../components/art/StageLine.astro';
 import TransformationDemo from '../components/TransformationDemo.astro';
 import Hallmark from '../components/art/Hallmark.astro';
@@ -42,23 +47,29 @@ const capabilities = [
   { title: 'Systems', description: 'What connects everything together. Inquiry forms, booking and simple follow-up.' },
 ];
 
+// Each step is drawn as one glass form at a different stage (Phase 9, D72):
+// loose ribbons, aligning, resolved, then resolved and aged well.
 const approach = [
   {
     title: 'Understand',
+    art: approachUnderstand,
     description: 'We begin by getting to know your organization, your audience and your existing digital presence.',
   },
   {
     title: 'Refine',
+    art: approachRefine,
     description:
       'Together, we establish a direction and prioritize the improvements that will make the most meaningful difference.',
   },
   {
     title: 'Create',
+    art: approachCreate,
     description:
       'We bring that direction to life through thoughtful design, creative content and the technology behind it.',
   },
   {
     title: 'Sustain',
+    art: approachSustain,
     description: 'We equip you with the tools to maintain your presence and offer continued support where needed.',
   },
 ];
@@ -168,11 +179,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
         {
           approach.map((step, i) => (
             <li class="step">
-              <span class="step__index" aria-hidden="true">
-                {pad(i + 1)}
-              </span>
-              <h3 class="step__title">{step.title}</h3>
-              <p class="step__desc">{step.description}</p>
+              <div class="step__art" aria-hidden="true">
+                <Image
+                  src={step.art}
+                  alt=""
+                  widths={[300, 600, 905]}
+                  sizes="(min-width: 1100px) 290px, (min-width: 760px) 44vw, 36vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="step__body">
+                <span class="step__index" aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                <h3 class="step__title">{step.title}</h3>
+                <p class="step__desc">{step.description}</p>
+              </div>
             </li>
           ))
         }
@@ -405,13 +428,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
     display: grid;
     gap: var(--space-6);
   }
+  /* Each step: its picture, then the rule and the words. On phones the
+     picture sits beside the words; from 760px it stands above them. The
+     pictures share the page's porcelain ground, so the forms float. */
   .step {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-4);
+    align-items: start;
+    align-content: start;
+    max-width: none;
+  }
+  .step__art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .step__body {
     display: grid;
     gap: var(--space-2);
     align-content: start;
     padding-top: var(--space-4);
     border-top: var(--stroke-strong) solid var(--ink);
-    max-width: none;
   }
   .step__index {
     font-family: var(--font-mono);
@@ -429,6 +467,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (min-width: 760px) {
     .steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--space-7);
+    }
+    .step {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
     }
   }
   @media (min-width: 1100px) {

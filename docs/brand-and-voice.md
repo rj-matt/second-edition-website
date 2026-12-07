@@ -7,7 +7,7 @@ Guiding principle: clarity through refinement. It's architectural modernism with
 - **References:** Reference 01 (porcelain hero, sweeping sea-glass planes, a dark process band, a test-window section) is the primary authority. Reference 02 only shows how digital artifacts can sit inside the abstract language. Its density, floating cards and "+42%" metric are not used.
 - **Graphic devices:** organic boundaries, layered perspectives, the test window (for the assessment), the transformation demo (an invented before and after, D71), alignment (rules and shared axes), and the hallmark (the monogram in Sandstone beside the commitments).
 - **Balance:** about 70% abstract art and 30% recognizable digital and creative subject matter.
-- **Artwork:** generated images for the hero (since Phase 8, ribbons that fold like the mark), the test window's field and the deep bands (D65); the organic boundaries, stage line, convergence, hallmark and the test window's aperture are drawn in code as SVG.
+- **Artwork:** generated images for the hero (since Phase 8, ribbons that fold like the mark), the test window's field, the deep bands (D65), and since Phase 9 the capabilities sculpture, the four approach steps and the glass mark in the closing band (D72): one family of matte, frosted-glass ribbons in the Pacific palette with fine Sandstone edges. The organic boundaries, stage line, hallmark and the test window's aperture are drawn in code as SVG.
 - **Earlier directions:** Test Window, Hallmark and Alignment were explored in planning. The Test Window hybrid (D17) was used until Dec 6. Their best devices live on inside Stillwater.
 
 ## The mark
@@ -15,8 +15,8 @@ Guiding principle: clarity through refinement. It's architectural modernism with
 The mark is the partners' updated E-in-S (D67): two ribbons folding into one another, with tapered, blade-like ends. It comes as a gradient version (Deep Pacific through Tidal to Sea Glass), a flat ink version and black.
 
 - **Lockup:** the mark beside "second *edition*": "second" in DM Sans, "edition" in DM Serif Display italic. On light grounds "edition" is Tidal in print and large uses, and Petrol on screen at small sizes (Tidal is only 3.2:1 on Porcelain; Petrol is 6.4:1); the mark is the gradient version; on dark bands the mark is flat Porcelain and "edition" is Sea Glass. The site sets the wordmark as live text, so it stays sharp at every size. Horizontal and stacked lockups exist as supplied files.
-- **Where the mark appears:** the header and footer lockups, the favicon (ink), the hallmark (Sandstone, inside a single hairline ring) and the closing band, where it's set large, low in contrast and cropped by the right edge.
-- **Still to come:** the supplied files are raster. A vector redraw, with a simplified version for 16–32px, is still needed (D25), and a commissioned artistic interpretation of the mark will replace the cropped closing mark.
+- **Where the mark appears:** the header and footer lockups, the favicon (ink), the hallmark (Sandstone, inside a single hairline ring) and the closing band, where it's cast in glass, set large, low-key and cropped by the right edge (D72).
+- **Still to come:** the supplied files are raster. A vector redraw, with a simplified version for 16–32px, is still needed (D25).
 - **Retired:** the founders' prototype mark and the Instrument Sans wordmark (D67).
 
 ## Palette

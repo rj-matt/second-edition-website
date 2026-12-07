@@ -70,15 +70,16 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 | `StageLine` | Alignment | Stages on one shared axis: horizontal from 760px, vertical below; an ordered list underneath |
 | `TestWindow` | Test window | The assessment: a clear aperture drawn in SVG over the generated field image, with a tidy listing inside. On the Assessment page and the gallery; Home uses the transformation demo instead (D71) |
 | `DeepField` | Oceanic depth | The generated field behind deep bands |
-| `Convergence` | Convergence | Six capabilities on one organic ring joined to a shared centre; pair it with a text list |
+| `Sculpture` | Convergence | Six glass ribbons, one per capability, stacked into one form (D72). Generated layers rather than SVG; pair it with the capability list |
 | `Hallmark` | Hallmark | The mark in Sandstone inside a single hairline ring, beside the commitments (D67) |
 
 ## Homepage composition (Stillwater Phase 4, D61–D63)
 
 - **Rhythm:** porcelain hero → deep band → porcelain → alternate band → porcelain → alternate band → deep closing. Bands meet at straight edges; the only organic boundary leads into the closing band (D69), which runs straight into the footer (`joinFooter` on `BaseLayout`). A joined footer marks the seam with a straight Sandstone hairline at content width; a footer on its own keeps its Sandstone curve.
-- **One dominant idea per section, each at its own scale (Phase 7):** the hero artwork; the presence statement at `size-display-2xl` over the stage line; the transformation demo (Phase 8); the capabilities drawing; the four steps; the ways to work as a large-type index (names at display-xl, descriptions small beside them); the commitments as a narrow centred stack under the hallmark; and the closing band signed with the mark.
+- **One dominant idea per section, each at its own scale (Phase 7):** the hero artwork; the presence statement at `size-display-2xl` over the stage line; the transformation demo (Phase 8); the capabilities sculpture; the four steps, each with its glass form (Phase 9); the ways to work as a large-type index (names at display-xl, descriptions small beside them); the commitments as a narrow centred stack under the hallmark; and the closing band signed with the mark.
 - **Hero:** copy on the left over porcelain; the artwork fills the right 64% and fades in from the top, so it never sits behind the header links. Below 960px the artwork moves under the copy: beside it at tablet widths, the planes ran behind the end of the lede (Phase 6).
-- **Capabilities:** `Capabilities.astro` pairs the text list with the convergence drawing. With JavaScript, each title becomes a toggle button (`aria-pressed`); selecting one, or pointing at it, brings its spoke and node forward while the others recede. Labels keep full contrast. Without JavaScript it's a plain list of headings.
+- **Capabilities:** `Capabilities.astro` pairs the text list with the glass sculpture (D72): Infrastructure at the base, then Systems, Visibility, Media, Experience and Identity at the top, so the list reads top to bottom as the sculpture does. With JavaScript, each title becomes a toggle button (`aria-pressed`); selecting one, or pointing at it, keeps its ribbon at full strength while the others fade to 20%. Labels keep full contrast. Without JavaScript it's a plain list of headings beside the whole sculpture.
+- **Approach (D72):** each of the four steps has a portrait picture of one glass form at a different stage: loose ribbons with construction lines (Understand), aligning (Refine), resolved with a Sandstone edge (Create), and the same form warmer with a second Sandstone edge (Sustain). Steps 2 to 4 share one geometry, so the row reads as one form resolving. The pictures stand above the rule from 760px and beside the words on phones. They share the page's porcelain ground, so the forms float; decorative, as the words carry the meaning.
 - **One action per composition:** the hero and the closing each have one button; the assessment section has one text link.
 - **Transformation demo (Phase 8, D71):** `TransformationDemo.astro` shows an invented bakery, Fennel & Rye, before and after a refresh in three touchpoints: its search listing, its homepage and its custom-cake inquiry. Screens live in `src/components/demo/` and are built in HTML and CSS at real phone sizes, so the "after" doubles as a sample of our work. They're pictures: `aria-hidden` and `inert`, with spans in place of links and fields. The meaning is in text beside them: a caption for the state shown and a "What changed" list tagged with the assessment stages. With JavaScript the touchpoints are tabs (arrow keys, Home, End) and a Before/After pair of `aria-pressed` buttons switches the screen with a quick crossfade (none under reduced motion); the caption is a polite live region. Without JavaScript every touchpoint shows before and after side by side. It's always labelled "Invented example". The screens use the `demo-*` tokens only: a generic listing app and older template site in system fonts, and the bakery's own warm palette with DM Serif Display. Second Edition's interface never uses them.
 - **Buttons (D68):** a firm block with 2px corners, 52px tall. Forward links (primary and on-deep) end in → , which moves 3px on hover unless reduced motion is on. Secondary buttons, such as "Return to home", have no arrow.
@@ -87,7 +88,7 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 
 - **`Hero`:** eyebrow, the page's h1 at display size, a lede and at most one action. Artwork goes in the `art` slot, beside the copy from 960px and below it on phones (the Assessment page uses the test window).
 - **`Section`:** `tone` sets the ground (`default`, `alt` or `deep`); a deep band meets its neighbours at straight edges (D69). `split` puts the heading in a narrower left column from 960px. Section headings are display-l.
-- **`CTABand`:** the closing invitation. It brings the page's one boundary (`from` names the ground above), carries the mark large and cropped by the right edge (below the copy on phones, so text never crosses it), and runs into the footer, so the page sets `joinFooter`. Home, About and the gallery end with one; pages that end in a form don't.
+- **`CTABand`:** the closing invitation. It brings the page's one boundary (`from` names the ground above), carries the mark cast in glass, large and cropped by the right edge (below the copy on phones, so text never crosses it; from 960px the copy is held to 34rem so it stays clear of the glass), and runs into the footer, so the page sets `joinFooter`. Home, About and the gallery end with one; pages that end in a form don't.
 - **`StageLine`** also carries short ordered sequences on light grounds, such as the three next steps on the confirmation page.
 - **404:** the full shell, so a broken link still leads everywhere.
 
@@ -96,14 +97,17 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 
 ## Artwork images (D65)
 
-Generated from the prompts in the Pacific review and kept in `src/assets/pacific/`. Astro serves them as responsive WebP. Text, logos and headlines are never part of an image.
+Generated from the prompts in the Pacific review (Phase 9: in ChatGPT from Claude's prompts, Dec 7) and kept in `src/assets/pacific/`. The raw files aren't kept in the repository; the chats can export them again. Astro serves them as responsive WebP. Text, logos and headlines are never part of an image.
 
 | File | Where | Preparation |
 | --- | --- | --- |
 | `hero.webp` | Home hero, right side; below the copy on phones | Ribbons folding like the mark, in Petrol, Tidal and Sea Glass with a Sandstone edge (Phase 8, from the partners). Flat area matched to Porcelain and smoothed; fades in at the top, the copy side and the bottom. Checked clear of the hero text from 960px to 1920px |
 | `window.webp` | Behind the test window aperture | Flat area matched to Porcelain |
 | `deep-band.webp` | Deep bands (Home presence, Assessment areas, About name story) | Softened, and the glow toned down so Sea Glass text keeps 4.8:1 anywhere |
-| `mark-gradient.webp` | The header lockup and the closing band | The supplied gradient mark, trimmed. Interim until the vector redraw and the commissioned closing artwork (D67) |
+| `mark-gradient.webp` | The header lockup | The supplied gradient mark, trimmed. Interim until the vector redraw (D25, D67) |
+| `cap-layer-1.webp` … `cap-layer-6.webp` | The capabilities sculpture | Six transparent layers cut from one shared 1205 × 844 canvas, each cropped to its own box and placed by percentage. Layer 2 (Systems) toned from Tidal towards Petrol so the six run dark to light (D72) |
+| `approach-1.webp` … `approach-4.webp` | The four approach steps | One shared 4:5 crop so the forms line up. Flat area matched to Porcelain and smoothed (D72) |
+| `closing-monogram.webp` | The closing band | The mark cast in glass, from the partners' gradient mark as reference. Ground matched to Deep Pacific, shown at 80% opacity (D72) |
 | `public/share.jpg` | Link previews (once `site` is set) | Headline and wordmark composited onto the share artwork, 2400 × 1260 |
 
 ## Accessibility checks (Phase 6)
@@ -112,6 +116,6 @@ Run on every page at phone and desktop sizes, in addition to axe and Lighthouse 
 
 - **Keyboard:** every stop has a visible 2px ring, is on screen and isn't covered; the skip link comes first. Standalone links and buttons are at least 44px tall, checkboxes 24px.
 - **Reflow:** no sideways scrolling at 320px (1280px at 400% zoom), including with the wider text spacing of WCAG 1.4.12. Headings wrap long words.
-- **Text over images:** measured on the rendered page at 390, 760, 900, 1024, 1280, 1440 and 1920px. The lowest is 4.76:1, Sea Glass text over a deep field.
+- **Text over images:** measured on the rendered page at 390, 760, 900, 1024, 1280, 1440 and 1920px. The lowest is 4.76:1, Sea Glass text over a deep field. The closing band's text, measured line by line over the glass mark at 14 widths from 390 to 1920px, never drops below 6.4:1 (Phase 9).
 - **Reduced motion:** nothing moves, and every state is complete at rest.
 - **Open:** errors use the browser's own validation. Inline messages linked with `aria-describedby` and an error summary aren't built yet.
