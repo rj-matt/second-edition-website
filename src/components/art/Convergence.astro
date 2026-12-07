@@ -3,8 +3,10 @@
 // ring, each joined to a shared centre, "one coherent presence". Every
 // capability also touches its neighbours, showing they depend on each other.
 // The labels are drawn, but the list beside it in the page carries the words
-// for assistive technology, so the drawing is decorative. Phase 4 adds the
-// highlight-on-select interaction.
+// for assistive technology, so the drawing is decorative. A capability can be
+// highlighted from outside: set `data-active` on the wrapper to its index
+// (see Capabilities.astro), and its spoke and node come forward while the
+// rest recede.
 interface Props {
   id: string;
   labels?: string[];
@@ -54,9 +56,10 @@ const anchor = (angle: number) => {
     <circle cx={cx} cy={cy} r="150" fill={`url(#${g('core')})`}></circle>
     <path class="ring" d={`${ring} Z`}></path>
     {
-      points.map((p) => (
+      points.map((p, i) => (
         <path
           class="spoke"
+          data-cap={i}
           d={`M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${((p.x + cx) / 2 + (p.y - cy) * 0.12).toFixed(1)} ${((p.y + cy) / 2 - (p.x - cx) * 0.12).toFixed(1)} ${cx} ${cy}`}
         />
       ))
@@ -65,8 +68,8 @@ const anchor = (angle: number) => {
     <circle class="core-dot" cx={cx} cy={cy} r="5"></circle>
     <text class="core-label" x={cx} y={cy + 72} text-anchor="middle">{centre}</text>
     {
-      points.map((p) => (
-        <g>
+      points.map((p, i) => (
+        <g class="node-group" data-cap={i}>
           <circle class="node-halo" cx={p.x} cy={p.y} r="13" />
           <circle class="node" cx={p.x} cy={p.y} r="6" />
           <text
@@ -131,7 +134,35 @@ const anchor = (angle: number) => {
       stroke: var(--surface);
       stroke-width: 6px;
     }
+    /* Highlight (D62): the selected capability's spoke and node come
+       forward; the others recede. Opacity and stroke only, so nothing moves. */
+    .spoke,
+    .node-group circle {
+      transition:
+        opacity var(--duration-reveal) var(--ease-out),
+        stroke var(--duration-reveal) var(--ease-out);
+    }
+    .node-halo {
+      transition: fill var(--duration-reveal) var(--ease-out);
+    }
+    /* Labels keep full contrast; only lines and nodes recede. */
+    .convergence[data-active] .spoke:not(.is-active),
+    .convergence[data-active] .node-group:not(.is-active) circle {
+      opacity: 0.35;
+    }
+    .convergence[data-active] .spoke.is-active {
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+    .convergence[data-active] .is-active .node-halo {
+      fill: var(--mist);
+      stroke: var(--accent);
+    }
     .core-label {
+      paint-order: stroke;
+      stroke: var(--surface);
+      stroke-width: 5px;
+      stroke-linejoin: round;
       font-family: var(--font-mono);
       font-size: 13px;
       letter-spacing: 0.06em;

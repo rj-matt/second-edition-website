@@ -23,24 +23,24 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 
 ## Navigation
 
-- **Desktop:** the monogram with the lowercase wordmark "second edition", then Approach · Services · About, then an outlined **Request an assessment ↗** button (D54, D57). Approach and Services link to sections on the homepage, and Work stays hidden. The header sits at the top of the page and scrolls away with it; on the homepage it will lie over the hero artwork (Phase 4).
+- **Desktop:** the monogram with the lowercase wordmark "second edition", then Approach · Services · About, then an outlined **Request an assessment ↗** button (D54, D57). Approach and Services link to sections on the homepage, and Work stays hidden. The header sits at the top of the page on the porcelain ground and scrolls away with it. On the homepage the hero artwork fades in just below it rather than lying behind the links (D61).
 - **Under 960px:** the lockup, the assessment button (shortened to "assessment ↗" under 520px, keeping "Request an assessment" as its accessible name) and a **Menu** button. The menu opens a full-screen list. The assessment button is never hidden inside the menu.
 - **Footer:** a dark Stillwater band containing the lockup, descriptor and service area, an Explore list (Approach, Services, About, Contact, Free assessment), and a Contact column (email once it exists, a link to the contact form, and the legal pages once they exist). It's also where the Menu link goes when JavaScript is off.
 - **Every page:** a skip link comes first.
 
 ## Page structures
 
-**Home**, in order:
-1. Hero: "Bring the quality of your work into view.", a lede, the primary and secondary actions, and the test-window figure.
-2. Recognition: three common situations.
-3. How it works: three numbered steps.
-4. What we look at: the five stages as a report list.
-5. Ways to work with us: the five engagements.
-6. Selected work: real projects, or the sample summary until they're approved.
-7. Commitments.
-8. Who we work with.
-9. The two partners.
-10. A closing call to action: "Start with a test window."
+**Home**, in order (Stillwater Phase 4, D61–D63):
+1. Hero: "Your business, in its finest edition.", the lede, one action (Request a free assessment), and the hero planes artwork.
+2. Presence (`#presence`), a deep band between organic boundaries: "Your reputation deserves a presence to match." and the five stages, Discover → Act, on one axis.
+3. Free assessment (`#assessment`): "See what's possible." beside the test window, linking to the assessment page.
+4. Capabilities (`#services`): "The complete picture." with the six areas beside the convergence drawing. Selecting an area highlights it in the drawing.
+5. Approach (`#approach`): the four steps, Understand → Sustain.
+6. Ways to work (`#engagements`): the five engagements.
+7. Commitments (`#ownership`): "Built for you. Owned by you." with the hallmark and the four commitments.
+8. Closing (`#audiences`): "Good work deserves to be seen.", who we work with, and the assessment action, flowing into the footer.
+
+Selected work is left out until written permission is on file (D53). The partners section waits for bios.
 
 **Assessment**, in order:
 1. Hero.
