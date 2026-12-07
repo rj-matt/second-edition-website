@@ -140,6 +140,11 @@ test('every page heading sets one word in the serif accent, without changing its
   }
   await page.goto('/');
   await expect(page.locator('#approach-heading')).toHaveText('A more considered approach.');
+  // The hero title is the one heading set wholly in the serif (D77)
+  const title = await page.locator('#home-title').evaluate((el) => getComputedStyle(el));
+  expect(title.fontFamily).toContain('DM Serif Display');
+  expect(title.fontStyle).toBe('italic');
+  expect(title.textTransform).toBe('none');
   await expect(page.locator('#approach-heading .serif')).toHaveText('considered');
   await expect(page.locator('#services-heading .serif')).toHaveText('complete');
   await expect(page.locator('#audiences-heading')).toHaveText('Good work deserves to be seen.');

@@ -177,7 +177,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <DeepField />
     <div class="container home-deep__inner">
       <div class="home-presence">
-        <h2 id="presence-heading" class="home-presence__title">Your reputation deserves a presence to <em class="serif">match.</em></h2>
+        <h2 id="presence-heading" class="home-presence__title">Your reputation deserves a <em class="serif">presence</em> to match.</h2>
         <div class="home-presence__copy">
           <p>The way people experience your organization often begins long before they walk through your doors.</p>
           <p>
@@ -370,12 +370,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .home-hero__copy :global(.eyebrow) {
     margin-top: calc(-1 * var(--space-2));
   }
+  /* The tagline as a title: the whole line in the serif, in its own case,
+     with "Digital Presence." in the accent (D77) */
   .home-hero__title {
     margin-top: var(--space-4);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
     font-size: var(--size-heading-1);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    text-transform: lowercase;
+    line-height: 1.1;
+    letter-spacing: 0;
   }
   .home-hero__copy .lede {
     max-width: 30rem;
@@ -426,14 +430,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .home-deep__inner {
     display: grid;
-    gap: var(--space-9);
+    gap: var(--space-8);
   }
   .home-presence {
     display: grid;
     gap: var(--space-6);
   }
   .home-presence__title {
-    font-size: var(--size-display-2xl);
+    font-size: var(--size-display-xl);
     line-height: 1;
     letter-spacing: -0.035em;
     font-weight: 400;
