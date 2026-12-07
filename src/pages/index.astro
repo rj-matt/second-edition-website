@@ -24,18 +24,19 @@ import approachUnderstand from '../assets/pacific/approach-1.webp';
 import approachRefine from '../assets/pacific/approach-2.webp';
 import approachCreate from '../assets/pacific/approach-3.webp';
 import approachSustain from '../assets/pacific/approach-4.webp';
-import StageRipple from '../components/art/StageRipple.astro';
+import JourneyRibbon from '../components/art/JourneyRibbon.astro';
 import TransformationDemo from '../components/TransformationDemo.astro';
 import Hallmark from '../components/art/Hallmark.astro';
 import { href } from '../site';
 
 // The assessment's five areas (D14), worded as on the assessment page.
+// The five audience outcomes (D14), as the partners wrote them (D78)
 const stages = [
-  { title: 'Discover', description: 'How people find you: search, maps, listings and social profiles.' },
-  { title: 'Understand', description: "Whether it's clear what you do, who it's for and where." },
-  { title: 'Trust', description: 'What reviews, imagery and consistency say about you.' },
-  { title: 'Engage', description: 'How easily people can ask, call, book or visit.' },
-  { title: 'Act', description: 'What happens once someone reaches out.' },
+  { title: 'Discover', description: 'Be found.' },
+  { title: 'Understand', description: 'Be understood.' },
+  { title: 'Trust', description: 'Inspire confidence.' },
+  { title: 'Engage', description: 'Make connection easy.' },
+  { title: 'Act', description: 'Turn interest into action.' },
 ];
 
 // Each subtitle is the question the area answers; `detail` answers it and
@@ -146,7 +147,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   title="Second Edition · Creative strategy partners, SF Bay Area"
   description="We bring strategy, design and technology together so your digital presence reflects the quality of your work. Start with a free assessment."
   joinFooter
-  headerBrand={false}>
+  headerBrand={false}
+  headerAction={false}>
   <!-- 1. Hero: copy on porcelain, the planes sweeping in from the right -->
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero__art">
@@ -162,7 +164,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="container home-hero__copy">
       <Wordmark link={false} size="xl" />
       <Eyebrow>Creative strategy partners · San Francisco Bay Area</Eyebrow>
-      <h1 id="home-title" class="home-hero__title">Designing your <em class="serif">Digital Presence.</em></h1>
+      <h1 id="home-title" class="home-hero__title">Designing your Digital Presence.</h1>
       <p class="lede">
         We integrate strategy, design and technology to shape how you are discovered, understood and experienced online.
       </p>
@@ -172,23 +174,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- 2. Presence: one statement at full width over the five stages -->
+  <!-- 2. Presence: the statement and its copy side by side, over the ribbon
+       of the five audience outcomes (D78) -->
   <section id="presence" class="home-deep" aria-labelledby="presence-heading">
     <DeepField />
     <div class="container home-deep__inner">
       <div class="home-presence">
         <h2 id="presence-heading" class="home-presence__title">Your reputation deserves a <em class="serif">presence</em> to match.</h2>
         <div class="home-presence__copy">
-          <p>The way people experience your organization often begins long before they walk through your doors.</p>
           <p>
-            Your website, social media, search results and the details in between all contribute to that impression.
-            When they work together, people have a clearer understanding of who you are, what you offer and why it
-            matters.
+            Every digital encounter shapes how people perceive your organization. Your website, social media, search
+            results and customer interactions should tell the same story.
           </p>
-          <p class="home-presence__last">We help bring those pieces together.</p>
+          <p class="home-presence__last">We bring those experiences together.</p>
         </div>
       </div>
-      <StageRipple stages={stages} label="Discover, understand, trust, engage, act" />
+      <JourneyRibbon stages={stages} label="Discover, understand, trust, engage, act" />
     </div>
   </section>
 
@@ -361,25 +362,42 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .home-hero__copy > * {
     max-width: 34rem;
   }
-  /* The name leads in capitals, then the descriptor, then the tagline as a
-     lowercase subtitle (D74). The tagline's words stay as D66 set them; only
-     the case is styled. */
+  /* The name leads, set large in its two faces, with the descriptor
+     directly under it; then, after a clear pause, the tagline in plain
+     sans, so the lockup is the one expressive element (D78) */
   .home-hero__copy :global(.wordmark) {
     max-width: none;
   }
   .home-hero__copy :global(.eyebrow) {
     margin-top: calc(-1 * var(--space-2));
   }
-  /* The tagline as a title: the whole line in the serif, in its own case,
-     with "Digital Presence." in the accent (D77) */
   .home-hero__title {
-    margin-top: var(--space-4);
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
+    margin-top: var(--space-6);
     font-size: var(--size-heading-1);
-    line-height: 1.1;
-    letter-spacing: 0;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  /* A brief arrival for the lockup: the mark fades in as the name settles.
+     Text never fades, so it's at full contrast from the first frame; the
+     tagline and the action don't move at all */
+  @media (prefers-reduced-motion: no-preference) {
+    .home-hero__copy :global(.wordmark) {
+      animation: hero-settle var(--duration-reveal) var(--ease-out) both;
+    }
+    .home-hero__copy :global(.wordmark .mark) {
+      animation: hero-mark var(--duration-slow) var(--ease-out) both;
+    }
+  }
+  @keyframes hero-settle {
+    from {
+      transform: translateY(var(--space-2));
+    }
+  }
+  @keyframes hero-mark {
+    from {
+      opacity: 0;
+    }
   }
   .home-hero__copy .lede {
     max-width: 30rem;
@@ -430,7 +448,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .home-deep__inner {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-7);
   }
   .home-presence {
     display: grid;
@@ -438,31 +456,34 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .home-presence__title {
     font-size: var(--size-display-xl);
-    line-height: 1;
+    line-height: 1.02;
     letter-spacing: -0.035em;
     font-weight: 400;
     max-width: 15ch;
   }
   .home-presence__copy {
     display: grid;
+    align-content: start;
     gap: var(--space-4);
+    max-width: 34rem;
     color: var(--on-deep-soft);
   }
   .home-presence__last {
+    font-weight: 600;
     color: var(--on-deep);
   }
-  /* From 960px the copy steps in under the statement, in the right half */
+  /* From 960px the copy stands beside the statement, its first line level
+     with the statement's, across a hairline */
   @media (min-width: 960px) {
     .home-presence {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--space-5);
-    }
-    .home-presence__title {
-      grid-column: 1 / span 11;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-8);
+      align-items: start;
     }
     .home-presence__copy {
-      grid-column: 7 / -1;
-      max-width: 34rem;
+      padding-block: var(--space-2);
+      padding-left: var(--space-7);
+      border-left: var(--stroke-hairline) solid color-mix(in srgb, var(--mist) 40%, transparent);
     }
   }
 

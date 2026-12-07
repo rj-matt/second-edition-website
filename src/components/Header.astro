@@ -7,6 +7,8 @@
 // it at display size just below (D74). The phone menu keeps it.
 // The assessment button shows from 960px; on phones the header is the
 // lockup and Menu only, and the menu carries the assessment link.
+// `action={false}` leaves the button out: the homepage hero carries the same
+// action just below, so it isn't repeated in the first screen (D78).
 // Without JavaScript, "Menu" links to the footer navigation. With JavaScript
 // it opens a full-screen modal <dialog> that traps focus, closes on Escape
 // and returns focus to the Menu button.
@@ -19,6 +21,7 @@ interface Props {
   overlay?: boolean;
   tone?: 'dark' | 'light';
   brand?: boolean;
+  action?: boolean;
 }
 const {
   items = site.nav,
@@ -26,6 +29,7 @@ const {
   overlay = false,
   tone = 'dark',
   brand = true,
+  action = true,
 } = Astro.props;
 // The build writes pages as files (about.html), so compare paths without
 // the extension or a trailing slash.
@@ -55,9 +59,13 @@ const isCurrent = (path: string) => {
       </ul>
     </nav>
     <div class="site-header__actions">
-      <a class="header-cta" href={href(site.assessment.href)}>
-        Request an assessment <span aria-hidden="true">→</span>
-      </a>
+      {
+        action && (
+          <a class="header-cta" href={href(site.assessment.href)}>
+            Request an assessment <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
       <a class="menu-toggle" href="#footer-nav" data-menu-open aria-haspopup="dialog">Menu</a>
     </div>
   </div>
