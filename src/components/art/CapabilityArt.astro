@@ -1,15 +1,19 @@
 ---
-// Capabilities art (Stillwater Phase 9, D72). At rest: one glass form of six
-// ribbons, the whole presence. Each capability also has its own glass object
-// in the same frame (a seal for Identity, a phone for Experience, a lens for
-// Media, a map pin for Visibility, a stepped plinth for Infrastructure, linked
-// rings for Systems). The list's script sets `data-active` on the frame and
-// `is-active` on one object, which crossfades in over the whole form.
-// Decorative: the capability list beside it carries the words. `order` gives
-// the capability titles in the list's order, so each object's `data-cap`
-// matches its list item.
+// Capabilities art (Stillwater Phase 9, D72): one glass object per
+// capability (a seal for Identity, a phone for Experience, a lens for Media,
+// a map pin for Visibility, a stepped plinth for Infrastructure, linked rings
+// for Systems). At rest the six sit together in the list's order, three over
+// three: the complete picture. The list's script sets `data-active` on the
+// frame and `is-active` on one object, which grows to fill the frame while
+// the others fade. Decorative: the capability list beside it carries the
+// words. `order` gives the capability titles in the list's order, so each
+// object's `data-cap` matches its list item.
+//
+// Every object is drawn on the same 1280 × 896 frame. At rest each is scaled
+// and moved to its place in the group (`x` and `y` are percentages of the
+// frame, so each object's base sits on its row's line), and clipped to its
+// own box so its flat ground doesn't cover a neighbour.
 import { Image } from 'astro:assets';
-import whole from '../../assets/pacific/cap-whole.webp';
 import identity from '../../assets/pacific/cap-identity.webp';
 import experience from '../../assets/pacific/cap-experience.webp';
 import media from '../../assets/pacific/cap-media.webp';
@@ -23,25 +27,25 @@ interface Props {
 }
 const { id, order = ['Identity', 'Experience', 'Media', 'Visibility', 'Infrastructure', 'Systems'] } = Astro.props;
 
+// clip: top, right, bottom, left, as percentages of the frame
 const objects = [
-  { title: 'Identity', src: identity },
-  { title: 'Experience', src: experience },
-  { title: 'Media', src: media },
-  { title: 'Visibility', src: visibility },
-  { title: 'Infrastructure', src: infrastructure },
-  { title: 'Systems', src: systems },
+  { title: 'Identity', src: identity, x: -33.3, y: -23.5, scale: 0.460, clip: [8.2, 23.2, 7.3, 23.2] },
+  { title: 'Experience', src: experience, x: 0.1, y: -23.4, scale: 0.437, clip: [6.1, 28.8, 5.2, 28.2] },
+  { title: 'Media', src: media, x: 33.3, y: -23.4, scale: 0.501, clip: [11.4, 24.5, 10.7, 24.5] },
+  { title: 'Visibility', src: visibility, x: -33.5, y: 23.6, scale: 0.435, clip: [5.6, 18.4, 5.1, 19.2] },
+  { title: 'Infrastructure', src: infrastructure, x: -0.1, y: 30.6, scale: 0.408, clip: [20.0, 12.1, 19.4, 12.6] },
+  { title: 'Systems', src: systems, x: 33.2, y: 33.2, scale: 0.329, clip: [20.8, 3.3, 20.2, 4.1] },
 ];
-// All seven share one 1280 × 896 frame. The art column is at most about 600px.
+// The art column is at most about 600px wide.
 const widths = [640, 1280];
 const sizes = '(min-width: 960px) 600px, (min-width: 600px) 520px, 92vw';
 ---
 
 <div id={id} class="cap-art" aria-hidden="true">
-  <Image class="cap-art__img cap-art__whole" src={whole} alt="" {widths} {sizes} loading="lazy" decoding="async" />
   {
     objects.map((object) => (
       <Image
-        class="cap-art__img cap-art__object"
+        class="cap-art__object"
         data-cap={String(order.indexOf(object.title))}
         src={object.src}
         alt=""
@@ -49,6 +53,7 @@ const sizes = '(min-width: 960px) 600px, (min-width: 600px) 520px, 92vw';
         {sizes}
         loading="lazy"
         decoding="async"
+        style={`--x: ${object.x}%; --y: ${object.y}%; --s: ${object.scale}; --clip: inset(${object.clip.map((v) => `${v}%`).join(' ')})`}
       />
     ))
   }
@@ -59,23 +64,28 @@ const sizes = '(min-width: 960px) 600px, (min-width: 600px) 520px, 92vw';
     .cap-art {
       position: relative;
       aspect-ratio: 10 / 7;
+      /* The moved frames reach past the edges; only their clipped objects show */
+      overflow: clip;
     }
-    .cap-art__img {
+    .cap-art__object {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      transition: opacity calc(var(--duration-quick) * 2.5) var(--ease-out);
+      clip-path: var(--clip);
+      transform: translate(var(--x), var(--y)) scale(var(--s));
+      transition:
+        transform calc(var(--duration-quick) * 4) var(--ease-out),
+        opacity calc(var(--duration-quick) * 3) var(--ease-out);
     }
-    .cap-art__object {
-      opacity: 0;
-    }
-    /* One capability selected: its object replaces the whole form */
-    .cap-art[data-active] .cap-art__whole {
+    /* One capability selected: its object fills the frame, the others fade */
+    .cap-art[data-active] .cap-art__object {
       opacity: 0;
     }
     .cap-art[data-active] .cap-art__object.is-active {
+      z-index: 1;
       opacity: 1;
+      transform: none;
     }
   }
 </style>
