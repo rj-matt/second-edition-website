@@ -1,0 +1,222 @@
+---
+// Audience journey (D78): the five audience outcomes, Discover → Act, under
+// one continuous glass ribbon, the partners' artwork: a faint twist at
+// Discover gathering into a full fold at Act. A registration point on the
+// ribbon's lower edge and a fine leader line lead down to each stage's label,
+// like an annotated drawing. The artwork carries no text; the points and
+// lines are drawn over it in SVG and the labels are an ordered list, so all
+// stay sharp and readable. The drawing is decorative.
+// From 760px the labels stand in five equal columns, each starting on its
+// leader line (20% into the column, where its point is). On phones the
+// ribbon sits across the top and the labels are listed beneath it.
+// With JavaScript, and unless reduced motion is preferred, the ribbon draws
+// in once from left to right as the section comes into view and the labels
+// follow one by one; otherwise everything is simply there.
+import { Image } from 'astro:assets';
+import ribbon from '../../assets/pacific/journey-ribbon.png';
+
+interface Stage {
+  title: string;
+  description: string;
+}
+interface Props {
+  stages: Stage[];
+  label: string;
+}
+const { stages, label } = Astro.props;
+// Where each label's column meets the ribbon's lower edge, in the artwork's
+// own pixels (2114 × 609): x is 20% into each fifth of the width.
+const { width: W, height: H } = ribbon;
+const points: [number, number][] = [
+  [0.04 * W, 445],
+  [0.24 * W, 477],
+  [0.44 * W, 483],
+  [0.64 * W, 490],
+  [0.84 * W, 434],
+];
+---
+
+<div class="journey" data-journey>
+  <div class="journey__art" aria-hidden="true">
+    <Image
+      class="journey__ribbon"
+      src={ribbon}
+      alt=""
+      width={1000}
+      widths={[640, 1000, 1400, 2000]}
+      sizes="(min-width: 1320px) 1200px, 100vw"
+      quality={76}
+      loading="lazy"
+      decoding="async"
+    />
+    <svg class="journey__marks" viewBox={`0 0 ${W} ${H}`} focusable="false">
+      {
+        points.map(([x, y]) => (
+          <g class="journey__mark">
+            <line x1={x} y1={y + 12} x2={x} y2={H} />
+            <circle class="journey__ring" cx={x} cy={y} r="11" />
+            <circle class="journey__point" cx={x} cy={y} r="5" />
+          </g>
+        ))
+      }
+    </svg>
+  </div>
+  <ol class="journey__stages" role="list" aria-label={label}>
+    {
+      stages.map((stage, i) => (
+        <li class="journey__stage" style={`--i: ${i}`}>
+          <span class="journey__num" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="journey__title">{stage.title}</span>
+          <span class="journey__desc">{stage.description}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  // Draw the ribbon in once as the section comes into view. Without
+  // JavaScript, or with reduced motion, everything is simply there.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.querySelectorAll<HTMLElement>('[data-journey]').forEach((el) => {
+      el.classList.add('journey--armed');
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            el.classList.add('journey--shown');
+            io.disconnect();
+          }
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(el);
+    });
+  }
+</script>
+
+<style>
+  @layer components {
+    .journey {
+      display: grid;
+    }
+    .journey__art {
+      position: relative;
+    }
+    /* The ribbon gathers from left to right: its faint start is kept faint */
+    .journey__art :global(.journey__ribbon) {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.45), #000 55%);
+      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.45), #000 55%);
+    }
+    .journey__marks {
+      display: none;
+    }
+    .journey__mark line {
+      stroke: var(--mist);
+      stroke-opacity: 0.55;
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    .journey__ring {
+      fill: none;
+      stroke: var(--mist);
+      stroke-opacity: 0.5;
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    .journey__point {
+      fill: var(--on-deep);
+    }
+
+    /* Phones: the labels listed under the ribbon */
+    .journey__stages {
+      display: grid;
+      gap: var(--space-4);
+      margin: var(--space-5) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .journey__stage {
+      display: grid;
+      grid-template-columns: var(--space-7) minmax(0, 1fr);
+      column-gap: var(--space-2);
+      align-items: baseline;
+      max-width: none;
+    }
+    .journey__num {
+      grid-row: span 2;
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.06em;
+      color: var(--sand);
+    }
+    .journey__title {
+      font-size: var(--size-heading-3);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-deep);
+    }
+    .journey__desc {
+      grid-column: 2;
+      font-size: var(--size-body-s);
+      color: var(--on-deep-soft);
+    }
+
+    /* From 760px: the points and leader lines over the ribbon, the labels in
+       five columns under it, each starting on its line */
+    @media (min-width: 760px) {
+      .journey__marks {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .journey__stages {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+        margin-top: 0;
+      }
+      .journey__stage {
+        display: grid;
+        grid-template-columns: none;
+        align-content: start;
+        gap: var(--space-1);
+        padding: var(--space-3) var(--space-4) 0 20%;
+      }
+      .journey__num {
+        grid-row: auto;
+      }
+      .journey__desc {
+        grid-column: auto;
+      }
+    }
+
+    /* The reveal: the drawing wipes in, then each label rises in turn */
+    .journey--armed .journey__art {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path calc(var(--duration-slow) * 1.4) var(--ease-settle);
+    }
+    .journey--armed .journey__stage {
+      opacity: 0;
+      transform: translateY(var(--space-2));
+      transition:
+        opacity var(--duration-reveal) var(--ease-out),
+        transform var(--duration-reveal) var(--ease-out);
+      transition-delay: calc(var(--duration-slow) / 5 * var(--i) + var(--duration-quick) * 2);
+    }
+    .journey--shown .journey__art {
+      clip-path: inset(0 0 0 0);
+    }
+    .journey--shown .journey__stage {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

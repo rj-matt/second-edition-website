@@ -28,8 +28,11 @@ test('buttons and header controls are square-cornered, and forward links end in 
   const radius = (selector: string) =>
     page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
   expect(await radius('.home-hero .btn')).toBeLessThanOrEqual(2);
-  if (!isMobile || (await page.locator('.header-cta').isVisible())) {
+  // Home leaves the header button out (D78), so check it on About
+  if (!isMobile) {
+    await page.goto('/about');
     expect(await radius('.header-cta')).toBeLessThanOrEqual(2);
+    await page.goto('/');
   }
   const arrow = page.locator('.home-hero .btn .btn__arrow');
   await expect(arrow).toHaveAttribute('aria-hidden', 'true');

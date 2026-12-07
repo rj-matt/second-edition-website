@@ -19,6 +19,7 @@ interface Props {
   joinFooter?: boolean;
   /** Show the lockup in the header bar. Off on Home, where the hero sets it large. */
   headerBrand?: boolean;
+  headerAction?: boolean;
 }
 
 const {
@@ -30,6 +31,7 @@ const {
   legalItems,
   joinFooter = false,
   headerBrand = true,
+  headerAction = true,
 } = Astro.props;
 const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
 const robots = noindex || site.prelaunch ? 'noindex' : undefined;
@@ -66,7 +68,7 @@ const shareImage = Astro.site ? new URL(href('/share.jpg'), Astro.site).href : u
   </head>
   <body>
     {chrome && <SkipLink />}
-    {chrome && <Header items={navItems} brand={headerBrand} />}
+    {chrome && <Header items={navItems} brand={headerBrand} action={headerAction} />}
     <main id="main" tabindex="-1">
       <slot />
     </main>

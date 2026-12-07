@@ -6,8 +6,10 @@
 // Tidal is only 3.2:1 on Porcelain, and Petrol keeps the two tones at 6.4:1.
 // On deep grounds (`tone="dark"`) the mark follows the text color and
 // "edition" is Sea Glass. Links home unless `link={false}`. `size="xl"` is
-// the homepage hero's lockup, set at display size in capitals so the name
-// leads the page (D74); "second" stays sans and "edition" serif italic.
+// the homepage hero's lockup (D74, D78): the official lowercase name at
+// display size, "second" a step heavier and tightly set, the mark drawn in
+// close so the lockup reads as one piece. A hero application of the logo,
+// not a replacement for it.
 import Mark from './Mark.astro';
 import { href } from '../site';
 
@@ -47,18 +49,23 @@ const markSize = { m: 31, l: 40, xl: 92 }[size];
     }
     /* Capped by the viewport so the one-line name fits a 320px screen */
     .wordmark--xl {
-      gap: 0.32em;
-      font-size: min(var(--size-display-l), 7.6vw);
+      gap: 0.16em;
+      font-size: min(var(--size-display-xl), 10.4vw);
     }
     .wordmark--xl .wordmark__text {
-      white-space: normal;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-weight: 500;
+      letter-spacing: -0.035em;
     }
-    /* The mark scales with the name: the same proportion as the header's */
+    .wordmark--xl .wordmark__serif {
+      margin-left: -0.02em;
+      letter-spacing: -0.01em;
+    }
+    /* The mark scales with the name, sized to the x-height and ascenders
+       rather than the line box, and nudged onto the text's optical centre */
     .wordmark--xl :global(.mark) {
       width: auto;
-      height: 1.3em;
+      height: 1.12em;
+      transform: translateY(-0.03em);
     }
     .wordmark__text {
       font-family: var(--font-sans);

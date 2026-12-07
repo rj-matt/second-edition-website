@@ -34,6 +34,11 @@ test('Home leads with the lockup in the hero, not in the header bar (D74)', asyn
   const lockup = page.locator('.home-hero .wordmark--xl');
   await expect(lockup).toBeVisible();
   await expect(lockup).toHaveText('second edition');
+  // The official lowercase name, with the mark drawn in close (D78)
+  await expect(lockup.locator('.wordmark__text')).toHaveCSS('text-transform', 'none');
+  const mark = await lockup.locator('.mark').boundingBox();
+  const name = await lockup.locator('.wordmark__text').boundingBox();
+  expect(name!.x - (mark!.x + mark!.width)).toBeLessThan(name!.height * 0.25);
 });
 
 test('selected work stays hidden until permission is on file (D53)', async ({ page }) => {
@@ -134,17 +139,20 @@ test.describe('without JavaScript', () => {
 test('every page heading sets one word in the serif accent, without changing its text (D76)', async ({ page }) => {
   for (const path of ['/', '/about', '/assessment', '/contact', '/request-received', '/404']) {
     await page.goto(path);
-    for (const heading of await page.locator('main :is(h1, h2)').all()) {
+    // The Home tagline is plain sans, so the lockup above it is the one mixed-face element (D78)
+    for (const heading of await page.locator('main :is(h1, h2):not(#home-title)').all()) {
       await expect(heading.locator('.serif'), `${path}: ${await heading.textContent()}`).toHaveCount(1);
     }
   }
   await page.goto('/');
   await expect(page.locator('#approach-heading')).toHaveText('A more considered approach.');
-  // The hero title is the one heading set wholly in the serif (D77)
+  // The hero title is the tagline in plain sans, in its own case (D78)
+  await expect(page.locator('#home-title .serif')).toHaveCount(0);
   const title = await page.locator('#home-title').evaluate((el) => getComputedStyle(el));
-  expect(title.fontFamily).toContain('DM Serif Display');
-  expect(title.fontStyle).toBe('italic');
+  expect(title.fontFamily).toContain('DM Sans');
+  expect(title.fontStyle).toBe('normal');
   expect(title.textTransform).toBe('none');
+  await expect(page.locator('#presence-heading .serif')).toHaveText('presence');
   await expect(page.locator('#approach-heading .serif')).toHaveText('considered');
   await expect(page.locator('#services-heading .serif')).toHaveText('complete');
   await expect(page.locator('#audiences-heading')).toHaveText('Good work deserves to be seen.');
@@ -158,11 +166,56 @@ test('every page heading sets one word in the serif accent, without changing its
   await expect(page.locator('#name-heading')).toHaveText('The idea behind our name.');
 });
 
-test('the five stages are an ordered list drawn as ripples (D76)', async ({ page }) => {
+test('the five outcomes are an ordered list under a decorative ribbon (D78)', async ({ page }) => {
   await page.goto('/');
-  const stages = page.locator('#presence').getByRole('list', { name: 'Discover, understand, trust, engage, act' });
-  await expect(stages.locator('.ripple__title')).toHaveText(['Discover', 'Understand', 'Trust', 'Engage', 'Act']);
-  await expect(stages.locator('.ripple__index').first()).toHaveAttribute('aria-hidden', 'true');
+  const section = page.locator('#presence');
+  const stages = section.getByRole('list', { name: 'Discover, understand, trust, engage, act' });
+  await expect(stages.locator('.journey__title')).toHaveText(['Discover', 'Understand', 'Trust', 'Engage', 'Act']);
+  await expect(stages.locator('.journey__desc')).toHaveText([
+    'Be found.',
+    'Be understood.',
+    'Inspire confidence.',
+    'Make connection easy.',
+    'Turn interest into action.',
+  ]);
+  await expect(stages.locator('.journey__num').first()).toHaveAttribute('aria-hidden', 'true');
+  await expect(section.locator('.journey__art')).toHaveAttribute('aria-hidden', 'true');
+  await expect(section.locator('.journey__art img')).toHaveAttribute('alt', '');
+  await expect(section.locator('.home-presence__last')).toHaveText('We bring those experiences together.');
+});
+
+test('the ribbon draws in once it is in view, and the labels end fully shown (D78)', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const journey = page.locator('#presence .journey');
+  await expect(journey).toHaveClass(/journey--armed/);
+  await journey.scrollIntoViewIfNeeded();
+  await expect(journey).toHaveClass(/journey--shown/);
+  await expect(journey.locator('.journey__stage').last()).toHaveCSS('opacity', '1');
+  // From 760px each label starts on its leader line: 20% into its column
+  if (!isMobile) {
+    const art = await journey.locator('.journey__art').boundingBox();
+    const second = await journey.locator('.journey__title').nth(1).boundingBox();
+    expect(Math.abs(second!.x - (art!.x + art!.width * 0.24))).toBeLessThan(3);
+  }
+});
+
+test.describe('with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('the ribbon and labels are there from the start', async ({ page }) => {
+    await page.goto('/');
+    const journey = page.locator('#presence .journey');
+    await expect(journey).not.toHaveClass(/journey--armed/);
+    await expect(journey.locator('.journey__stage').first()).toHaveCSS('opacity', '1');
+  });
+});
+
+test('Home leaves the assessment button out of the header, since the hero carries it (D78)', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-header .header-cta')).toHaveCount(0);
+  await expect(page.locator('.home-hero').getByRole('link', { name: 'Request a free assessment' })).toBeVisible();
+  test.skip(isMobile, 'The button only shows from 960px.');
+  await page.goto('/about');
+  await expect(page.locator('.site-header .header-cta')).toBeVisible();
 });
 
 test('the ways to work are five packages, led by the assessment (D76)', async ({ page }) => {
