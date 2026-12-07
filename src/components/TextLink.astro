@@ -19,6 +19,12 @@ const { href, forward = false } = Astro.props;
       color: var(--ink);
       text-underline-offset: 3px;
     }
+    /* A forward link stands on its own, so it gets the full 44px target */
+    .text-link--forward {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--target-min);
+    }
     .text-link--forward span {
       display: inline-block;
       margin-inline-start: 0.3em;

@@ -74,7 +74,7 @@ All are SVG and CSS in `src/components/art/`, drawn from the tokens, decorative 
 ## Homepage composition (Stillwater Phase 4, D61–D63)
 
 - **Rhythm:** porcelain hero → deep band → porcelain → alternate band → porcelain → alternate band → deep closing. Organic boundaries join each change to or from a deep band, and the closing band runs straight into the footer (`joinFooter` on `BaseLayout`), crossed by the footer's Sandstone curve.
-- **Hero:** copy on the left over porcelain; the artwork fills the right 64% and fades in from the top, so it never sits behind the header links. On phones the artwork moves below the copy.
+- **Hero:** copy on the left over porcelain; the artwork fills the right 64% and fades in from the top, so it never sits behind the header links. Below 960px the artwork moves under the copy: beside it at tablet widths, the planes ran behind the end of the lede (Phase 6).
 - **Capabilities:** `Capabilities.astro` pairs the text list with the convergence drawing. With JavaScript, each title becomes a toggle button (`aria-pressed`); selecting one, or pointing at it, brings its spoke and node forward while the others recede. Labels keep full contrast. Without JavaScript it's a plain list of headings.
 - **One action per composition:** the hero and the closing each have one button; the test window section has one text link.
 
@@ -100,3 +100,13 @@ Generated from the prompts in the Pacific review and kept in `src/assets/pacific
 | `deep-band.webp` | Deep bands (Home presence, Assessment areas, About name story) | Softened, and the glow toned down so Sea Glass text keeps 4.8:1 anywhere |
 | `closing.webp` | The closing band | As above; fades into the footer |
 | `public/share.jpg` | Link previews (once `site` is set) | Headline and wordmark composited onto the share artwork, 2400 × 1260 |
+
+## Accessibility checks (Phase 6)
+
+Run on every page at phone and desktop sizes, in addition to axe and Lighthouse in CI:
+
+- **Keyboard:** every stop has a visible 2px ring, is on screen and isn't covered; the skip link comes first. Standalone links and buttons are at least 44px tall, checkboxes 24px.
+- **Reflow:** no sideways scrolling at 320px (1280px at 400% zoom), including with the wider text spacing of WCAG 1.4.12. Headings wrap long words.
+- **Text over images:** measured on the rendered page at 390, 760, 900, 1024, 1280, 1440 and 1920px. The lowest is 4.76:1, Sea Glass text over a deep field.
+- **Reduced motion:** nothing moves, and every state is complete at rest.
+- **Open:** errors use the browser's own validation. Inline messages linked with `aria-describedby` and an error summary aren't built yet.

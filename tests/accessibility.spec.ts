@@ -23,3 +23,27 @@ for (const path of pages) {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 }
+
+// Reflow (WCAG 1.4.10): at 320 CSS px, which is 1280px zoomed to 400%, no page
+// scrolls sideways, even with the wider text spacing of WCAG 1.4.12.
+const textSpacing =
+  '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';
+for (const path of pages) {
+  test(`${path} reflows at 320px with wider text spacing`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(path);
+    await page.addStyleTag({ content: textSpacing });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBe(0);
+  });
+}
+
+test('form checkboxes are at least 24px and forward links at least 44px tall', async ({ page }) => {
+  await page.goto('/assessment');
+  const box = await page.locator('main input[type=checkbox]').first().boundingBox();
+  expect(box!.width).toBeGreaterThanOrEqual(24);
+  expect(box!.height).toBeGreaterThanOrEqual(24);
+  await page.goto('/contact');
+  const link = await page.locator('main .text-link--forward').first().boundingBox();
+  expect(link!.height).toBeGreaterThanOrEqual(44);
+});

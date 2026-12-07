@@ -84,6 +84,9 @@
     font-weight: 500;
     color: var(--ink);
     text-wrap: balance;
+    /* Long words wrap instead of overflowing at 400% zoom or with wider text
+       spacing (WCAG 1.4.10, 1.4.12) */
+    overflow-wrap: anywhere;
   }
   h1 {
     font-size: var(--size-display-l);
