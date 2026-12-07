@@ -8,14 +8,13 @@
 //
 // The screens are pictures for sighted visitors, hidden from assistive
 // technology and inert. The meaning is in text: each touchpoint has a
-// caption for the state shown and a "What changed" list tied to the
+// before and after caption and a "What changed" list tied to the
 // assessment's five stages.
 //
-// Without JavaScript every touchpoint is listed with its before and after
-// side by side. With JavaScript the touchpoints become tabs (arrow keys, Home
-// and End move between them) and a Before/After pair of toggle buttons
-// switches all three screens; the caption is a polite live region, so the
-// change is announced.
+// Before and after always sit side by side (stacked on phones), so nothing
+// has to be switched to compare them (D74). Without JavaScript every
+// touchpoint is listed in turn; with JavaScript the touchpoints become tabs
+// (arrow keys, Home and End move between them).
 import { Image } from 'astro:assets';
 import ListingScreen from './demo/ListingScreen.astro';
 import HomepageScreen from './demo/HomepageScreen.astro';
@@ -99,10 +98,6 @@ const touchpoints = [
         ))
       }
     </div>
-    <div class="tx__toggle" role="group" aria-label="Show the bakery">
-      <button type="button" class="tx__state" aria-pressed="true" data-tx-state="before">Before</button>
-      <button type="button" class="tx__state" aria-pressed="false" data-tx-state="after">After</button>
-    </div>
   </div>
 
   {
@@ -133,7 +128,7 @@ const touchpoints = [
           </div>
         </div>
         <div class="tx__copy">
-          <p class="tx__caption" data-tx-caption data-before={t.before} data-after={t.after}>
+          <p class="tx__caption">
             <span>{t.before}</span> <span>{t.after}</span>
           </p>
           <p class="tx__notes-title">What changed</p>
@@ -156,8 +151,6 @@ const touchpoints = [
     const controls = root.querySelector<HTMLElement>('[data-tx-controls]');
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-tx-panel]')];
-    const toggles = [...root.querySelectorAll<HTMLButtonElement>('[data-tx-state]')];
-    const captions = [...root.querySelectorAll<HTMLElement>('[data-tx-caption]')];
     if (!controls || tabs.length !== panels.length) return;
 
     panels.forEach((panel, i) => {
@@ -165,7 +158,6 @@ const touchpoints = [
       panel.setAttribute('aria-labelledby', tabs[i].id);
       panel.tabIndex = 0;
     });
-    captions.forEach((caption) => caption.setAttribute('aria-live', 'polite'));
 
     const select = (index: number, focus: boolean) => {
       tabs.forEach((tab, i) => {
@@ -191,16 +183,6 @@ const touchpoints = [
       });
     });
 
-    const show = (state: string) => {
-      root.dataset.state = state;
-      toggles.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.txState === state)));
-      captions.forEach((caption) => {
-        caption.textContent = caption.dataset[state as 'before' | 'after'] ?? '';
-      });
-    };
-    toggles.forEach((button) => button.addEventListener('click', () => show(button.dataset.txState ?? 'before')));
-
-    show('before');
     select(0, false);
     controls.hidden = false;
     root.classList.add('tx--live');
@@ -231,13 +213,9 @@ const touchpoints = [
       color: var(--ink);
     }
 
-    /* Controls: an index of touchpoints, and the before/after pair */
+    /* Controls: an index of touchpoints */
     .tx__controls {
       display: flex;
-      flex-wrap: wrap;
-      align-items: end;
-      justify-content: space-between;
-      gap: var(--space-4);
       border-bottom: var(--stroke-hairline) solid var(--rule);
     }
     .tx__controls[hidden] {
@@ -265,27 +243,6 @@ const touchpoints = [
     }
     .tx__tab:hover {
       color: var(--ink);
-    }
-    .tx__toggle {
-      display: inline-flex;
-      margin-bottom: var(--space-2);
-      border: var(--stroke-strong) solid var(--ink);
-      border-radius: var(--radius-s);
-    }
-    .tx__state {
-      min-height: calc(var(--target-min) - 2 * var(--stroke-strong));
-      padding-inline: var(--space-4);
-      border: 0;
-      background: none;
-      font: inherit;
-      font-size: var(--size-button);
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .tx__state[aria-pressed='true'] {
-      background: var(--surface-deep);
-      color: var(--on-deep);
     }
 
     /* A touchpoint: the screens on a quiet field, and the words beside them */
@@ -318,10 +275,11 @@ const touchpoints = [
       padding: var(--space-6) var(--space-4);
       background: var(--surface-alt);
     }
+    /* Side by side from 760px, each screen up to 20rem wide */
     @media (min-width: 760px) {
       .tx__stage {
-        grid-template-columns: repeat(2, auto);
-        padding: var(--space-8) var(--space-6);
+        grid-template-columns: repeat(2, minmax(0, 20rem));
+        padding: var(--space-7) var(--space-5);
       }
     }
     .tx__screen {
@@ -346,30 +304,14 @@ const touchpoints = [
     .tx__frame > :global(*) {
       height: 100%;
     }
+    @media (min-width: 760px) {
+      .tx__frame {
+        width: 100%;
+      }
+    }
     .tx__frame > img {
       display: block;
       width: 100%;
-    }
-
-    /* With JavaScript, one screen at a time, crossfading in place */
-    .tx--live .tx__stage {
-      grid-template-columns: auto;
-    }
-    .tx--live .tx__screen {
-      grid-area: 1 / 1;
-      transition:
-        opacity var(--duration-quick) ease-out,
-        visibility var(--duration-quick);
-    }
-    .tx--live[data-state='before'] .tx__screen--after,
-    .tx--live[data-state='after'] .tx__screen--before {
-      opacity: 0;
-      visibility: hidden;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .tx--live .tx__screen {
-        transition: none;
-      }
     }
 
     .tx__copy {
@@ -383,6 +325,9 @@ const touchpoints = [
     }
     .tx__caption span {
       display: block;
+    }
+    .tx__caption span + span {
+      margin-top: var(--space-2);
     }
     .tx__notes-title {
       margin-top: var(--space-3);

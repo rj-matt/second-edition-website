@@ -5,7 +5,7 @@ import { pages } from './pages';
 // organic boundary per page (D69).
 
 test('the header wordmark is live text in two faces, named once for assistive technology', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/about');
   const brand = page.locator('.site-header .wordmark');
   await expect(brand).toHaveAccessibleName('Second Edition, home');
   await expect(brand.locator('.wordmark__text')).toHaveAttribute('aria-hidden', 'true');

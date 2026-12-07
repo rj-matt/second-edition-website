@@ -4,12 +4,17 @@
 // capability, shown together at rest. The list carries the words; the art is
 // decorative. With JavaScript, each title becomes a toggle button: selecting
 // one (or pointing at it) brings its object up to fill the frame while the
-// others fade. Without JavaScript it's a plain list beside the six together.
+// others fade, and a short blurb says more about that area (D74): under the
+// art from 960px, and on phones under the selected item itself, so it opens
+// where the visitor tapped; at rest a hint says to choose one. Each button is described by its
+// blurb, so screen readers hear it too. Without JavaScript it's a plain list
+// beside the six together, and the blurbs stay out of the page.
 import CapabilityArt from './art/CapabilityArt.astro';
 
 interface Capability {
   title: string;
   description: string;
+  detail?: string;
 }
 interface Props {
   id: string;
@@ -29,6 +34,23 @@ const headingId = `${id}-heading`;
     </div>
     <div class="capabilities__art">
       <CapabilityArt id={`${id}-art`} order={items.map((item) => item.title)} />
+      {
+        items.some((item) => item.detail) && (
+          <div class="cap-detail" data-cap-detail hidden>
+            <p class="cap-detail__hint">Choose an area to see what it covers.</p>
+            {items.map((item, i) =>
+              item.detail ? (
+                <div class="cap-detail__item" data-cap={i}>
+                  <p class="cap-detail__title" aria-hidden="true">
+                    {item.title}
+                  </p>
+                  <p id={`${id}-detail-${i}`}>{item.detail}</p>
+                </div>
+              ) : null,
+            )}
+          </div>
+        )
+      }
     </div>
     <ul class="capabilities__list" role="list">
       {
@@ -38,6 +60,11 @@ const headingId = `${id}-heading`;
               {item.title}
             </h3>
             <p class="cap__desc">{item.description}</p>
+            {item.detail && (
+              <p class="cap__more" aria-hidden="true">
+                {item.detail}
+              </p>
+            )}
           </li>
         ))
       }
@@ -48,15 +75,19 @@ const headingId = `${id}-heading`;
 <script>
   document.querySelectorAll<HTMLElement>('[data-capabilities]').forEach((section) => {
     const art = section.querySelector<HTMLElement>('.cap-art');
+    const detail = section.querySelector<HTMLElement>('[data-cap-detail]');
     const items = [...section.querySelectorAll<HTMLElement>('[data-cap-item]')];
     if (!art || items.length === 0) return;
     let selected: string | null = null;
 
     const show = (index: string | null) => {
-      if (index === null) delete art.dataset.active;
-      else art.dataset.active = index;
-      art.querySelectorAll('[data-cap]').forEach((el) => {
-        el.classList.toggle('is-active', el.getAttribute('data-cap') === index);
+      [art, detail].forEach((el) => {
+        if (!el) return;
+        if (index === null) delete el.dataset.active;
+        else el.dataset.active = index;
+        el.querySelectorAll('[data-cap]').forEach((child) => {
+          child.classList.toggle('is-active', child.getAttribute('data-cap') === index);
+        });
       });
     };
 
@@ -68,6 +99,9 @@ const headingId = `${id}-heading`;
       button.className = 'cap__toggle';
       button.setAttribute('aria-pressed', 'false');
       button.textContent = title?.textContent?.trim() ?? '';
+      if (document.getElementById(`${section.id}-detail-${index}`)) {
+        button.setAttribute('aria-describedby', `${section.id}-detail-${index}`);
+      }
       title?.replaceChildren(button);
       button.addEventListener('click', () => {
         selected = selected === index ? null : index;
@@ -78,6 +112,7 @@ const headingId = `${id}-heading`;
       item.addEventListener('pointerleave', () => show(selected));
       return button;
     });
+    if (detail) detail.hidden = false;
     section.classList.add('capabilities--interactive');
   });
 </script>
@@ -129,6 +164,7 @@ const headingId = `${id}-heading`;
     .cap {
       position: relative;
       display: grid;
+      align-content: start;
       gap: var(--space-1);
       padding-block: var(--space-2) var(--space-3);
       padding-inline-start: var(--space-5);
@@ -180,6 +216,62 @@ const headingId = `${id}-heading`;
     .cap__desc {
       font-size: var(--size-body-s);
       color: var(--ink-soft);
+    }
+
+    /* The blurb under the art. Every blurb and the hint share one cell, so
+       the area is as tall as the longest and nothing below moves. */
+    .cap-detail {
+      display: grid;
+      margin-top: var(--space-4);
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+    .cap-detail[hidden] {
+      display: none;
+    }
+    .cap-detail > * {
+      grid-area: 1 / 1;
+      transition:
+        opacity var(--duration-quick) ease-out,
+        visibility var(--duration-quick);
+    }
+    .cap-detail__hint {
+      align-self: center;
+      justify-self: center;
+      font-size: var(--size-body-s);
+      color: var(--ink-muted);
+    }
+    .cap-detail[data-active] .cap-detail__hint,
+    .cap-detail__item:not(.is-active) {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-detail__item {
+      display: grid;
+      gap: var(--space-2);
+      text-align: center;
+      color: var(--ink-soft);
+    }
+    /* Phones and tablets: the selected item's blurb opens under it instead */
+    .cap__more {
+      display: none;
+      margin-top: var(--space-2);
+      color: var(--ink);
+    }
+    @media (max-width: 959px) {
+      .cap-detail__item {
+        display: none;
+      }
+      .capabilities--interactive .cap:has(:global([aria-pressed='true'])) .cap__more {
+        display: block;
+      }
+    }
+    .cap-detail__title {
+      font-family: var(--font-mono);
+      font-size: var(--size-label);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
     }
   }
 </style>
