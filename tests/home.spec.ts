@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test('home has one headline and one main action in the hero', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your business, in its finest edition.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Designing your Digital Presence.');
   const hero = page.locator('.home-hero');
   await expect(hero.getByRole('link')).toHaveCount(1);
   await expect(hero.getByRole('link', { name: 'Request a free assessment' })).toBeVisible();
@@ -69,7 +69,7 @@ test.describe('without JavaScript', () => {
 
 test('the serif accent sets only the closing words of four headlines (D65)', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1 .serif')).toHaveText('edition.');
+  await expect(page.locator('h1 .serif')).toHaveText('Digital Presence.');
   await expect(page.locator('#assessment-heading .serif')).toHaveText('possible.');
   await expect(page.locator('#audiences-heading .serif')).toHaveText('seen.');
   await expect(page.locator('#audiences-heading')).toHaveText('Good work deserves to be seen.');

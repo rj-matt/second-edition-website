@@ -31,7 +31,7 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 ## Page structures
 
 **Home**, in order (Stillwater Phase 4, D61–D63):
-1. Hero: "Your business, in its finest edition.", the lede, one action (Request a free assessment), and the hero planes artwork.
+1. Hero: "Designing your Digital Presence." and the lede "We integrate strategy, design and technology to shape how you are discovered, understood and experienced online." (D66, final), one action (Request a free assessment), and the hero planes artwork.
 2. Presence (`#presence`), a deep band between organic boundaries: "Your reputation deserves a presence to match." and the five stages, Discover → Act, on one axis.
 3. Free assessment (`#assessment`): "See what's possible." beside the test window, linking to the assessment page.
 4. Capabilities (`#services`): "The complete picture." with the six areas beside the convergence drawing. Selecting an area highlights it in the drawing.
