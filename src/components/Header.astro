@@ -3,6 +3,10 @@
 // The header sits inside the top of the page rather than in a floating bar.
 // `overlay` lays it over the hero artwork (transparent, scrolls away); with
 // `tone="light"` its links switch to light text for dark artwork behind them.
+// `brand={false}` leaves the lockup out of the bar: the homepage hero sets
+// it at display size just below (D74). The phone menu keeps it.
+// The assessment button shows from 960px; on phones the header is the
+// lockup and Menu only, and the menu carries the assessment link.
 // Without JavaScript, "Menu" links to the footer navigation. With JavaScript
 // it opens a full-screen modal <dialog> that traps focus, closes on Escape
 // and returns focus to the Menu button.
@@ -14,8 +18,15 @@ interface Props {
   currentPath?: string;
   overlay?: boolean;
   tone?: 'dark' | 'light';
+  brand?: boolean;
 }
-const { items = site.nav, currentPath = Astro.url.pathname, overlay = false, tone = 'dark' } = Astro.props;
+const {
+  items = site.nav,
+  currentPath = Astro.url.pathname,
+  overlay = false,
+  tone = 'dark',
+  brand = true,
+} = Astro.props;
 // The build writes pages as files (about.html), so compare paths without
 // the extension or a trailing slash.
 const normalize = (path: string) => path.replace(/\.html$/, '').replace(/\/$/, '') || '/';
@@ -29,7 +40,7 @@ const isCurrent = (path: string) => {
 
 <header class:list={['site-header', { 'site-header--overlay': overlay, 'site-header--light': tone === 'light' }]}>
   <div class="container site-header__inner">
-    <Wordmark />
+    {brand && <Wordmark />}
     <nav class="site-nav" aria-label="Main">
       <ul role="list">
         {
@@ -45,7 +56,7 @@ const isCurrent = (path: string) => {
     </nav>
     <div class="site-header__actions">
       <a class="header-cta" href={href(site.assessment.href)}>
-        <span class="header-cta__long">Request an</span><span>assessment</span><span aria-hidden="true">↗</span>
+        Request an assessment <span aria-hidden="true">→</span>
       </a>
       <a class="menu-toggle" href="#footer-nav" data-menu-open aria-haspopup="dialog">Menu</a>
     </div>
@@ -74,7 +85,7 @@ const isCurrent = (path: string) => {
         }
       </ul>
     </nav>
-    <a class="phone-menu__cta" href={href(site.assessment.href)}>Request a free assessment <span aria-hidden="true">↗</span></a>
+    <a class="phone-menu__cta" href={href(site.assessment.href)}>Request a free assessment <span aria-hidden="true">→</span></a>
     <p class="phone-menu__area text-s">Creative strategy partners · San Francisco Bay Area</p>
   </div>
 </dialog>
@@ -155,7 +166,7 @@ const isCurrent = (path: string) => {
       margin-inline-start: auto;
     }
     .header-cta {
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 0.3em;
       min-height: var(--target-min);
@@ -199,9 +210,6 @@ const isCurrent = (path: string) => {
       .site-header :global(.wordmark__text) {
         font-size: 1.0625rem;
       }
-      .header-cta {
-        padding-inline: var(--space-3);
-      }
       .menu-toggle {
         padding-inline: var(--space-2);
       }
@@ -211,22 +219,15 @@ const isCurrent = (path: string) => {
         display: none;
       }
     }
-    @media (max-width: 519px) {
-      .header-cta__long {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-      }
-    }
     @media (min-width: 960px) {
       .site-nav {
         display: block;
       }
       .site-header__actions {
         margin-inline-start: var(--space-4);
+      }
+      .header-cta {
+        display: inline-flex;
       }
       .menu-toggle {
         display: none;

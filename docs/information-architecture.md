@@ -23,8 +23,9 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 
 ## Navigation
 
-- **Desktop:** the mark with the wordmark "second *edition*" (D67), then Approach · Services · About, then an outlined **Request an assessment ↗** button (D54, D57). Approach and Services link to sections on the homepage, and Work stays hidden. The header sits at the top of the page on the porcelain ground and scrolls away with it. On the homepage the hero artwork fades in just below it rather than lying behind the links (D61).
-- **Under 960px:** the lockup, the assessment button (shortened to "assessment ↗" under 520px, keeping "Request an assessment" as its accessible name) and a **Menu** button. The menu opens a full-screen list. The assessment button is never hidden inside the menu.
+- **Desktop:** the mark with the wordmark "second *edition*" (D67), then Approach · Services · About, then an outlined **Request an assessment →** button (D54, D57). Approach and Services link to sections on the homepage, and Work stays hidden. The header sits at the top of the page on the porcelain ground and scrolls away with it. On the homepage the hero artwork fades in just below it rather than lying behind the links (D61).
+- **Under 960px:** the lockup and a **Menu** button only (D74).
+- **On Home** the header bar leaves out the lockup, because the hero sets it at display size just below (D74). The phone menu still shows it. The menu opens a full-screen list ending in **Request a free assessment**, and on the homepage the hero's button is just below.
 - **Footer:** a dark Stillwater band containing the lockup, descriptor and service area, an Explore list (Approach, Services, About, Contact, Free assessment), and a Contact column (email once it exists, a link to the contact form, and the legal pages once they exist). It's also where the Menu link goes when JavaScript is off.
 - **Every page:** a skip link comes first.
 
@@ -34,7 +35,7 @@ A multipage site with a narrative homepage. Full wireframes are in the planning 
 1. Hero: "Designing your Digital Presence." and the lede "We integrate strategy, design and technology to shape how you are discovered, understood and experienced online." (D66, final), one action (Request a free assessment), and the hero planes artwork.
 2. Presence (`#presence`), a deep band with straight edges: "Your reputation deserves a presence to match." as a full-width statement, and the five stages, Discover → Act, on one axis.
 3. Free assessment (`#assessment`): "See what's possible.", linking to the assessment page, over the transformation demo: an invented bakery before and after a refresh, in its listing, homepage and inquiry form (D71).
-4. Capabilities (`#services`): "The complete picture." with the six areas in a compact list beside six glass objects, one per area, shown together. Selecting an area brings its object up to fill the frame (D72).
+4. Capabilities (`#services`): "The complete picture." with the six areas in a compact list beside six glass objects, one per area, shown together. Selecting an area brings its object up to fill the frame (D72) and shows a short blurb on what it covers (D74).
 5. Approach (`#approach`): the four steps, Understand → Sustain, each with a picture of one glass form resolving (D72).
 6. Ways to work (`#engagements`): the five engagements as a large-type index.
 7. Commitments (`#ownership`): "Built for you. Owned by you." with the hallmark and the four commitments, centred.

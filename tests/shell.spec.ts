@@ -48,11 +48,12 @@ test.describe('phone menu', () => {
     await expect(page.getByRole('dialog', { name: 'Menu' })).toBeHidden();
   });
 
-  test('keeps the assessment button visible outside the menu', async ({ page, isMobile }) => {
+  test('keeps the phone header to the lockup and Menu, with the assessment link in the menu', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'Phone layout only.');
     await page.goto(path);
-    const header = page.locator('.site-header');
-    await expect(header.getByRole('link', { name: 'Request an assessment' })).toBeVisible();
+    await expect(page.locator('.site-header .header-cta')).toBeHidden();
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: 'Request a free assessment' })).toBeVisible();
   });
 });
 
@@ -88,8 +89,9 @@ test('footer lists every page, including Contact', async ({ page }) => {
 });
 
 test('header and menu controls meet the 44px minimum target height', async ({ page }) => {
-  await page.goto(path);
-  for (const locator of [page.locator('.header-cta'), page.locator('.wordmark').first()]) {
+  // About, not Home: Home leaves the lockup out of the header bar (D74)
+  await page.goto('/about');
+  for (const locator of [page.locator('.header-cta:visible, .menu-toggle:visible').first(), page.locator('.site-header .wordmark')]) {
     const box = await locator.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
   }

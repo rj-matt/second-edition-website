@@ -28,6 +28,14 @@ test('the four commitments are listed', async ({ page }) => {
   ]);
 });
 
+test('Home leads with the lockup in the hero, not in the header bar (D74)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-header .site-header__inner .wordmark')).toHaveCount(0);
+  const lockup = page.locator('.home-hero .wordmark--xl');
+  await expect(lockup).toBeVisible();
+  await expect(lockup).toHaveText('second edition');
+});
+
 test('selected work stays hidden until permission is on file (D53)', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText(/selected work/i)).toHaveCount(0);
@@ -60,6 +68,35 @@ test('selecting a capability shows its glass object, and selecting it again clea
   await page.mouse.move(0, 0);
   await expect(art).not.toHaveAttribute('data-active');
   await expect(art.locator('.cap-art__object[data-cap="0"]')).toHaveCSS('opacity', '1');
+});
+
+test('selecting a capability shows its blurb, and the button is described by it (D74)', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const section = page.locator('#services');
+  const detail = section.locator('.cap-detail');
+  await expect(detail.locator('.cap-detail__hint')).toBeVisible();
+  await expect(detail.locator('.cap-detail__item:visible')).toHaveCount(0);
+  const systems = section.getByRole('button', { name: 'Systems' });
+  await expect(systems).toHaveAccessibleDescription(/inquiry forms, booking and follow-up/);
+  await systems.click();
+  await expect(detail.locator('.cap-detail__hint')).toBeHidden();
+  if (isMobile) {
+    // On phones it opens under the selected item
+    const more = section.locator('.cap', { has: page.getByRole('button', { name: 'Systems' }) }).locator('.cap__more');
+    await expect(more).toBeVisible();
+    await expect(section.locator('.cap__more:visible')).toHaveCount(1);
+  } else {
+    await expect(detail.locator('.cap-detail__item.is-active')).toContainText('Systems');
+    await expect(detail.locator('.cap-detail__item.is-active')).toBeVisible();
+  }
+});
+
+test.describe('capabilities without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the blurbs stay out of the page', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#services .cap-detail')).toBeHidden();
+  });
 });
 
 test('the capabilities art is decorative, with one object for each capability (D72)', async ({ page }) => {

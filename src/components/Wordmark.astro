@@ -5,18 +5,19 @@
 // "edition" is Petrol: the supplied lockup uses Tidal, but at header sizes
 // Tidal is only 3.2:1 on Porcelain, and Petrol keeps the two tones at 6.4:1.
 // On deep grounds (`tone="dark"`) the mark follows the text color and
-// "edition" is Sea Glass. Links home unless `link={false}`.
+// "edition" is Sea Glass. Links home unless `link={false}`. `size="xl"` is
+// the homepage hero's lockup, set at display size so the name leads the page.
 import Mark from './Mark.astro';
 import { href } from '../site';
 
 interface Props {
   link?: boolean;
-  size?: 'm' | 'l';
+  size?: 'm' | 'l' | 'xl';
   tone?: 'light' | 'dark';
 }
 const { link = true, size = 'm', tone = 'light' } = Astro.props;
 const Tag = link ? 'a' : 'span';
-const markSize = size === 'l' ? 40 : 31;
+const markSize = { m: 31, l: 40, xl: 92 }[size];
 ---
 
 <Tag
@@ -42,6 +43,19 @@ const markSize = size === 'l' ? 40 : 31;
     }
     .wordmark--l {
       font-size: 1.75rem;
+    }
+    /* Capped by the viewport so the one-line name fits a 320px screen */
+    .wordmark--xl {
+      gap: 0.3em;
+      font-size: min(var(--size-display-xl), 10.8vw);
+    }
+    .wordmark--xl .wordmark__text {
+      white-space: normal;
+    }
+    /* The mark scales with the name: the same proportion as the header's */
+    .wordmark--xl :global(.mark) {
+      width: auto;
+      height: 1.42em;
     }
     .wordmark__text {
       font-family: var(--font-sans);

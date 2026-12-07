@@ -12,6 +12,7 @@
 // Selected work stays hidden until written permission is on file (D53).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Eyebrow from '../components/Eyebrow.astro';
+import Wordmark from '../components/Wordmark.astro';
 import Button from '../components/Button.astro';
 import CTABand from '../components/CTABand.astro';
 import TextLink from '../components/TextLink.astro';
@@ -37,13 +38,46 @@ const stages = [
   { title: 'Act', description: 'What happens once someone reaches out.' },
 ];
 
+// Each subtitle is the question the area answers; `detail` answers it and
+// also reads on its own as a description of the area, shown when the area is
+// selected (D74). Claude's draft for the partners to edit.
 const capabilities = [
-  { title: 'Identity', description: "How you're recognized. Branding, visual identity and messaging." },
-  { title: 'Experience', description: 'How people interact with you. Websites, digital experiences and customer journeys.' },
-  { title: 'Media', description: 'How you communicate. Photography, video, content and social media design.' },
-  { title: 'Visibility', description: 'How people discover you. Search, business profiles and social media.' },
-  { title: 'Infrastructure', description: 'What keeps everything working. Hosting, domains and digital foundations.' },
-  { title: 'Systems', description: 'What connects everything together. Inquiry forms, booking and simple follow-up.' },
+  {
+    title: 'Identity',
+    description: 'Do people recognize you, wherever they come across you?',
+    detail:
+      "Your name, logo, colors and the words you use to describe yourself. We bring them into one consistent identity, so people know it's you on your sign, your website and your social profiles.",
+  },
+  {
+    title: 'Experience',
+    description: 'Can visitors find what they need and get in touch easily?',
+    detail:
+      'Your website and the path someone takes through it, from the first page to getting in touch. We design each step to be clear and easy, on a phone as much as a laptop.',
+  },
+  {
+    title: 'Media',
+    description: 'Do your photos, video and posts show the quality of your work?',
+    detail:
+      'The photography, video, writing and social media design that show your work. We plan them together so they share one look and show the quality of what you do.',
+  },
+  {
+    title: 'Visibility',
+    description: 'Do people find you when they search for what you do?',
+    detail:
+      "How you appear in search results, maps, business listings and social profiles. We make the details complete, accurate and consistent, so you're easier to find and people get the right information when they do.",
+  },
+  {
+    title: 'Infrastructure',
+    description: 'Does everything behind the scenes keep running smoothly?',
+    detail:
+      "The hosting, domains and accounts your presence runs on. We set them up in your name, with the costs written down, so everything keeps running and you're never tied to one person to maintain it.",
+  },
+  {
+    title: 'Systems',
+    description: 'What happens after someone reaches out?',
+    detail:
+      'The inquiry forms, booking and follow-up that take over once someone reaches out. We connect them so each request reaches the right person and nobody is left waiting for a reply.',
+  },
 ];
 
 // Each step is drawn as one glass form at a different stage (Phase 9, D72):
@@ -99,7 +133,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <BaseLayout
   title="Second Edition · Creative strategy partners, SF Bay Area"
   description="We bring strategy, design and technology together so your digital presence reflects the quality of your work. Start with a free assessment."
-  joinFooter>
+  joinFooter
+  headerBrand={false}>
   <!-- 1. Hero: copy on porcelain, the planes sweeping in from the right -->
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero__art">
@@ -114,6 +149,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
     <div class="container home-hero__copy">
       <Eyebrow>Creative strategy partners · San Francisco Bay Area</Eyebrow>
+      <Wordmark link={false} size="xl" />
       <h1 id="home-title" class="home-hero__title">Designing your <em class="serif">Digital Presence.</em></h1>
       <p class="lede">
         We integrate strategy, design and technology to shape how you are discovered, understood and experienced online.
@@ -298,11 +334,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .home-hero__copy > * {
     max-width: 34rem;
   }
+  /* The name leads at display size; the tagline sits under it as a subtitle */
+  .home-hero__copy :global(.wordmark) {
+    margin-block: var(--space-2) var(--space-1);
+  }
   .home-hero__title {
-    font-size: var(--size-display-xl);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    max-width: 11ch;
+    font-size: var(--size-heading-1);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
   }
   .home-hero__copy .lede {
     max-width: 30rem;

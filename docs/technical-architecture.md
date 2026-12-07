@@ -10,7 +10,7 @@ Approved December 5, 2026. Provider terms were checked against official pages on
 | Runtime | Node 22.23.4 or newer (Node 24 in CI) | |
 | Hosting | Cloudflare Workers with static assets, on the free plan | Static requests are free and unlimited. Server routes get 100,000 requests a day and 10ms of CPU per request. |
 | Styling | Plain CSS: custom-property tokens, cascade layers, scoped component styles | No Tailwind |
-| JavaScript | About 3 KB of plain JS (test-window reveal, phone menu, capability toggles, the transformation demo's tabs and toggle, form enhancement) | No React or GSAP |
+| JavaScript | About 3 KB of plain JS (test-window reveal, phone menu, capability toggles, the transformation demo's tabs, form enhancement) | No React or GSAP |
 | Content | Markdown content collections with schemas | No CMS in Stage 1 |
 | Fonts | Self-hosted DM Sans, DM Serif Display italic and DM Mono, subset (D65); the wordmark uses the same families (D67) | Open licenses |
 | Spam protection | Cloudflare Turnstile (free) plus a honeypot field | |
